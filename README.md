@@ -1,0 +1,7 @@
+# Română සිංහලෙන් — Romanian course (v0.2 gamified)
+Sinhala-first Romanian course for Sri Lankans in Romania, Duolingo-style but fully original (own mascot "Romi the lynx", own lessons/design — no Duolingo assets).
+Gamified: winding lesson path with locked/unlocked nodes, START tag, crown levels (repeat lessons to level up to 5), 🔥 daily streak, ⭐ XP, 💎 gems, ❤️ hearts (wrong answer −1, refill with gems or next day), daily goal ring (30 XP), progress bar, correct/wrong feedback footer with sounds, confetti completion screen, practice mode, stats view with week streak calendar.
+Exercises per lesson (8): meaning choice, reverse choice, listening (ro-RO TTS), word-bank sentence building, tap-the-pairs matching. Lesson sheet keeps dialogue with Sinhala pronunciation + meaning and vocab chips with audio.
+Lessons: greetings, work (pizza/kitchen), shop, doctor, transport, family. State in localStorage (`roGameV2`).
+Voice: device Romanian TTS voice if present, else online Romanian voice fallback (many Android phones/WebViews have no ro voice and fail silently); speaker buttons pulse while speaking, Sinhala toast if both fail, voice-test button on home. (Fixed 2026-12-31: speaker onclick quotes were broken, so taps did nothing.)
+Open index.html — no build step. Next: more units/lessons, spaced repetition, accounts/login, paid tier; deploy under future domain subdomain (e.g. romana.<domain>) alongside Life Mapping.

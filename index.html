@@ -1,0 +1,411 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Română සිංහලෙන් — Romanian Course</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,'Noto Sans Sinhala',sans-serif;background:#fff;color:#3c3c3c}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:560px;margin:auto;padding:0 16px 110px}
+/* top stats bar */
+.topbar{position:sticky;top:0;background:#fff;z-index:20;border-bottom:2px solid #e5e5e5}
+.topbar .in{max-width:560px;margin:auto;display:flex;align-items:center;gap:8px;padding:10px 16px}
+.stat{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px;padding:6px 10px;border-radius:12px}
+.stat:hover{background:#f7f7f7}.flag{font-size:26px;margin-right:auto}
+.streak{color:#ff9600}.gems{color:#1cb0f6}.hearts{color:#ff4b4b}.xpstat{color:#ffc800}
+/* unit banner */
+.unit{background:#58cc02;border-radius:18px;color:#fff;padding:16px 18px;margin:18px 0 6px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 #46a302}
+.unit h2{margin:0;font-size:20px}.unit p{margin:3px 0 0;opacity:.92;font-weight:700;font-size:14px}
+.unit .guide{background:#fff;color:#58cc02;border:0;border-radius:14px;padding:10px 14px;font-weight:900;box-shadow:0 3px 0 #d7d7d7}
+/* daily goal */
+.goal{display:flex;gap:14px;align-items:center;border:2px solid #e5e5e5;border-radius:18px;padding:14px 16px;margin:14px 0}
+.goal h3{margin:0 0 4px;font-size:17px}.goal p{margin:0;color:#777;font-weight:700;font-size:14px}
+.ring{width:64px;height:64px;flex:0 0 auto}.ring text{font-weight:900;font-size:15px;fill:#3c3c3c}
+/* mascot */
+.mascot{display:flex;gap:12px;align-items:flex-end;margin:10px 2px 0}
+.bubble{border:2px solid #e5e5e5;border-radius:16px;padding:10px 14px;font-weight:800;position:relative;background:#fff}
+.bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:#fff;border-left:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;transform:rotate(45deg)}
+/* path */
+.path{display:flex;flex-direction:column;align-items:center;padding:18px 0 6px}
+.nodewrap{display:flex;flex-direction:column;align-items:center;margin:7px 0;position:relative}
+.node{width:76px;height:70px;border-radius:50%;border:0;font-size:34px;color:#fff;background:#58cc02;box-shadow:0 7px 0 #46a302;display:grid;place-items:center;position:relative;transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 #46a302}
+.node.locked{background:#e5e5e5;box-shadow:0 7px 0 #c7c7c7;color:#afafaf}
+.node.done{background:#ffc800;box-shadow:0 7px 0 #e0a800}
+.node.current{animation:bounce 1.6s infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.starttag{position:absolute;top:-26px;background:#fff;color:#58cc02;border:2px solid #e5e5e5;font-weight:900;font-size:13px;padding:4px 12px;border-radius:12px;letter-spacing:.5px;z-index:2}
+.starttag:after{content:"";position:absolute;left:50%;bottom:-7px;width:10px;height:10px;background:#fff;border-right:2px solid #e5e5e5;border-bottom:2px solid #e5e5e5;transform:translateX(-50%) rotate(45deg)}
+.nodelabel{font-weight:900;margin-top:8px;text-align:center;font-size:15px}
+.nodesub{color:#999;font-weight:700;font-size:13px;text-align:center}
+.crowns{font-size:13px;letter-spacing:2px}
+/* bottom nav */
+.bottomnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #e5e5e5;z-index:20}
+.bottomnav .in{max-width:560px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.bottomnav button{background:none;border:0;padding:9px 2px 11px;font-size:22px;color:#afafaf;font-weight:900}
+.bottomnav button span{display:block;font-size:12px;margin-top:2px}
+.bottomnav button.on{color:#1cb0f6}
+/* sheet / modal */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;display:none;align-items:flex-end;justify-content:center}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px 28px;animation:up .22s}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{margin:4px 0}.sheet .sub{color:#777;font-weight:700;margin:0 0 12px}
+.bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:900;letter-spacing:.4px;background:#58cc02;color:#fff;box-shadow:0 5px 0 #46a302;margin-top:14px}
+.bigbtn:active{transform:translateY(4px);box-shadow:0 1px 0 #46a302}
+.bigbtn:disabled{background:#e5e5e5;color:#afafaf;box-shadow:0 5px 0 #c7c7c7}
+.bigbtn.blue{background:#1cb0f6;box-shadow:0 5px 0 #1899d6}
+.bigbtn.ghost{background:#fff;color:#1cb0f6;box-shadow:none;border:2px solid #e5e5e5}
+.line{display:flex;gap:10px;margin:10px 0}.ava{width:40px;height:40px;border-radius:50%;background:#ddf4ff;display:grid;place-items:center;font-size:21px;flex:0 0 auto}
+.chat{background:#f7f7f7;border:2px solid #e5e5e5;border-radius:16px;padding:10px 13px;flex:1}
+.ro{font-size:18px;font-weight:900}.pron{color:#ff9600;font-weight:700;font-size:14px}.si{color:#666;font-weight:700;font-size:14px}
+.spk{background:#1cb0f6;color:#fff;border:0;border-radius:10px;padding:4px 10px;font-size:15px;box-shadow:0 3px 0 #1899d6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:14px;padding:8px 12px;font-weight:800;background:#fff}
+.chip small{color:#999;font-weight:800}
+/* exercise */
+.exhead{display:flex;align-items:center;gap:14px;padding:18px 0 6px}
+.xbtn{background:none;border:0;font-size:26px;color:#afafaf;font-weight:900;padding:2px}
+.pbar{flex:1;height:16px;background:#e5e5e5;border-radius:99px;overflow:hidden}
+.pbar i{display:block;height:100%;background:#58cc02;border-radius:99px;transition:width .35s;position:relative}
+.pbar i:after{content:"";position:absolute;left:8px;right:8px;top:3px;height:5px;border-radius:99px;background:rgba(255,255,255,.35)}
+.exheart{color:#ff4b4b;font-weight:900;font-size:18px}
+.extitle{font-size:24px;font-weight:900;margin:22px 0 6px}
+.exsub{color:#777;font-weight:700;margin:0 0 14px}
+.prompt{font-size:26px;font-weight:900;border:2px solid #e5e5e5;border-radius:18px;padding:18px;text-align:center;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #e5e5e5;border-bottom-width:4px;border-radius:16px;padding:15px 16px;font-size:18px;font-weight:800;margin:10px 0;color:#3c3c3c}
+.opt.sel{border-color:#84d8ff;background:#ddf4ff;color:#1899d6}
+.opt .num{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #e5e5e5;border-radius:8px;font-size:14px;margin-right:10px;color:#afafaf}
+.opt.sel .num{border-color:#84d8ff;color:#1899d6}
+.listenbtn{width:110px;height:110px;border-radius:24px;border:0;background:#1cb0f6;color:#fff;font-size:52px;box-shadow:0 6px 0 #1899d6;display:block;margin:18px auto}
+.listenbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #1899d6}
+.answerline{min-height:58px;border-bottom:2px solid #e5e5e5;display:flex;flex-wrap:wrap;gap:8px;padding:8px 2px;align-content:flex-start}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;justify-content:center}
+.word{border:2px solid #e5e5e5;border-bottom-width:4px;background:#fff;border-radius:14px;padding:10px 14px;font-size:17px;font-weight:800}
+.word.used{opacity:.25;pointer-events:none}
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.matchgrid .opt{margin:0;text-align:center}
+.opt.good{border-color:#a5ed6e;background:#d7ffb8;color:#58a700;opacity:.65;pointer-events:none}
+.opt.bad{border-color:#ffb2b2;background:#ffdfe0;color:#ea2b2b;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* feedback footer */
+.feed{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:18px 16px 22px;display:none}
+.feed .in{max-width:560px;margin:auto}
+.feed.ok{background:#d7ffb8}.feed.no{background:#ffdfe0}
+.feed h3{margin:0 0 4px;font-size:22px}.feed.ok h3{color:#58a700}.feed.no h3{color:#ea2b2b}
+.feed p{margin:0 0 6px;font-weight:800;color:#555}
+.feed .bigbtn{margin-top:10px}.feed.no .bigbtn{background:#ff4b4b;box-shadow:0 5px 0 #d33131}
+/* complete */
+.complete{text-align:center;padding:36px 0 10px}
+.complete .trophy{font-size:96px;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.complete h2{color:#ffc800;font-size:30px;margin:8px 0}
+.rewardrow{display:flex;gap:12px;justify-content:center;margin:20px 0}
+.reward{border:2px solid #e5e5e5;border-radius:18px;padding:12px 18px;min-width:110px}
+.reward b{font-size:24px;display:block}.reward span{color:#999;font-weight:900;font-size:13px}
+.confetti{position:fixed;top:-14px;width:10px;height:16px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+.hide{display:none!important}
+.statsgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.statcard{border:2px solid #e5e5e5;border-radius:18px;padding:16px}
+.statcard b{font-size:28px;display:block}.statcard span{color:#999;font-weight:900}
+.week{display:flex;gap:8px;justify-content:space-between;margin:12px 0}
+.day{flex:1;text-align:center;font-weight:900;color:#afafaf;font-size:13px}
+.day i{display:grid;place-items:center;width:38px;height:38px;margin:6px auto 0;border-radius:50%;background:#e5e5e5;font-style:normal;font-size:17px}
+.day.on{color:#ff9600}.day.on i{background:#ff9600;color:#fff}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#3c3c3c;color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:70;display:none;max-width:92vw;text-align:center}
+.speaking{animation:spkpulse .55s infinite alternate!important;outline:3px solid #84d8ff}
+@keyframes spkpulse{from{transform:scale(1)}to{transform:scale(1.09)}}
+.voicebtn{display:block;margin:14px auto 2px;background:#ddf4ff;color:#1899d6;border:2px solid #84d8ff;border-bottom-width:4px;border-radius:14px;padding:11px 18px;font-weight:900;font-size:15px}
+</style></head><body>
+
+<div class="topbar"><div class="in">
+  <div class="flag" title="Română">🇷🇴</div>
+  <div class="stat streak" title="Streak">🔥 <span id="stStreak">0</span></div>
+  <div class="stat gems" title="Gems">💎 <span id="stGems">0</span></div>
+  <div class="stat xpstat" title="XP">⭐ <span id="stXp">0</span></div>
+  <div class="stat hearts" title="Hearts">❤️ <span id="stHearts">5</span></div>
+</div></div>
+
+<div class="wrap" id="homeView">
+  <div class="unit"><div><h2>Unit 1: රුමේනියාවේ ජීවිතය</h2><p>පාඩම් 6ක් • සිංහලෙන් රුමේනියානු</p></div>
+  <button class="guide" onclick="toast('පාඩමක් ඔබලා පටන් ගන්න. හරි උත්තරයකට XP ලැබෙනවා, වැරදුණොත් හදවතක් අඩු වෙනවා!')">📖 Guide</button></div>
+
+  <div class="goal">
+    <svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#e5e5e5" stroke-width="8"/>
+    <circle id="goalRing" cx="32" cy="32" r="27" fill="none" stroke="#ffc800" stroke-width="8" stroke-linecap="round" stroke-dasharray="170" stroke-dashoffset="170" transform="rotate(-90 32 32)"/>
+    <text x="32" y="38" text-anchor="middle" id="goalTxt">0/30</text></svg>
+    <div><h3>🎯 අද දවසේ ඉලක්කය</h3><p id="goalSub">XP 30ක් ගන්න. හැමදාම පුහුණු වුණොත් 🔥 streak එක වැඩි වෙනවා!</p></div>
+  </div>
+
+  <div class="mascot" id="mascotRow"></div>
+  <button class="voicebtn" onclick="speak('Bună ziua! Mulțumesc.',this)">🔊 ශබ්දය පරීක්ෂා කරන්න — Bună ziua!</button>
+  <div class="path" id="path"></div>
+  <p style="text-align:center;color:#afafaf;font-weight:800">ඊළඟ Units ඉක්මනින් එනවා… 🚀</p>
+</div>
+
+<div class="wrap hide" id="statsView">
+  <h2 style="margin:20px 0 4px">📊 මගේ ප්‍රගතිය</h2>
+  <p style="color:#777;font-weight:700;margin:0">ඔයාගේ ගමන මෙතනින් බලන්න.</p>
+  <div class="week" id="weekRow"></div>
+  <div class="statsgrid" id="statsGrid"></div>
+  <button class="bigbtn ghost" onclick="if(confirm('ප්‍රගතිය ඔක්කොම මකන්නද?')){localStorage.removeItem(KEY);location.reload()}">ප්‍රගතිය reset කරන්න</button>
+</div>
+
+<div class="wrap hide" id="exView"></div>
+
+<div class="bottomnav" id="bottomNav"><div class="in">
+  <button class="on" id="navLearn" onclick="showView('home')">🏠<span>ඉගෙන ගන්න</span></button>
+  <button id="navPractice" onclick="practice()">🏋️<span>පුහුණුව</span></button>
+  <button id="navStats" onclick="showView('stats')">📊<span>ප්‍රගතිය</span></button>
+  <button onclick="toast('Română සිංහලෙන් v0.2 — අපේම original gamified course එක. Login / paid version එක පස්සේ එනවා.')">🦉<span>තවත්</span></button>
+</div></div>
+
+<div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
+<div class="feed" id="feed"><div class="in" id="feedIn"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const L=[
+{id:'greet',ico:'👋',title:'ආයුබෝවන් කියමු',sub:'Salutări — මුලින්ම හමුවීම',
+lines:[['🧑','Bună ziua!','බූනැ සීවා','සුබ දවසක්! (ගෞරවයෙන්)'],['👩','Bună ziua! Cum vă numiți?','බූනැ සීවා! කුම් ව numීට්ස්?','සුබ දවසක්! ඔබේ නම කුමක්ද?'],['🧑','Mă numesc Sachith. Sunt din Sri Lanka.','මැ numෙස්ක්... සුන්ට් දින් ශ්‍රී ලංකා','මගේ නම සචිත්. මම ශ්‍රී ලංකාවෙන්.'],['👩','Încântat de cunoștință!','ඉන්කන්තාත් දෙ කුනොෂ්තීන්ත්සා','හමුවීම සතුටක්!']],
+vocab:[['Bună ziua','සුබ දවසක්'],['Mulțumesc','ස්තූතියි'],['Te rog','කරුණාකර'],['La revedere','ආයුබෝවන් (යද්දී)'],['Da / Nu','ඔව් / නැහැ'],['Scuzați-mă','සමාවෙන්න']]},
+{id:'work',ico:'🍕',title:'රැකියාවේදී',sub:'La muncă — pizza / kitchen',
+lines:[['👨‍🍳','Astăzi avem multe comenzi.','අස්තෑසි අවෙම් මුල්තෙ කොමෙන්සි','අද අපට orders ගොඩක් තියෙනවා.'],['🧑','Înțeleg. Încep acum.','ඉන්ත්සෙලෙග්. ඉන්චෙප් අකුම්','තේරෙනවා. මම දැන් පටන් ගන්නවා.'],['👨‍🍳','Ai nevoie de ajutor?','අයි නෙවෝයි දෙ අජුතෝර්?','ඔයාට උදව් ඕනද?'],['🧑','Da, te rog. Unde este făina?','දා, තෙ රෝග්. උන්දෙ යෙස්තෙ ෆායිනා?','ඔව් කරුණාකර. පිටි කොහෙද?']],
+vocab:[['muncă','රැකියාව'],['comandă','order එක'],['ajutor','උදව්'],['făină','පිටි'],['cuptor','oven එක'],['gata','ලෑස්තියි']]},
+{id:'shop',ico:'🛒',title:'කඩේදී',sub:'La magazin — මිල අහමු',
+lines:[['🧑','Cât costă pâinea?','කත් කොස්තැ පයිනියා?','පාන් කීයද?'],['👩','Cinci lei.','චින්චි ලෙයි','ලෙයි පහයි.'],['🧑','Vreau două, vă rog.','ව්‍රියාවු දෝවා, ව රෝග්','මට දෙකක් ඕන, කරුණාකර.'],['👩','Poftiți. Mulțumesc!','පොෆ්තීට්ස්. මුල්ත්සුමෙස්ක්!','මෙන්න. ස්තූතියි!']],
+vocab:[['cât costă','කීයද?'],['pâine','පාන්'],['apă','වතුර'],['lapte','කිරි'],['bani','සල්ලි'],['card','කාඩ් එක']]},
+{id:'doctor',ico:'🏥',title:'වෛද්‍යවරයා ළඟ',sub:'La doctor — අසනීප වුණාම',
+lines:[['🧑','Mă doare capul.','මැ දෝආරෙ කාපුල්','මගේ ඔළුව රිදෙනවා.'],['👩‍⚕️','De când?','දෙ කන්ද්?','කවදා ඉඳන්ද?'],['🧑','De ieri. Am febră.','දෙ යේරි. අම් ෆෙබ්‍රැ','ඊයේ ඉඳන්. උණ තියෙනවා.'],['👩‍⚕️','Luați acest medicament.','ලුවාට්ස් අචෙස්ත් මෙදිකමෙන්ත්','මේ බෙහෙත ගන්න.']],
+vocab:[['durere','වේදනාව'],['febră','උණ'],['medicament','බෙහෙත'],['spital','රෝහල'],['farmacie','ෆාමසිය'],['urgent','හදිසි']]},
+{id:'travel',ico:'🚌',title:'ගමන් බිමන්',sub:'Transport — බස් / දුම්රිය',
+lines:[['🧑','Unde este stația de autobuz?','උන්දෙ යෙස්තෙ ස්තාත්සියා දෙ අවුතොබූස්?','බස් නැවතුම කොහෙද?'],['👩','Drept înainte, apoi la stânga.','ද්‍රෙප්ත් ඉනාඉන්තෙ, අපෝයි ලා ස්තන්ගා','කෙලින්ම ගිහින් වමට.'],['🧑','Un bilet, vă rog.','උන් බිලෙත්, ව රෝග්','ටිකට් එකක් කරුණාකර.'],['👩','Poftiți biletul.','පොෆ්තීට්ස් බිලෙතුල්','මෙන්න ටිකට් එක.']],
+vocab:[['stație','නැවතුම'],['bilet','ටිකට් එක'],['stânga','වම'],['dreapta','දකුණ'],['tren','දුම්රිය'],['aeroport','ගුවන්තොටුපළ']]},
+{id:'family',ico:'❤️',title:'පවුල ගැන',sub:'Familia — ආදරණීය වචන',
+lines:[['🧑','Soția mea este în Sri Lanka.','සෝත්සියා මියා යෙස්තෙ ඉන් ශ්‍රී ලංකා','මගේ බිරිඳ ශ්‍රී ලංකාවේ ඉන්නවා.'],['👩','Îți este dor de ea?','ඉත්ස් යෙස්තෙ දෝර් දෙ යා?','ඔයාට ඇයව මතක් වෙනවද?'],['🧑','Da, foarte mult. Vorbim în fiecare zi.','දා, ෆෝආර්තෙ මුල්ත්. වොර්බීම් ඉන් ෆියෙකාර්ෙ සි','ඔව්, ගොඩක්. අපි හැමදාම කතා කරනවා.'],['👩','Te iubesc','තෙ ඉයුබෙස්ක්','මම ඔයාට ආදරෙයි']],
+vocab:[['soție','බිරිඳ'],['soț','ස්වාමිපුරුෂයා'],['familie','පවුල'],['casă','ගෙදර'],['dor','මතක් වීම'],['iubire','ආදරය']]},
+];
+const KEY='roGameV2', GOAL=30;
+let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S={xp:0,gems:20,hearts:5,streak:0,lastDay:'',todayXp:0,today:'',done:{},days:[]};
+const todayStr=()=>new Date().toISOString().slice(0,10);
+if(S.today!==todayStr()){S.today=todayStr();S.todayXp=0;S.hearts=5}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+save();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3400)}
+/* Voice: many Android phones / in-app WebViews have NO Romanian TTS voice,
+   so plain speechSynthesis with lang='ro-RO' fails silently ("voice වැඩ නෑ").
+   Chain: 1) device Romanian voice if present 2) online Romanian voice (audio)
+   3) Sinhala toast explaining the fix. Button pulses while speaking. */
+let VOICES=[];function loadVoices(){try{VOICES=('speechSynthesis' in window)?(speechSynthesis.getVoices()||[]):[]}catch(e){VOICES=[]}}
+if('speechSynthesis' in window){loadVoices();try{speechSynthesis.onvoiceschanged=loadVoices}catch(e){}}
+let curAudio=null,curBtn=null,uttRef=null,speakSeq=0;
+function markSpeaking(btn,on){if(curBtn&&curBtn!==btn)curBtn.classList.remove('speaking');curBtn=on?btn:null;if(btn)btn.classList.toggle('speaking',!!on)}
+function voiceFail(auto){if(!auto)toast('🔊 ශබ්දය play වුණේ නෑ බොක්ක. Internet එක check කරන්න, නැත්නම් phone එකේ Settings → Text-to-speech වලින් Romanian voice එක download කරන්න. උච්චාරණය වචනය යටින් තියෙනවා.')}
+function speakOnline(t,btn,auto,seq){
+const hosts=['https://translate.google.com/translate_tts','https://translate.googleapis.com/translate_tts'];
+let i=0;
+const tryNext=()=>{if(seq!==speakSeq)return;
+if(i>=hosts.length){markSpeaking(btn,false);voiceFail(auto);return}
+const a=new Audio(hosts[i++]+'?ie=UTF-8&client=tw-ob&tl=ro&q='+encodeURIComponent(t));
+curAudio=a;let settled=false;
+const fail=()=>{if(!settled){settled=true;tryNext()}};
+a.onended=()=>{settled=true;markSpeaking(btn,false)};
+a.onerror=fail;
+try{const p=a.play();if(p&&p.catch)p.catch(fail)}catch(e){fail()}};
+tryNext();}
+function speak(t,btn,auto){
+const seq=++speakSeq;
+try{if(curAudio){curAudio.pause();curAudio=null}}catch(e){}
+try{if('speechSynthesis' in window)speechSynthesis.cancel()}catch(e){}
+markSpeaking(btn||null,true);
+const proceed=()=>{if(seq!==speakSeq)return;loadVoices();
+const roVoice=VOICES.find(v=>/^ro([-_]|$)/i.test(v.lang||''));
+if(!('speechSynthesis' in window)||!roVoice){speakOnline(t,btn,auto,seq);return}
+try{const u=new SpeechSynthesisUtterance(t);uttRef=u;u.lang='ro-RO';u.voice=roVoice;u.rate=.82;
+let started=false,finished=false;
+const watchdog=setTimeout(()=>{if(!started&&!finished&&seq===speakSeq)speakOnline(t,btn,auto,seq)},1200);
+u.onstart=()=>{started=true;clearTimeout(watchdog)};
+u.onend=()=>{finished=true;clearTimeout(watchdog);markSpeaking(btn,false)};
+u.onerror=()=>{finished=true;clearTimeout(watchdog);if(seq===speakSeq)speakOnline(t,btn,auto,seq)};
+speechSynthesis.resume();
+/* Android Chrome drops the utterance if speak() follows cancel() instantly */
+setTimeout(()=>{if(seq===speakSeq)try{speechSynthesis.speak(u)}catch(e){speakOnline(t,btn,auto,seq)}},60);
+}catch(e){speakOnline(t,btn,auto,seq)}};
+/* voices load async on Android — give them one short chance on first tap */
+if('speechSynthesis' in window&&!VOICES.length){loadVoices();if(!VOICES.length){setTimeout(proceed,300);return}}
+proceed();}
+let AC;function beep(ok){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.frequency.value=ok?880:220;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.35);o.start();o.stop(AC.currentTime+.36);if(ok)setTimeout(()=>{const o2=AC.createOscillator(),g2=AC.createGain();o2.connect(g2);g2.connect(AC.destination);o2.frequency.value=1318;g2.gain.setValueAtTime(.1,AC.currentTime);g2.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.4);o2.start();o2.stop(AC.currentTime+.41)},110)}catch(e){}}
+/* original mascot: Romi the lynx (not Duolingo's owl) */
+function mascotSVG(size){return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" role="img" aria-label="Romi">
+<path d="M28 34 L20 8 L44 22Z" fill="#b07a45"/><path d="M92 34 L100 8 L76 22Z" fill="#b07a45"/>
+<path d="M30 30 L26 16 L40 24Z" fill="#5b3a1e"/><path d="M90 30 L94 16 L80 24Z" fill="#5b3a1e"/>
+<ellipse cx="60" cy="66" rx="42" ry="40" fill="#d99a55"/>
+<ellipse cx="60" cy="84" rx="24" ry="18" fill="#f6e3c8"/>
+<circle cx="44" cy="58" r="7" fill="#2b1c0e"/><circle cx="76" cy="58" r="7" fill="#2b1c0e"/>
+<circle cx="46.5" cy="55.5" r="2.4" fill="#fff"/><circle cx="78.5" cy="55.5" r="2.4" fill="#fff"/>
+<path d="M54 76 Q60 72 66 76 Q63 82 60 82 Q57 82 54 76Z" fill="#8a4b3a"/>
+<path d="M60 82 Q60 88 52 88 M60 82 Q60 88 68 88" stroke="#8a4b3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<circle cx="33" cy="72" r="3" fill="#b07a45"/><circle cx="87" cy="72" r="3" fill="#b07a45"/><circle cx="40" cy="38" r="3" fill="#b07a45"/><circle cx="80" cy="38" r="3" fill="#b07a45"/>
+</svg>`}
+function level(id){return Math.min(5,S.done[id]||0)}
+function unlocked(i){return i===0||(S.done[L[i-1].id]||0)>0}
+function currentIdx(){const i=L.findIndex(l=>!(S.done[l.id]>0));return i<0?L.length-1:i}
+function renderTop(){$('stStreak').textContent=S.streak;$('stGems').textContent=S.gems;$('stXp').textContent=S.xp;$('stHearts').textContent=S.hearts;
+const p=Math.min(1,S.todayXp/GOAL);$('goalRing').style.strokeDashoffset=170*(1-p);$('goalTxt').textContent=Math.min(S.todayXp,GOAL)+'/'+GOAL;
+if(S.todayXp>=GOAL)$('goalSub').textContent='✅ අද ඉලක්කය ඉවරයි! එල වැඩක් බොක්ක!';}
+function renderHome(){renderTop();
+const ci=currentIdx(),allDone=L.every(l=>S.done[l.id]>0);
+$('mascotRow').innerHTML=mascotSVG(92)+`<div class="bubble">${allDone?'ඔක්කොම පාඩම් ඉවරයි! 🏆 ආයෙත් කරලා crown level වැඩි කරමු!':S.streak>0?`🔥 දින ${S.streak}ක streak එකක්! අදත් පාඩමක් කරමුද?`:'ආයුබෝවන්! මම Romi 🐾 අද පළමු පාඩම පටන් ගමු!'}</div>`;
+const offs=[0,58,104,58,0,-58,-104,-58];
+$('path').innerHTML=L.map((l,i)=>{const un=unlocked(i),lv=level(l.id),cur=i===ci&&!allDone;
+return `<div class="nodewrap" style="transform:translateX(${offs[i%offs.length]}px)">
+${cur?'<div class="starttag">START</div>':''}
+<button class="node ${!un?'locked':lv>0?'done':''} ${cur?'current':''}" onclick="openLesson(${i})" aria-label="${esc(l.title)}">${!un?'🔒':lv>=5?'👑':l.ico}</button>
+<div class="nodelabel">${esc(l.title)}</div><div class="nodesub">${esc(l.sub)}</div>
+${lv>0?`<div class="crowns">${'👑'.repeat(lv)}${'⚪'.repeat(5-lv)}</div>`:''}
+</div>`}).join('');}
+function showView(v){$('homeView').classList.toggle('hide',v!=='home');$('statsView').classList.toggle('hide',v!=='stats');$('exView').classList.add('hide');
+$('bottomNav').classList.remove('hide');$('navLearn').classList.toggle('on',v==='home');$('navStats').classList.toggle('on',v==='stats');
+if(v==='stats')renderStats();if(v==='home')renderHome();scrollTo(0,0)}
+function renderStats(){const names=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+$('weekRow').innerHTML=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));const iso=d.toISOString().slice(0,10);
+return `<div class="day ${S.days.includes(iso)?'on':''}">${names[d.getDay()]}<i>${S.days.includes(iso)?'🔥':'·'}</i></div>`}).join('');
+const doneCount=L.filter(l=>S.done[l.id]>0).length;
+$('statsGrid').innerHTML=`
+<div class="statcard"><b>🔥 ${S.streak}</b><span>දින streak එක</span></div>
+<div class="statcard"><b>⭐ ${S.xp}</b><span>මුළු XP</span></div>
+<div class="statcard"><b>💎 ${S.gems}</b><span>Gems</span></div>
+<div class="statcard"><b>❤️ ${S.hearts}</b><span>Hearts</span></div>
+<div class="statcard"><b>📚 ${doneCount}/${L.length}</b><span>ඉවර කළ පාඩම්</span></div>
+<div class="statcard"><b>👑 ${L.reduce((a,l)=>a+level(l.id),0)}</b><span>Crown levels</span></div>`;}
+/* lesson sheet */
+function openLesson(i){if(!unlocked(i)){toast('🔒 කලින් පාඩම ඉවර කළාම මේක open වෙනවා!');beep(false);return}
+const l=L[i],lv=level(l.id);
+$('sheet').innerHTML=`<div style="text-align:center;font-size:56px">${l.ico}</div>
+<h2 style="text-align:center">${esc(l.title)}</h2><p class="sub" style="text-align:center">${esc(l.sub)}${lv>0?` • Crown level ${lv}/5`:''}</p>
+<h3>💬 දෙබස</h3>
+${l.lines.map(x=>`<div class="line"><div class="ava">${x[0]}</div><div class="chat"><div class="ro">${esc(x[1])} <button class="spk" data-t="${esc(x[1])}" onclick="speak(this.dataset.t,this)">🔊</button></div><div class="pron">${esc(x[2])}</div><div class="si">${esc(x[3])}</div></div></div>`).join('')}
+<h3>📚 වචන</h3><div class="chips">${l.vocab.map(v=>`<button class="chip" data-t="${esc(v[0])}" onclick="speak(this.dataset.t,this)">${esc(v[0])} 🔊<br><small>${esc(v[1])}</small></button>`).join('')}</div>
+<button class="bigbtn" onclick="startLesson(${i})">▶ පටන් ගන්න (+15 XP)</button>
+<button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`;
+$('overlay').classList.add('open');}
+function closeSheet(){$('overlay').classList.remove('open')}
+$('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet()});
+/* exercises */
+let EX=null;
+function opts(correct,pool){return shuffle([correct,...shuffle(pool.filter(x=>x!==correct)).slice(0,2)])}
+function buildExercises(l){
+const v=l.vocab,ex=[];
+ex.push({type:'choice',title:'මේකේ තේරුම තෝරන්න',prompt:v[0][0],speak:v[0][0],options:opts(v[0][1],v.map(x=>x[1])),answer:v[0][1]});
+ex.push({type:'choice',title:'රුමේනියානුවෙන් කියන්නේ කොහොමද?',prompt:v[1][1],options:opts(v[1][0],v.map(x=>x[0])),answer:v[1][0]});
+ex.push({type:'listen',title:'අහලා හරි වචනය තෝරන්න',speak:v[2][0],options:opts(v[2][0],v.map(x=>x[0])),answer:v[2][0]});
+const line=[...l.lines].sort((a,b)=>a[1].split(' ').length-b[1].split(' ').length)[0];
+const words=line[1].replace(/[.!?]/g,'').split(/\s+/).filter(Boolean);
+if(words.length>=2&&words.length<=7){const distract=shuffle(l.lines.flatMap(x=>x[1].replace(/[.!?]/g,'').split(/\s+/)).filter(w=>!words.includes(w))).slice(0,2);
+ex.push({type:'build',title:'වාක්‍යය හදන්න',sub:'තේරුම: '+line[3],words,answer:words.join(' '),bank:shuffle([...words,...distract])});}
+ex.push({type:'match',title:'ගැලපෙන ජෝඩු ඔබන්න',pairs:shuffle(v).slice(0,4)});
+ex.push({type:'choice',title:'මේකේ තේරුම තෝරන්න',prompt:v[3][0],speak:v[3][0],options:opts(v[3][1],v.map(x=>x[1])),answer:v[3][1]});
+ex.push({type:'listen',title:'අහලා හරි වචනය තෝරන්න',speak:v[4][0],options:opts(v[4][0],v.map(x=>x[0])),answer:v[4][0]});
+ex.push({type:'choice',title:'රුමේනියානුවෙන් කියන්නේ කොහොමද?',prompt:v[5][1],options:opts(v[5][0],v.map(x=>x[0])),answer:v[5][0]});
+return ex;}
+function startLesson(i){closeSheet();
+if(S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+EX={li:i,exs:buildExercises(L[i]),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
+showEx();}
+function practice(){const open=L.map((l,i)=>i).filter(i=>unlocked(i));const i=open[Math.floor(Math.random()*open.length)];
+if(S.hearts<=0){refillSheet();return}
+EX={li:i,exs:shuffle(buildExercises(L[i])).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};
+showEx();}
+function refillSheet(){$('sheet').innerHTML=`<div style="text-align:center;font-size:64px">💔</div><h2 style="text-align:center">Hearts ඉවරයි!</h2>
+<p class="sub" style="text-align:center">💎 ${S.gems}ක් තියෙනවා. Hearts පුරවන්න 💎 20ක් යනවා. නැත්නම් හෙට උදේට නිකන්ම පිරෙනවා.</p>
+<button class="bigbtn blue" onclick="refill()">💎 20 — Hearts පුරවන්න</button>
+<button class="bigbtn ghost" onclick="closeSheet()">පස්සේ එන්නම්</button>`;$('overlay').classList.add('open');}
+function refill(){if(S.gems>=20)S.gems-=20;S.hearts=5;save();closeSheet();renderTop();toast('❤️ Hearts පිරුණා! දැන් පාඩම පටන් ගන්න.')}
+function exHeader(){const p=EX.idx/EX.exs.length*100;
+return `<div class="exhead"><button class="xbtn" onclick="quitEx()">✕</button><div class="pbar"><i style="width:${p}%"></i></div><div class="exheart">❤️ ${S.hearts}</div></div>`}
+function showEx(){$('homeView').classList.add('hide');$('statsView').classList.add('hide');$('bottomNav').classList.add('hide');
+const v=$('exView');v.classList.remove('hide');$('feed').style.display='none';scrollTo(0,0);
+const e=EX.exs[EX.idx];EX.sel=null;EX.picked=[];EX.matchSel=null;EX.matchDone=0;EX.matchWrong=false;
+let body='';
+if(e.type==='choice'){body=`<div class="extitle">${e.title}</div>
+<div class="prompt">${esc(e.prompt)} ${e.speak?`<button class="spk" data-t="${esc(e.speak)}" onclick="speak(this.dataset.t,this)">🔊</button>`:''}</div>
+${e.options.map((o,j)=>`<button class="opt" data-opt="${esc(o)}" onclick="pickOpt(this)"><span class="num">${j+1}</span>${esc(o)}</button>`).join('')}
+<button class="bigbtn" id="checkBtn" disabled onclick="checkChoice()">පරීක්ෂා කරන්න</button>`}
+else if(e.type==='listen'){body=`<div class="extitle">${e.title}</div><p class="exsub">ශබ්දය අහන්න ලොකු බොත්තම ඔබන්න.</p>
+<button class="listenbtn" data-t="${esc(e.speak)}" onclick="speak(this.dataset.t,this)">🔊</button>
+${e.options.map((o,j)=>`<button class="opt" data-opt="${esc(o)}" onclick="pickOpt(this)"><span class="num">${j+1}</span>${esc(o)}</button>`).join('')}
+<button class="bigbtn" id="checkBtn" disabled onclick="checkChoice()">පරීක්ෂා කරන්න</button>`;
+setTimeout(()=>speak(e.speak,null,true),350);}
+else if(e.type==='build'){body=`<div class="extitle">${e.title}</div><p class="exsub">${esc(e.sub)}</p>
+<div class="answerline" id="ansLine"></div>
+<div class="bank" id="bank">${e.bank.map((w,j)=>`<button class="word" id="bw${j}" onclick="tapWord(${j})">${esc(w)}</button>`).join('')}</div>
+<button class="bigbtn" id="checkBtn" disabled onclick="checkBuild()">පරීක්ෂා කරන්න</button>`}
+else if(e.type==='match'){const left=shuffle(e.pairs.map(p=>p[0])),right=shuffle(e.pairs.map(p=>p[1]));
+body=`<div class="extitle">${e.title}</div><p class="exsub">රුමේනියානු වචනයයි සිංහල තේරුමයි ගලපන්න.</p>
+<div class="matchgrid"><div>${left.map(w=>`<button class="opt" data-side="L" data-val="${esc(w)}" onclick="tapMatch(this)">${esc(w)}</button>`).join('')}</div>
+<div>${right.map(w=>`<button class="opt" data-side="R" data-val="${esc(w)}" onclick="tapMatch(this)">${esc(w)}</button>`).join('')}</div></div>`}
+v.innerHTML=exHeader()+body;}
+function pickOpt(b){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');EX.sel=b.dataset.opt;$('checkBtn').disabled=false}
+function tapWord(j){const e=EX.exs[EX.idx],w=e.bank[j];EX.picked.push({j,w});$('bw'+j).classList.add('used');
+$('ansLine').innerHTML=EX.picked.map((p,k)=>`<button class="word" onclick="untapWord(${k})">${esc(p.w)}</button>`).join('');
+$('checkBtn').disabled=EX.picked.length===0;speak(w,$('bw'+j))}
+function untapWord(k){const p=EX.picked.splice(k,1)[0];$('bw'+p.j).classList.remove('used');
+$('ansLine').innerHTML=EX.picked.map((q,m)=>`<button class="word" onclick="untapWord(${m})">${esc(q.w)}</button>`).join('');
+$('checkBtn').disabled=EX.picked.length===0}
+function tapMatch(b){const e=EX.exs[EX.idx];
+if(b.dataset.side==='L')speak(b.dataset.val,b);
+if(!EX.matchSel){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');EX.matchSel=b;return}
+if(EX.matchSel===b)return;
+if(EX.matchSel.dataset.side===b.dataset.side){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));b.classList.add('sel');EX.matchSel=b;return}
+const a=EX.matchSel.dataset.side==='L'?EX.matchSel:b, c=EX.matchSel.dataset.side==='R'?EX.matchSel:b;
+const pair=e.pairs.find(p=>p[0]===a.dataset.val);
+if(pair&&pair[1]===c.dataset.val){a.classList.add('good');c.classList.add('good');a.classList.remove('sel');EX.matchSel=null;EX.matchDone++;beep(true);
+if(EX.matchDone>=e.pairs.length)setTimeout(()=>grade(!EX.matchWrong,'ජෝඩු ඔක්කොම ගැලපුවා!'),450);}
+else{b.classList.add('bad');EX.matchSel.classList.add('bad');EX.matchWrong=true;beep(false);
+setTimeout(()=>{document.querySelectorAll('.opt.bad').forEach(o=>o.classList.remove('bad','sel'));EX.matchSel=null},550);}}
+function checkChoice(){const e=EX.exs[EX.idx];grade(EX.sel===e.answer,'හරි උත්තරය: '+e.answer)}
+function checkBuild(){const e=EX.exs[EX.idx],got=EX.picked.map(p=>p.w).join(' ');grade(got===e.answer,'හරි වාක්‍යය: '+e.answer)}
+const PRAISE=['එල වැඩක් බොක්ක! 🎉','සුපිරි! 🔥','හරියටම හරි! ⭐','නියමයි! 💪'];
+function grade(ok,correctText){beep(ok);
+if(ok)EX.correct++;else{S.hearts=Math.max(0,S.hearts-1);save()}
+const f=$('feed');f.className='feed '+(ok?'ok':'no');f.style.display='block';
+$('feedIn').innerHTML=`<h3>${ok?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'අයියෝ, වැරදුණා 💔'}</h3>
+${ok?'':`<p>${esc(correctText)}</p>`}
+<button class="bigbtn" onclick="nextEx()">ඉදිරියට යන්න</button>`;
+document.querySelectorAll('#exView button').forEach(b=>b.disabled=true);
+const hb=document.querySelector('.exheart');if(hb)hb.textContent='❤️ '+S.hearts;}
+function nextEx(){$('feed').style.display='none';
+if(S.hearts<=0){failEx();return}
+EX.idx++;if(EX.idx>=EX.exs.length)completeEx();else showEx();}
+function quitEx(){if(confirm('පාඩමෙන් අයින් වෙන්නද? ප්‍රගතිය නැති වෙනවා.')){$('feed').style.display='none';EX=null;showView('home')}}
+function failEx(){$('exView').innerHTML=`<div class="complete"><div class="trophy">💔</div><h2 style="color:#ff4b4b">Hearts ඉවරයි!</h2>
+<p style="font-weight:800;color:#777">කමක් නෑ බොක්ක, වැරදීම් වලින් තමයි ඉගෙන ගන්නේ.<br>Hearts පුරවලා ආයෙත් උත්සාහ කරමු.</p>
+<button class="bigbtn blue" onclick="refill();showView('home')">💎 Hearts පුරවන්න</button>
+<button class="bigbtn ghost" onclick="showView('home')">මුල් පිටුවට</button></div>`;EX=null;}
+function confetti(){const cols=['#58cc02','#ffc800','#1cb0f6','#ff4b4b','#ce82ff'];
+for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';
+d.style.background=cols[i%cols.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';
+d.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+function completeEx(){const l=L[EX.li],total=EX.exs.length,acc=Math.round(EX.correct/total*100);
+const xpGain=EX.practice?10:15,gemGain=acc===100?10:5;
+S.xp+=xpGain;S.todayXp+=xpGain;S.gems+=gemGain;
+const t=todayStr(),y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+if(S.lastDay!==t){S.streak=(S.lastDay===y)?S.streak+1:1;S.lastDay=t;if(!S.days.includes(t))S.days.push(t)}
+if(!EX.practice)S.done[l.id]=Math.min(5,(S.done[l.id]||0)+1);
+save();confetti();beep(true);
+$('exView').innerHTML=`<div class="complete"><div class="trophy">🏆</div>
+${mascotSVG(110)}
+<h2>පාඩම ඉවරයි!</h2>
+<p style="font-weight:900;color:#777">${esc(l.title)} • හරි උත්තර ${EX.correct}/${total} (${acc}%)</p>
+<div class="rewardrow">
+<div class="reward"><b style="color:#ffc800">+${xpGain} ⭐</b><span>XP</span></div>
+<div class="reward"><b style="color:#1cb0f6">+${gemGain} 💎</b><span>GEMS</span></div>
+<div class="reward"><b style="color:#ff9600">🔥 ${S.streak}</b><span>STREAK</span></div>
+</div>
+${S.todayXp>=GOAL?'<p style="font-weight:900;color:#58a700">🎯 අද දවසේ ඉලක්කය සම්පූර්ණයි!</p>':`<p style="font-weight:800;color:#999">අද ඉලක්කයට තව XP ${GOAL-S.todayXp}ක් ඕන.</p>`}
+<button class="bigbtn" onclick="showView('home')">ඉදිරියට යන්න</button></div>`;
+EX=null;renderTop();}
+renderHome();
+</script></body></html>
