@@ -1,7 +1,9 @@
-# Română සිංහලෙන් — Romanian course (v0.2 gamified)
+# Română සිංහලෙන් — Romanian course (v0.3 gamified)
 Sinhala-first Romanian course for Sri Lankans in Romania, Duolingo-style but fully original (own mascot "Romi the lynx", own lessons/design — no Duolingo assets).
 Gamified: winding lesson path with locked/unlocked nodes, START tag, crown levels (repeat lessons to level up to 5), 🔥 daily streak, ⭐ XP, 💎 gems, ❤️ hearts (wrong answer −1, refill with gems or next day), daily goal ring (30 XP), progress bar, correct/wrong feedback footer with sounds, confetti completion screen, practice mode, stats view with week streak calendar.
 Exercises per lesson (8): meaning choice, reverse choice, listening (ro-RO TTS), word-bank sentence building, tap-the-pairs matching. Lesson sheet keeps dialogue with Sinhala pronunciation + meaning and vocab chips with audio.
 Lessons: greetings, work (pizza/kitchen), shop, doctor, transport, family. State in localStorage (`roGameV2`).
-Voice: device Romanian TTS voice if present, else online Romanian voice fallback (many Android phones/WebViews have no ro voice and fail silently); speaker buttons pulse while speaking, Sinhala toast if both fail, voice-test button on home. (Fixed 2026-12-31: speaker onclick quotes were broken, so taps did nothing.)
+Voice: embedded base64 MP3 clips (125 clips, Piper ro_RO-mihai-medium generated offline at build time) for every dialogue line, vocab word and word-bank word, so audio works offline / in in-app WebViews / on phones with no Romanian TTS voice. Fallback for other text: device Romanian voice, then online voice, then Sinhala toast. Speaker buttons pulse while speaking; voice-test button on home. (2026-12-31: online/device TTS still failed on the user phone, so audio was embedded; file is now ~565KB.)
 Open index.html — no build step. Next: more units/lessons, spaced repetition, accounts/login, paid tier; deploy under future domain subdomain (e.g. romana.<domain>) alongside Life Mapping.
+
+Video: video/lesson-01-greetings.mp4 — 47s vertical (720x1280) Lesson 1 teaching sample, Sinhala on-screen explanation + Romanian voice clips reused from the app (listen twice, then repeat-aloud pause), recap card. Rebuild: python3 video/build_video.py. Thumbnail: video/thumbnail.png.
