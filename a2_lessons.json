@@ -1,0 +1,168 @@
+{
+    "lessons": [
+        {
+            "category": "Listening",
+            "completed": false,
+            "hasAudio": true,
+            "id": "l1",
+            "subline": "Slow/normal audio with \u0103, \u00e2, \u00ee, \u0219, \u021b transcript toggle",
+            "title": "Personal introductions & family details"
+        },
+        {
+            "category": "Listening",
+            "completed": false,
+            "hasAudio": true,
+            "id": "l2",
+            "subline": "Schedules, bills, phone numbers, appointment times",
+            "title": "Everyday numbers, prices, dates & time"
+        },
+        {
+            "category": "Listening",
+            "completed": false,
+            "hasAudio": true,
+            "id": "l3",
+            "subline": "Bus/train stations, store hours, street directions",
+            "title": "Public announcements & directions"
+        },
+        {
+            "category": "Listening",
+            "completed": false,
+            "hasAudio": true,
+            "id": "l4",
+            "subline": "Renting terms, shift changes, simple landlord calls",
+            "title": "Workplace & housing dialogues"
+        },
+        {
+            "category": "Listening",
+            "completed": false,
+            "hasAudio": true,
+            "id": "l5",
+            "subline": "Symptoms, prescriptions, clinic check-in",
+            "title": "Doctor, pharmacy & emergency basics"
+        },
+        {
+            "category": "Reading",
+            "completed": false,
+            "hasAudio": false,
+            "id": "r1",
+            "subline": "Short real-world labels and warnings",
+            "title": "Street signs, notices & opening hours"
+        },
+        {
+            "category": "Reading",
+            "completed": false,
+            "hasAudio": false,
+            "id": "r2",
+            "subline": "Confirmations, invitations, simple cancellations",
+            "title": "Short messages, SMS & emails"
+        },
+        {
+            "category": "Reading",
+            "completed": false,
+            "hasAudio": false,
+            "id": "r3",
+            "subline": "Prices, discounts, quantities, product labels",
+            "title": "Menus, receipts & shopping ads"
+        },
+        {
+            "category": "Reading",
+            "completed": false,
+            "hasAudio": false,
+            "id": "r4",
+            "subline": "Name, address, CNP/ID fields, utility notices",
+            "title": "Basic forms & official documents"
+        },
+        {
+            "category": "Reading",
+            "completed": false,
+            "hasAudio": false,
+            "id": "r5",
+            "subline": "Present, simple past (perfect compus), and near future",
+            "title": "Short stories & daily routine passages"
+        },
+        {
+            "category": "Speaking",
+            "completed": false,
+            "hasAudio": true,
+            "id": "s1",
+            "subline": "Name, country, residence in Romania, daily work",
+            "title": "Introduce yourself & describe your job"
+        },
+        {
+            "category": "Speaking",
+            "completed": false,
+            "hasAudio": true,
+            "id": "s2",
+            "subline": "Polite forms (v\u0103 rog, mul\u021bumesc, c\u00e2t cost\u0103)",
+            "title": "Order food, shop & ask for prices"
+        },
+        {
+            "category": "Speaking",
+            "completed": false,
+            "hasAudio": true,
+            "id": "s3",
+            "subline": "Left/right, near/far, tickets, stops",
+            "title": "Ask for directions & use transport"
+        },
+        {
+            "category": "Speaking",
+            "completed": false,
+            "hasAudio": true,
+            "id": "s4",
+            "subline": "Clinic, bank, landlord, rescheduling a time",
+            "title": "Book an appointment & handle problems"
+        },
+        {
+            "category": "Speaking",
+            "completed": false,
+            "hasAudio": true,
+            "id": "s5",
+            "subline": [
+                "Using simple time markers (ieri, m\u00e2ine, s\u0103pt\u0103m\u00e2na trecut\u0103)"
+            ],
+            "title": "Talk about past weekend & future plans"
+        },
+        {
+            "category": "Writing",
+            "completed": false,
+            "hasAudio": false,
+            "id": "w1",
+            "subline": "Accurate spelling and Romanian diacritics",
+            "title": "Fill out personal information forms"
+        },
+        {
+            "category": "Writing",
+            "completed": false,
+            "hasAudio": false,
+            "id": "w2",
+            "subline": "Arriving late, meeting time, quick thanks",
+            "title": "Write a short SMS or casual message"
+        },
+        {
+            "category": "Writing",
+            "completed": false,
+            "hasAudio": false,
+            "id": "w3",
+            "subline": "Requesting an appointment or asking for details",
+            "title": "Write a simple email or request"
+        },
+        {
+            "category": "Writing",
+            "completed": false,
+            "hasAudio": false,
+            "id": "w4",
+            "subline": "5\u20138 connected sentences with basic connectors (\u0219i, dar, pentru c\u0103)",
+            "title": "Describe your home, family, or routine"
+        },
+        {
+            "category": "Writing",
+            "completed": false,
+            "hasAudio": false,
+            "id": "w5",
+            "subline": "Short guided prompt with self-check rubric",
+            "title": "A2 mock writing check"
+        }
+    ],
+    "targetLevel": "A2",
+    "track": "A2_PR_GATE"
+}
