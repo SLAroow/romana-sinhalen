@@ -315,7 +315,7 @@ body.mode-advanced .sentcard{border-radius:10px}
 <script>
 const L=[
 {id:'greet',img:'greet',ico:'👋',title:'ආයුබෝවන් කියමු',sub:'Salutări — මුලින්ම හමුවීම',
-lines:[['🧑','Bună ziua!','බූනැ සීවා','සුබ දවසක්! (ගෞරවයෙන්)'],['👩','Bună ziua! Cum vă numiți?','බූනැ සීවා! කුම් ව numීට්ස්?','සුබ දවසක්! ඔබේ නම කුමක්ද?'],['🧑','Mă numesc Sachith. Sunt din Sri Lanka.','මැ numෙස්ක්... සුන්ට් දින් ශ්‍රී ලංකා','මගේ නම සචිත්. මම ශ්‍රී ලංකාවෙන්.'],['👩','Încântat de cunoștință!','ඉන්කන්තාත් දෙ කුනොෂ්තීන්ත්සා','හමුවීම සතුටක්!']],
+lines:[['🧑','Bună ziua!','බූනැ සීවා','සුබ දවසක්! (ගෞරවයෙන්)'],['👩','Bună ziua! Cum vă numiți?','බූනැ සීවා! කුම් වු නුමිට්ස්?','සුබ දවසක්! ඔබේ නම කුමක්ද?'],['🧑','Mă numesc Sachith. Sunt din Sri Lanka.','මැ නුමෙස්ක්... සුන්ට් දින් ශ්‍රී ලංකා','මගේ නම සචිත්. මම ශ්‍රී ලංකාවෙන්.'],['👩','Încântată de cunoștință!','ඉන්කන්තාත් දෙ කුනොෂ්තීන්ත්සා','හමුවීම සතුටක්!']],
 vocab:[['Bună ziua','සුබ දවසක්','img:handshake'],['Mulțumesc','ස්තූතියි','🙏'],['Te rog','කරුණාකර','🤲'],['La revedere','ආයුබෝවන් (යද්දී)','img:goodbye'],['Da / Nu','ඔව් / නැහැ','✅❌'],['Scuzați-mă','සමාවෙන්න','🙇']]},
 {id:'work',img:'work',ico:'🍕',title:'රැකියාවේදී',sub:'La muncă — pizza / kitchen',
 lines:[['👨‍🍳','Astăzi avem multe comenzi.','අස්තෑසි අවෙම් මුල්තෙ කොමෙන්සි','අද අපට orders ගොඩක් තියෙනවා.'],['🧑','Înțeleg. Încep acum.','ඉන්ත්සෙලෙග්. ඉන්චෙප් අකුම්','තේරෙනවා. මම දැන් පටන් ගන්නවා.'],['👨‍🍳','Ai nevoie de ajutor?','අයි නෙවෝයි දෙ අජුතෝර්?','ඔයාට උදව් ඕනද?'],['🧑','Da, te rog. Unde este făina?','දා, තෙ රෝග්. උන්දෙ යෙස්තෙ ෆායිනා?','ඔව් කරුණාකර. පිටි කොහෙද?']],
@@ -612,7 +612,7 @@ function renderTop(){$('stStreak').textContent=S.streak;$('stGems').textContent=
 const p=Math.min(1,S.todayXp/GOAL);$('goalRing').style.strokeDashoffset=170*(1-p);$('goalTxt').textContent=Math.min(S.todayXp,GOAL)+'/'+GOAL;
 if(S.todayXp>=GOAL)$('goalSub').textContent='✅ අද ඉලක්කය ඉවරයි! එල වැඩක් බොක්ක!';}
 
-const MODES=[['beginner','පටන් ගන්න','Beginner • game විදිහට'],['medium','මධ්‍යම','Medium • typing එක්ක'],['advanced','උසස්','Advanced • professional']];
+const MODES=[['beginner','පටන් ගන්න','පටන් ගන්න • game විදිහට'],['medium','මධ්‍යම','මධ්‍යම • typing එක්ක'],['advanced','උසස්','Advanced • professional']];
 function setMode(m){S.mode=m;save();document.body.className='mode-'+m;renderHome();toast('මට්ටම: '+MODES.find(x=>x[0]===m)[1])}
 function renderMode(){document.body.className='mode-'+S.mode;const w=$('modeBar');if(!w)return;
 w.innerHTML=MODES.map(m=>`<button class="${S.mode===m[0]?'on':''}" onclick="setMode('${m[0]}')">${m[1]}<small>${m[2]}</small></button>`).join('');}
@@ -708,7 +708,7 @@ showEx();}
 function genderTag(w){if(S.mode==='beginner')return'';const g=GENDER[w.toLowerCase()];return g?` <span style="background:#eef6ff;color:#1cb0f6;border-radius:7px;padding:1px 6px;font-size:12px">${g}</span>`:''}
 function renderGrammar(){const w=$('grammarWrap');if(!w)return;
 w.innerHTML=`<h2 style="text-align:center;margin:24px 0 4px">📐 ව්‍යාකරණ — Grammar</h2>
-<p style="text-align:center;color:#777;font-weight:700;margin:0 0 10px">ක්ලාස් එකක් වගේ පියවරෙන් පියවර. ${S.mode==='beginner'?'කැමති නම් දැන්ම බලන්න පුළුවන්, lock නෑ.':'Medium/Advanced අයට අත්‍යවශ්‍යයි.'}</p>
+<p style="text-align:center;color:#777;font-weight:700;margin:0 0 10px">ක්ලාස් එකක් වගේ පියවරෙන් පියවර. ${S.mode==='beginner'?'කැමති නම් දැන්ම බලන්න පුළුවන්, lock නෑ.':'මධ්‍යම/උසස් අයට අත්‍යවශ්‍යයි.'}</p>
 <div class="jobgrid">${GRAM.map((g,i)=>`<button class="jobcard" onclick="openGram(${i})"><div class="jico">${g.ico}</div><b>${esc(g.title.split('—')[1]||g.title)}</b><span>${esc(g.sub)} • වචන ${g.vocab.length}ක්</span></button>`).join('')}
 <div class="jobcard locked"><div class="jico">🔤</div><b>ව්‍යාකරණ සම්පූර්ණයි 🎉</b><span>පාඩම් 34ම සූදානම්</span></div></div>`;}
 function openGram(i){const g=GRAM[i];
@@ -947,4 +947,264 @@ EX=null;renderTop();}
 renderHome();
 const _hv=location.hash.replace('#','');if(NAV.some(n=>n[0]===_hv))showView(_hv);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
-</script></body></html>
+</script>
+<style id="RESTRUCTURE-V2">
+:root{--c-bg:#fff;--c-ink:#3c3c3c;--c-mut:#777;--c-line:#e5e5e5;--c-brand:#58cc02;--c-brand-d:#46a302;--c-blue:#1cb0f6;--c-gold:#ffc800;--c-red:#ff4b4b;--sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--r:16px;--tap:48px;--safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px)}
+.topbar{position:sticky;top:0;z-index:60;padding-top:var(--safe-t)}
+.hdrsearch{position:relative;flex:1;max-width:340px;margin:0 var(--sp-3)}
+.hdrsearch input{width:100%;height:var(--tap);border:2px solid var(--c-line);border-radius:14px;padding:0 var(--sp-4);font:inherit;font-weight:700;box-sizing:border-box}
+.searchres{position:absolute;top:calc(var(--tap) + var(--sp-2));left:0;right:0;background:var(--c-bg);border:2px solid var(--c-line);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.16);max-height:60vh;overflow:auto;padding:var(--sp-2)}
+.searchres button{display:flex;width:100%;min-height:var(--tap);align-items:center;gap:var(--sp-2);border:0;background:none;text-align:left;font:inherit;font-weight:800;color:var(--c-ink);border-radius:12px;padding:var(--sp-2)}
+.searchres button:hover{background:#f7f7f7}.searchres small{color:var(--c-mut);font-weight:700}
+.bottomnav{padding-bottom:var(--safe-b)}.bottomnav button{min-height:56px;min-width:var(--tap)}
+button,.tagbtn,.opt{min-height:var(--tap)}
+.meta{color:var(--c-mut);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.filters{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-3) 0}
+.filters select{min-height:var(--tap);border:2px solid var(--c-line);border-radius:12px;font:inherit;font-weight:800;padding:0 var(--sp-3);background:var(--c-bg)}
+.unitbar{height:10px;background:var(--c-line);border-radius:99px;overflow:hidden;margin:var(--sp-2) 0}.unitbar i{display:block;height:100%;background:var(--c-brand)}
+.empty,.errbox{border:2px dashed var(--c-line);border-radius:var(--r);padding:var(--sp-5);text-align:center;color:var(--c-mut);font-weight:800}
+.errbox{border-color:var(--c-red);color:var(--c-red)}
+.skel{border-radius:var(--r);background:linear-gradient(90deg,#eee,#f7f7f7,#eee);min-height:84px;margin:var(--sp-2) 0;animation:sk 1.2s infinite}
+@keyframes sk{50%{opacity:.55}}
+.moregrid{display:grid;gap:var(--sp-2)}.moregrid button{min-height:56px;text-align:left;font:inherit;font-weight:900;border:2px solid var(--c-line);background:var(--c-bg);border-radius:var(--r);padding:0 var(--sp-4)}
+.hero{border:2px solid var(--c-line);border-radius:20px;padding:var(--sp-5);margin:var(--sp-3) 0}
+.alpha{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:var(--sp-2)}
+.alpha button{min-height:64px;border:2px solid var(--c-line);background:var(--c-bg);border-radius:14px;font:inherit;font-weight:900}
+.pass{color:var(--c-brand-d);font-weight:900}.fail{color:var(--c-red);font-weight:900}
+@media(max-width:760px){.hdrsearch{display:none}.topstats .gems{display:none}}
+@media(max-width:430px){.lessoncard b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+</style>
+<script>
+/* RESTRUCTURE-V2: header search, routing, tags/filters, exams, practice, more/guide, lesson0 */
+const UNITS9=[['පළමු පියවර',1,19],['රැකියාවේදී',20,30],['නගරය වටා',31,40],['සෞඛ්‍යය',41,50],['ලියකියවිලි සහ නිල ජීවිතය',51,60],['සමාජ ජීවිතය',61,70],['ගමන්',71,80],['අනාගතය සහ වෘත්තිය',81,90],['ප්‍රවීණත්වය',91,100]];
+const unitOf=i=>UNITS9.findIndex(u=>i+1>=u[1]&&i+1<=u[2])+1;
+const lvlOf=i=>unitOf(i)<=3?'A1':unitOf(i)<=6?'A2':'B1';
+const SKILLS=['කතා කිරීම','ඇසීම','වචන','වාක්‍ය'];
+let fLevel='',fSkill='',fStatus='',routing=false;
+S.examBest=S.examBest||{}; if(S.sound===undefined)S.sound=true;
+function route(path){if(routing)return;try{history.pushState(null,'','#/'+path)}catch(e){}}
+const _showView=showView; showView=function(v){_showView(v);route(v==='home'?'home':v)};
+const _openLesson=openLesson; openLesson=function(i){_openLesson(i);route('lessons/'+(i+1))};
+const _openGram=openGram; openGram=function(i){_openGram(i);route('grammar/'+(i+1))};
+const _openJob=openJob; openJob=function(i){_openJob(i);route('jobs/'+(i+1))};
+const _openConv=openConv; openConv=function(i,k){_openConv(i,k);if(!k)route('conv/'+(i+1))};
+function applyRoute(){const p=location.hash.replace(/^#\/?/,'').split('/');routing=true;
+ try{
+  if(p[0]==='lessons'&&p[1]){showView('lessons');openLesson(Math.min(99,Math.max(0,+p[1]-1)))}
+  else if(p[0]==='grammar'&&p[1]){showView('grammar');openGram(+p[1]-1)}
+  else if(p[0]==='jobs'&&p[1]){showView('jobs');openJob(+p[1]-1)}
+  else if(p[0]==='conv'&&p[1]){showView('conv');openConv(+p[1]-1)}
+  else if(p[0]==='exam'){showView('exam');if(p[1]==='placement')placementStart();else if(p[1]==='final')openLesson(99);else if(p[1]==='language')openLesson(83);else if(p[1]&&p[1].startsWith('unit'))openLesson((+p[1].slice(4))*10-1)}
+  else if(p[0]==='practice'){practiceLanding()}
+  else if(['home','lessons','exam','grammar','jobs','stats','conv'].includes(p[0]))showView(p[0]);
+ }finally{routing=false}}
+addEventListener('popstate',applyRoute); addEventListener('hashchange',()=>{if(!routing)applyRoute()});
+/* header search / dictionary */
+(function(){const bar=document.querySelector('.topbar .in');if(!bar)return;
+ const d=document.createElement('div');d.className='hdrsearch';
+ d.innerHTML='<input id="hdrSearch" placeholder="🔎 හොයන්න — පාඩම, වචනය, ව්‍යාකරණ" aria-label="හොයන්න"><div class="searchres" id="hdrRes" hidden></div>';
+ bar.insertBefore(d,bar.querySelector('.topstats'));
+ const inp=d.querySelector('input'),res=d.querySelector('#hdrRes');
+ inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();if(q.length<2){res.hidden=true;return}
+  const out=[];
+  L.forEach((l,i)=>{if(l.title.toLowerCase().includes(q)||(l.sub||'').toLowerCase().includes(q))out.push(['📚',`${i+1}. ${l.title}`,lvlOf(i)+' • '+UNITS9[unitOf(i)-1][0],`openLesson(${i})`]);
+   l.vocab.forEach(v=>{if(v[0].toLowerCase().includes(q)||v[1].includes(inp.value.trim()))out.push(['🔤',v[0],v[1]+' • පාඩම '+(i+1),`openLesson(${i})`])})});
+  GRAM.forEach((g,i)=>{if(g.title.toLowerCase().includes(q))out.push(['📐',g.title,'ව්‍යාකරණ',`showView('grammar');openGram(${i})`])});
+  JOBS.forEach((j,i)=>{if(j.title.includes(inp.value.trim()))out.push(['💼',j.title,'රැකියාව',`showView('jobs');openJob(${i})`])});
+  CONV.forEach((c,i)=>{if(c.title.includes(inp.value.trim()))out.push(['💬',c.title,'සංවාදය',`showView('conv');openConv(${i})`])});
+  res.innerHTML=out.slice(0,12).map(o=>`<button onclick="document.getElementById('hdrRes').hidden=true;${o[3]}">${o[0]}<span>${esc(o[1])}<br><small>${esc(o[2])}</small></span></button>`).join('')||'<div class="empty">ගැලපෙන දෙයක් නෑ</div>';
+  res.hidden=false});
+ document.addEventListener('click',e=>{if(!d.contains(e.target))res.hidden=true});
+})();
+/* bottom nav: Learn Lessons Exams Practice More */
+(function(){const bn=$('bottomNav');if(!bn)return;const btns=bn.querySelectorAll('button');
+ if(btns[3]){btns[3].innerHTML='🏋️<span>පුහුණුව</span>';btns[3].onclick=()=>practiceLanding()}
+ if(btns[4]){btns[4].innerHTML='☰<span>තවත්</span>';btns[4].onclick=()=>moreSheet()}
+})();
+function sheetHTML(html){$('sheet').innerHTML=html;$('overlay').classList.add('open');$('sheet').scrollTop=0}
+function moreSheet(){sheetHTML(`<h2 style="text-align:center">☰ තවත්</h2><div class="moregrid">
+ <button onclick="profileSheet()">👤 මගේ profile එක</button>
+ <button onclick="guideSheet()">🧭 මාර්ගෝපදේශය — කොහොමද පාවිච්චි කරන්නේ</button>
+ <button onclick="lesson0()">🔤 පාඩම 0 — අක්ෂර සහ උච්චාරණය</button>
+ <button onclick="S.sound=!S.sound;save();moreSheet()">${S.sound?'🔊':'🔇'} ශබ්දය: ${S.sound?'on':'off'}</button>
+ <button onclick="shopSheet()">💎 Gems shop — 💎 ${S.gems} (Hearts පුරවන්න 20)</button>
+ <button onclick="aboutSheet()">ℹ️ අපි ගැන / privacy</button>
+ <button onclick="if(confirm('ප්‍රගතිය ඔක්කොම reset කරන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය reset කරන්න</button>
+ <button onclick="closeSheet()">✖️ වහන්න</button></div>`)}
+function shopSheet(){sheetHTML(`<h2 style="text-align:center">💎 Gems shop</h2><p class="sub" style="text-align:center">ඔබට 💎 ${S.gems}ක් තියෙනවා. Hearts ❤️ ${S.hearts}/5</p><div class="moregrid">
+ <button onclick="if(S.gems>=20){S.gems-=20;S.hearts=5;save();renderTop();shopSheet()}else toast('💎 මදි — පාඩමක් ඉවර කරලා gems ගන්න')">❤️ Hearts පුරවන්න — 💎 20</button>
+ <button onclick="moreSheet()">← ආපහු</button></div>`)}
+function guideSheet(){sheetHTML(`<h2 style="text-align:center">🧭 මාර්ගෝපදේශය</h2>
+ <p><b>1.</b> උඩ මෙනුවෙන් කොටස තෝරන්න: පාඩම්, විභාග, ව්‍යාකරණ, සංවාද, රැකියා, ප්‍රගතිය.</p>
+ <p><b>2.</b> පාඩම් පිළිවෙලට යන්න, නැත්නම් search එකෙන් හොයන්න. පාඩම් lock නෑ.</p>
+ <p><b>3.</b> හැම Unit එකක් අගම විභාග කොටසේ Unit test එකක් තියෙනවා. Pass වෙන්න 70%ක් ඕන.</p>
+ <p><b>4.</b> 🔊 ඔබලා Romanian ශබ්දය අහන්න, හඬින් කියලා පුහුණු වෙන්න.</p>
+ <p><b>5.</b> ප්‍රගතිය මේ phone එකේම save වෙනවා.</p>
+ <button class="bigbtn" onclick="moreSheet()">හරි</button>`)}
+function aboutSheet(){sheetHTML(`<h2 style="text-align:center">ℹ️ Română සිංහලෙන්</h2>
+ <p>රුමේනියාවේ ඉන්න ශ්‍රී ලාංකිකයන්ට Romanian භාෂාව සිංහලෙන් ඉගෙන ගන්න හදපු නොමිලේ පාඨමාලාවක්. පාඩම් 100යි, ව්‍යාකරණ 34යි, සංවාද 56යි, රැකියා 12යි.</p>
+ <p><b>Privacy:</b> account එකක් නෑ. ප්‍රගතිය සහ profile එක මේ උපාංගයේ browser එකේ විතරයි save වෙන්නේ, server එකකට යන්නේ නෑ.</p>
+ <p><b>Feedback:</b> වැරැද්දක් දැක්කොත් Sachith ට කියන්න.</p>
+ <button class="bigbtn" onclick="moreSheet()">හරි</button>`)}
+function lesson0(){const A=[['a','ආ','casă'],['ă','ඇ (කෙටි)','masă'],['â','අ් (ගැඹුරු)','România'],['î','අ් (මුල/අග)','în'],['b','බ්','bine'],['c','ක් / ච් (e,i ඉදිරියේ)','casă / ce'],['d','ද්','da'],['e','එ','este'],['f','ෆ්','foarte'],['g','ග් / ජ් (e,i)','gata / gel'],['h','හ්','hotel'],['i','ඉ','bine'],['j','ෂ් (මෘදු)','jos'],['l','ල්','la'],['m','ම්','mare'],['n','න්','nu'],['o','ඔ','om'],['p','ප්','pe'],['r','ර් (දඟර)','România'],['s','ස්','sunt'],['ș','ෂ්','școală'],['t','ත්','tu'],['ț','ට්ස්','țară'],['u','උ','unde'],['v','ව්','vorbesc'],['z','ස් (හඬ සහිත)','zi']];
+ sheetHTML(`<h2 style="text-align:center">🔤 පාඩම 0 — අක්ෂර සහ උච්චාරණය</h2>
+ <p class="sub" style="text-align:center">Romanian අක්ෂර 31යි. විශේෂ: ă â î ș ț. අක්ෂරය ඔබලා උදාහරණ වචනය අහන්න.</p>
+ <div class="alpha">${A.map(a=>`<button onclick="speak('${a[2]}',this)">${a[0]}<br><small>${a[1]}</small><br><small>${a[2]} 🔊</small></button>`).join('')}</div>
+ <p><b>උච්චාරණ නීති:</b> ce/ci = චෙ/චි, ge/gi = ජෙ/ජි, che/chi = කෙ/කි, ghe/ghi = ගෙ/ගි. වචන අග -i බොහෝ විට නිහඬයි.</p>
+ <button class="bigbtn" onclick="closeSheet();openLesson(0)">පාඩම 1ට යමු ▶</button>
+ <button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`);route('lessons/0')}
+/* lessons with units/tags/filters */
+renderLessons=function(keepFocus){
+ const q=lessonQuery.trim().toLowerCase();let html='',shown=0;
+ html+=`<div class="filters">
+  <select onchange="fLevel=this.value;renderLessons(true)" aria-label="මට්ටම"><option value="">මට්ටම: ඔක්කොම</option>${['A1','A2','B1'].map(x=>`<option ${fLevel===x?'selected':''}>${x}</option>`).join('')}</select>
+  <select onchange="fSkill=this.value;renderLessons(true)" aria-label="දක්ෂතාව"><option value="">දක්ෂතාව: ඔක්කොම</option>${SKILLS.map(x=>`<option ${fSkill===x?'selected':''}>${x}</option>`).join('')}</select>
+  <select onchange="fStatus=this.value;renderLessons(true)" aria-label="තත්ත්වය"><option value="">තත්ත්වය: ඔක්කොම</option><option value="todo" ${fStatus==='todo'?'selected':''}>තවම ඉවර නැති</option><option value="done" ${fStatus==='done'?'selected':''}>ඉවර කළ</option></select>
+  <button class="tagbtn" onclick="lesson0()">🔤 පාඩම 0</button></div>`;
+ UNITS9.forEach((u,ui)=>{const items=[];
+  for(let i=u[1]-1;i<u[2];i++){const l=L[i],lv=level(l.id);
+   if(fLevel&&lvlOf(i)!==fLevel)continue;
+   if(fSkill&&SKILLS[i%4]!==fSkill)continue;
+   if(fStatus==='todo'&&lv>0)continue; if(fStatus==='done'&&!lv)continue;
+   if(q&&!(String(i+1)===q||l.title.toLowerCase().includes(q)||(l.sub||'').toLowerCase().includes(q)||l.vocab.some(v=>v[0].toLowerCase().includes(q)||v[1].includes(lessonQuery.trim()))))continue;
+   items.push(i)}
+  if(!items.length)return; shown+=items.length;
+  const done=items.filter(i=>level(L[i].id)>0).length,total=u[2]-u[1]+1,udone=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
+  html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvlOf(u[1]-1)} • ඉවරයි ${udone}/${total} • ඔක්කොම open</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
+   +items.map(i=>{const l=L[i],lv=level(l.id);const isTest=(i+1)%10===0&&i<99;
+    return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b><span class="meta">${lvlOf(i)} • ${SKILLS[i%4]} • විනාඩි 5 • +15 XP${isTest?' • Unit '+unitOf(i-1)+' test':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම නෑ'}</span></span><span class="tag">${isTest?'විභාගය':'Unit '+unitOf(i)}</span></button>`}).join('')+'</div>'});
+ $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. Filter එක වෙනස් කරලා බලන්න.</div>');
+ renderPlanned();
+ if(keepFocus){const inp=$('lessonSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}};
+/* exams with scores/pass/best */
+function bestLine(k){const b=S.examBest[k];return b?`හොඳම: ${b.pct}% (${b.date}) • ${b.pct>=70?'<span class="pass">Pass ✅</span>':'<span class="fail">තවම pass නෑ</span>'}`:'තවම කරලා නෑ • Pass වෙන්න 70%ක් ඕන'}
+renderExam=function(){const reviews=[19,29,39,49,59,69,79,89];
+ $('examView').innerHTML=`<div class="pagehead"><h2>📝 විභාග කොටස</h2><p>පාඩම් වලින් වෙනම. හැම විභාගයකම pass ලකුණ 70%යි, හොඳම ලකුණ save වෙනවා.</p></div>
+ <div class="examgrid">
+  <button class="catcard" onclick="route('exam/placement');placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>Placement — වචන විතරයි, ප්‍රශ්න 12ක්<br>${bestLine('placement')}</span></button>
+  <button class="catcard" onclick="route('exam/language');openLesson(83)"><span class="ico">🗣️</span><b>භාෂා විභාගය</b><span>පාඩම 84 — විභාග format එක, වචන, mock පුහුණුව<br>${bestLine(L[83].id)}</span></button>
+  <button class="catcard" onclick="route('exam/final');openLesson(99)"><span class="ico">🏆</span><b>අවසාන විභාගය</b><span>පාඩම 100 — මිශ්‍ර, විනාඩි 20ක් ඇතුළත කරන්න<br>${bestLine(L[99].id)}</span></button>
+  <button class="catcard" onclick="practiceLanding()"><span class="ico">🏋️</span><b>පුහුණුව</b><span>විභාගයට කලින් පුහුණු වෙන්න</span></button>
+ </div>
+ <div class="unithead"><h3>🔁 Unit Tests</h3><p>Unit එකක් ඉවර වුණාම ඒකේ test එක කරන්න</p></div>
+ <div class="lessongrid">${reviews.map((i,k)=>{const l=L[i];return `<button class="lessoncard" onclick="route('exam/unit${k+1}');openLesson(${i})"><span class="num">${l.ico}</span><span><b>Unit ${k+1} test — පාඩම ${i+1}</b><span class="meta">${esc(l.title)} • ${bestLine(l.id)}</span></span><span class="tag">විභාගය</span></button>`}).join('')}</div>
+ <div id="examWeak"></div>`;
+ const w=$('weakWrap');if(w&&w.innerHTML)$('examWeak').innerHTML=w.innerHTML};
+const _completeEx=completeEx; completeEx=function(){const l=EX&&(EX.Lobj||L[EX.li]),acc=EX?Math.round(EX.correct/EX.exs.length*100):0;
+ if(l&&EX&&!EX.practice){const b=S.examBest[l.id];if(!b||acc>b.pct)S.examBest[l.id]={pct:acc,date:todayStr()}}
+ _completeEx();renderTop()};
+const _placementAns=placementAns; placementAns=function(btn,o){const last=PL&&PL.idx===PL.qs.length-1;_placementAns(btn,o);
+ if(last){const pct=Math.round(PL.score/PL.qs.length*100),b=S.examBest.placement;if(!b||pct>b.pct){S.examBest.placement={pct,date:todayStr()};save()}}};
+/* practice landing */
+function practiceLanding(){route('practice');
+ sheetHTML(`<h2 style="text-align:center">🏋️ පුහුණුව</h2><p class="sub" style="text-align:center">මට්ටමට ගැලපෙන පුහුණුවක් තෝරන්න. පටන් ගන්න අයට මුල් පාඩම් වලින්ම එනවා.</p>
+ <div class="filters"><select id="prLevel"><option value="">මට්ටම: මගේ මට්ටම</option><option>A1</option><option>A2</option><option>B1</option></select>
+ <select id="prTopic"><option value="">මාතෘකාව: ඔක්කොම</option>${UNITS9.map((u,i)=>`<option value="${i+1}">Unit ${i+1} ${u[0]}</option>`).join('')}</select></div>
+ <div class="moregrid">
+ <button onclick="practiceStart('mixed')">🔀 මිශ්‍ර පුහුණුව</button>
+ <button onclick="closeSheet();weakReview()">🎯 දුර්වල වචන</button>
+ <button onclick="practiceStart('listen')">🎧 ඇසීම</button>
+ <button onclick="practiceStart('type')">⌨️ ලිවීම (typing)</button>
+ <button onclick="practiceStart('job')">💼 රැකියා වචන${S.job!==undefined&&JOBS[S.job]?' — '+esc(JOBS[S.job].title):''}</button>
+ <button onclick="practiceStart('conv')">💬 සංවාද වාක්‍ය</button>
+ <button onclick="closeSheet()">✖️ වහන්න</button></div>`)}
+function practiceStart(kind){closeSheet();if(S.hearts<=0&&S.mode==='beginner'){refillSheet();return}
+ const lv=document.getElementById('prLevel'),tp=document.getElementById('prTopic');
+ let pool=L.map((l,i)=>i);
+ if(lv&&lv.value)pool=pool.filter(i=>lvlOf(i)===lv.value);
+ else if(S.mode==='beginner')pool=pool.filter(i=>i<30);
+ if(tp&&tp.value)pool=pool.filter(i=>unitOf(i)===+tp.value);
+ if(!pool.length)pool=L.map((l,i)=>i).slice(0,30);
+ const i=pool[Math.floor(Math.random()*pool.length)];
+ let exs=shuffle(buildExercises(L[i]));
+ if(kind==='listen')exs=exs.filter(e=>/listen|audio|hear/i.test(e.type||'')).concat(exs).slice(0,6);
+ if(kind==='type')exs=exs.filter(e=>/type|write/i.test(e.type||'')).concat(exs).slice(0,6);
+ if(kind==='job'&&S.job!==undefined&&JOBS[S.job]){const j=JOBS[S.job];const pseudo={id:j.id,title:j.title,sub:j.sub,img:j.img,ico:j.ico,lines:j.lines,vocab:j.vocab};
+  EX={li:-1,Lobj:pseudo,exs:shuffle(buildExercises(pseudo)).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx();return}
+ if(kind==='conv'){const c=CONV[Math.floor(Math.random()*CONV.length)];const pseudo={id:c.id,title:c.title,sub:c.sub,img:c.img||'greet',ico:c.ico,lines:c.pairs.map(p=>[p[0][0]?'🧑':'',p[0][0],p[0][1],p[0][2]]),vocab:convSentences(c).map(s=>[s[0],s[2],'',s[1]])};
+  EX={li:-1,Lobj:pseudo,exs:shuffle(buildExercises(pseudo)).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx();return}
+ EX={li:i,exs:exs.slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx()}
+practice=practiceLanding;
+/* grammar groups + level */
+renderGrammar=function(){const w=$('grammarWrap');if(!w)return;
+ const groups=[['මූලික දේවල්',0,11],['ක්‍රියා පද සහ කාල',11,22],['වාක්‍ය හදමු',22,29],['ප්‍රවීණත්වය',29,34]];
+ w.innerHTML='<h2 style="text-align:center;margin:24px 0 4px">📐 ව්‍යාකරණ</h2><p style="text-align:center;color:var(--c-mut);font-weight:700">පියවරෙන් පියවර, කොටස් 4කට. පාඩම් වලින් මෙතනට link තියෙනවා.</p>'
+ +groups.map(g=>`<div class="unithead"><h3>${g[0]}</h3><p>ව්‍යාකරණ ${g[1]+1}–${Math.min(g[2],GRAM.length)}</p></div><div class="jobgrid">`
+  +GRAM.slice(g[1],g[2]).map((x,k)=>{const i=g[1]+k;return `<button class="jobcard" onclick="openGram(${i})"><div class="jico">${x.ico}</div><b>${esc(x.title.split('—')[1]||x.title)}</b><span class="meta">${i<11?'A1':i<22?'A2':'B1'} • වචන ${x.vocab.length}ක්</span></button>`}).join('')+'</div>').join('')};
+/* jobs chooser, sector, saved */
+renderJobs=function(){const w=$('jobsWrap');if(!w)return;
+ w.innerHTML='<h3 style="text-align:center;margin:22px 0 2px">💼 රැකියා — ඔබේ රැකියාව තෝරන්න</h3><p style="text-align:center;color:var(--c-mut);font-weight:700">තෝරපු රැකියාව save වෙනවා, පුහුණුවේදී ඒ වචන මුලින් එනවා.</p><div class="jobgrid">'
+ +JOBS.map((j,i)=>{const lv=level(j.id);return `<button class="jobcard" onclick="S.job=${i};save();openJob(${i})"><img src="${IMG[j.img]}" alt="${esc(j.title)}"><b>${j.ico} ${esc(j.title)}${S.job===i?' ⭐':''}</b><span class="meta">${esc(j.sub)}${lv>0?' • 👑 '+lv+'/5':''}</span></button>`}).join('')
+ +LOCKED_JOBS.map(j=>`<div class="jobcard locked"><div class="jico">${j[0]}</div><b>🏗️ ${esc(j[1])}</b><span>${esc(j[2])} • තවම හදලා නෑ</span></div>`).join('')+'</div>'};
+/* conversation dedupe/categories/level/search */
+renderConv=function(){const w=$('convView');const q=convQuery.trim().toLowerCase();
+ const seen=new Set(),packs=[];
+ CONV.forEach((p,i)=>{const key=p.title.replace(/\s+/g,'');if(seen.has(key))return;seen.add(key);
+  if(q&&!(p.title.toLowerCase().includes(q)||convSentences(p).some(s=>s[0].toLowerCase().includes(q)||s[2].includes(convQuery.trim()))))return;
+  packs.push({p,i})});
+ const cat=p=>/වැඩ|රැකියා|කාර්යාල/.test(p.title)?'රැකියාව':/වෛද්‍ය|සෞඛ්‍ය|ෆාමසි|හදිසි/.test(p.title)?'සෞඛ්‍යය':/බැංකු|ලියකියවිලි|පොලිසි|නිල|ගිවිසුම|බදු/.test(p.title)?'නිල කටයුතු':/ගමන්|බස්|දුම්රිය|හෝටල|වාහන/.test(p.title)?'ගමන්':/යාළුවෝ|සාද|ආරාධනා|සමාජ|ආදරය|සිනමා/.test(p.title)?'සමාජය':'දිනපතා';
+ const cats=['දිනපතා','රැකියාව','සෞඛ්‍යය','නිල කටයුතු','සමාජය','ගමන්'];
+ w.innerHTML=`<h2 style="margin:20px 0 4px">💬 එදිනෙදා සංවාද</h2><p style="color:var(--c-mut);font-weight:700;margin:0">තත්ත්වය අනුව වාක්‍ය පැකේජ ${packs.length}ක්.</p>
+ <input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න (සිංහල / Romanian)" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">`
+ +(packs.length?cats.map(c=>{const items=packs.filter(x=>cat(x.p)===c);if(!items.length)return'';
+   return `<div class="unithead"><h3>${c}</h3><p>පැකේජ ${items.length}ක්</p></div><div class="jobgrid">`
+   +items.map(({p,i})=>`<button class="jobcard" onclick="openConv(${i})"><div class="jico">${p.ico}</div><b>${esc(p.title)}</b><span class="meta">${i<19?'A1':i<38?'A2':'B1'} • වාක්‍ය ${convSentences(p).length}ක්</span></button>`).join('')+'</div>'}).join('')
+  :'<div class="empty">ගැලපෙන සංවාදයක් නෑ. වෙන වචනයක් හොයන්න.</div>')};
+/* progress per-unit + words + reset */
+const _renderStats=renderStats; renderStats=function(){_renderStats();
+ const el=document.createElement('div');el.id='unitProgress';
+ el.innerHTML='<h3>📚 Unit අනුව ප්‍රගතිය</h3>'+UNITS9.map((u,ui)=>{const total=u[2]-u[1]+1,done=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
+  return `<p style="font-weight:800;margin:8px 0 2px">Unit ${ui+1} ${u[0]} — ${done}/${total}</p><div class="unitbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`}).join('')
+  +`<h3>🔤 ඉගෙන ගත් වචන</h3><p class="meta" style="white-space:normal">${L.filter(l=>level(l.id)>0).flatMap(l=>l.vocab.map(v=>v[0])).slice(0,60).join(' • ')||'තවම නෑ — පාඩමක් ඉවර කරන්න'}</p>
+  <button class="bigbtn ghost" onclick="if(confirm('ප්‍රගතිය ඔක්කොම reset කරන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය reset කරන්න</button>`;
+ const old=document.getElementById('unitProgress');if(old)old.remove();$('statsView').appendChild(el)};
+/* home hero + unit list */
+const _renderCats=renderCats; renderCats=function(){_renderCats();
+ const g=$('catGrid');if(g&&!document.getElementById('homeExtra')){
+  const d=document.createElement('div');d.id='homeExtra';
+  d.innerHTML=`<div class="hero"><h3>🇷🇴 Romanian, සිංහලෙන්</h3><p>රුමේනියාවේ ජීවිතයට ඕන භාෂාව — රැකියාව, කඩේ, වෛද්‍යවරයා, ලියකියවිලි. දිනකට විනාඩි 5ක් ඇති.</p>
+  <div class="moregrid"><button onclick="lesson0()">🔤 පාඩම 0 — අක්ෂර මුලින්ම</button>
+  <button onclick="route('exam/placement');placementStart()">🎯 මට්ටම බලන්න (වචන test එක)</button>
+  <button onclick="guideSheet()">🧭 මාර්ගෝපදේශය</button></div></div>
+  <h3>📚 Units පිළිවෙලට</h3>`+UNITS9.map((u,ui)=>{const total=u[2]-u[1]+1,done=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
+   return `<button class="lessoncard" style="width:100%" onclick="showView('lessons')"><span class="num">${ui+1}</span><span><b>Unit ${ui+1}: ${u[0]}</b><span class="meta">පාඩම් ${u[1]}–${u[2]} • ${lvlOf(u[1]-1)} • ඉවරයි ${done}/${total}</span></span></button>`}).join('');
+  g.after(d)}};
+/* hearts one source + sound toggle */
+const _grade=grade; grade=function(ok,t){_grade(ok,t);renderTop()};
+const _speak=speak; speak=function(t,el){if(S.sound===false){toast('🔇 ශබ්දය off කරලා තියෙනවා');return}_speak(t,el)};
+/* PWA manifest (inline) + deep link on load */
+(function(){const m={name:'Română සිංහලෙන්',short_name:'Română',start_url:'.',display:'standalone',background_color:'#ffffff',theme_color:'#58cc02',icons:[]};
+ const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
+ if(location.hash.length>2)applyRoute(); else renderHome();
+})();
+</script>
+
+<style id="RESTRUCTURE-V3">
+/* token-exception: diacritics ăâîșț need extra line-height so marks never clip */
+.ro,.vro,.prompt,.chat .ro{overflow-wrap:anywhere;word-break:break-word;line-height:1.55;padding-top:2px}
+.si,.vsi,.pron,.vpron{overflow-wrap:anywhere;line-height:1.6}
+.lessoncard,.jobcard,.catcard{min-height:64px}
+.spk{min-width:48px;min-height:48px}
+.spk.speaking,.speaking{outline:3px solid var(--c-blue);outline-offset:2px}
+#audioBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + var(--safe-b));z-index:70;display:none;gap:var(--sp-2);background:var(--c-bg);border:2px solid var(--c-line);border-radius:99px;padding:var(--sp-2);box-shadow:0 10px 28px rgba(0,0,0,.18)}
+#audioBar button{min-width:48px;min-height:48px;border-radius:99px;border:2px solid var(--c-line);background:var(--c-bg);font:inherit;font-weight:900;padding:0 var(--sp-4)}
+#audioBar button.on{background:var(--c-blue);color:#fff;border-color:var(--c-blue)}
+</style>
+<script>
+/* audio repeat/slow bar, 48px targets, active state */
+let lastSpeak=null,slowAudio=false;
+const _playSrc=playSrc; playSrc=function(src,btn,auto,seq,onFail){_playSrc(src,btn,auto,seq,onFail);
+ try{if(curAudio)curAudio.playbackRate=slowAudio?0.65:1}catch(e){}};
+const _speak2=speak; speak=function(t,btn,auto){lastSpeak={t,btn};_speak2(t,btn,auto);
+ let bar=document.getElementById('audioBar');
+ if(!bar){bar=document.createElement('div');bar.id='audioBar';
+  bar.innerHTML='<button id="abRepeat" aria-label="ආයෙත් අහන්න">🔁 ආයෙත්</button><button id="abSlow" aria-label="හෙමින් අහන්න">🐢 හෙමින්</button><button id="abClose" aria-label="වහන්න">✖️</button>';
+  document.body.appendChild(bar);
+  bar.querySelector('#abRepeat').onclick=()=>{if(lastSpeak)speak(lastSpeak.t,lastSpeak.btn)};
+  bar.querySelector('#abSlow').onclick=e=>{slowAudio=!slowAudio;e.currentTarget.classList.toggle('on',slowAudio);
+   try{if(curAudio)curAudio.playbackRate=slowAudio?0.65:1}catch(err){}
+   if(lastSpeak)speak(lastSpeak.t,lastSpeak.btn)};
+  bar.querySelector('#abClose').onclick=()=>{bar.style.display='none'}}
+ bar.style.display='flex'};
+</script>
+</body></html>
