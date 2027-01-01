@@ -13,15 +13,15 @@ Built/playable lessons are marked ✅. Others are planned/locked (visible in app
 11. ✅ හදිසි අවස්ථාවක (emergency) 12. ✅ රැකියා සම්මුඛය (job interview/feelings)
 ✅ 13. දින සහ මාස (days/months) ✅ 14. කාලගුණය (weather/seasons) ✅ 15. ඇඳුම් පැළඳුම් (clothes)
 ✅ 16. සුපිරි වෙළඳසැල (supermarket) ✅ 17. බැංකුව සහ සල්ලි යැවීම (bank/remittance)
-✅ 18. දුරකථනය සහ අන්තර්ජාලය (phone/internet) 19. තැපෑල සහ පාර්සල් (post/parcels)
-20. Unit 2 review (mixed practice)
+✅ 18. දුරකථනය සහ අන්තර්ජාලය (phone/internet) ✅ 19. තැපෑල සහ පාර්සල් (post/parcels)
+✅ 20. Unit 2 review (mixed practice)
 
 ## Unit 3: රැකියාව ගැඹුරින් (21–30)
-21. මුළුතැන්ගෙයි මෙවලම් (kitchen tools) 22. ආහාර වර්ග (ingredients)
-23. සේවා මුරය සහ විවේකය (shifts/breaks) 24. ආරක්ෂාව වැඩබිමේ (workplace safety)
-25. ලෙඩ නිවාඩු (sick leave) 26. වැටුප් පත්‍රය (payslip) 27. ප්‍රධානියා එක්ක (talking to boss)
-28. සගයන් එක්ක (small talk coworkers) 29. අලුත් රැකියාවක් හොයමු (job search)
-30. Unit 3 review
+✅ 21. මුළුතැන්ගෙයි මෙවලම් (kitchen tools) ✅ 22. ආහාර වර්ග (ingredients)
+✅ 23. සේවා මුරය සහ විවේකය (shifts/breaks) ✅ 24. ආරක්ෂාව වැඩබිමේ (workplace safety)
+✅ 25. ලෙඩ නිවාඩු (sick leave) ✅ 26. වැටුප් පත්‍රය (payslip) ✅ 27. ප්‍රධානියා එක්ක (talking to boss)
+✅ 28. සගයන් එක්ක (small talk coworkers) ✅ 29. අලුත් රැකියාවක් හොයමු (job search)
+✅ 30. Unit 3 review
 
 ## Unit 4: නගරයේ ජීවිතය (31–40)
 31. දිශා අහමු (directions) 32. බස්/ට්‍රෑම්/මෙට්‍රෝ (city transport) 33. කුලී රථය (taxi/ride apps)
@@ -70,4 +70,8 @@ Built/playable lessons are marked ✅. Others are planned/locked (visible in app
 ## Build order / batches
 - Batches of 6 lessons (13–18, 19–24, …), each: dialogue, scenic visual, 7 vocab cards, embedded Piper voice, 8-question quiz, 390/360px checks, push + Pages verify.
 - Review lessons (20,30,…) reuse earlier vocab in mixed exercises.
-- Architecture: single file until ~25 lessons (~4–5MB); then split lesson data/audio into lazy-loaded JS chunks per unit in repo, index shell stays small; progress in localStorage migrates unchanged.
+- Architecture (done at 24 lessons): IMG/AUDIO split into img-data.js (1.63MB) + audio-data.js (2.57MB), index shell ~170KB, sw.js service worker caches shell+data (stale-while-revalidate, old caches cleared on activate). Next: per-unit data chunks when adding lessons 25+ (append to data files or split per unit); progress in localStorage unchanged.
+
+## රැකියා (Jobs) tracks — රැකියාව අනුව උපකරණ + වාක්‍ය
+Built/playable: ✅ පීසා/මුළුතැන්ගෙය, ✅ ඉදිකිරීම්, ✅ ගබඩාව/ලොජිස්ටික්, ✅ වැඩිහිටි සත්කාරය (එකකට උපකරණ වචන 10ක්, වාක්‍ය 6ක්, ආරක්ෂා වාක්‍ය 3ක්, quiz 8ක්, modes 3ම).
+Locked/planned: ආපනශාලා සේවකයා, කර්මාන්තශාලාව, පිරිසිදු කිරීම, ගොවිතැන, බෙදාහැරීම/රියදුරු, හෝටලය, බේකරිය, වෑල්ඩින්/යාන්ත්‍රික.
