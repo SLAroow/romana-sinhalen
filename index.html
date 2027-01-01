@@ -1330,4 +1330,87 @@ openLesson=function(i){_openLessonV4(i);
    speak(line,e.currentTarget)};
  }catch(e){}};
 </script>
+<style id="A2CHECK-V5">
+/* A2 checklist: tokens only. token-exception: line-height 1.55/1.6 diacritics ăâîșț + Sinhala. */
+.checkgrid{display:grid;gap:var(--sp-2);margin:var(--sp-3) 0}
+.checkcard{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:64px;text-align:left;border:2px solid var(--c-line);background:var(--c-bg);border-radius:var(--r);padding:var(--sp-3);font:inherit;color:var(--c-ink);box-sizing:border-box}
+.checkcard .box{flex:0 0 auto;width:var(--tap);height:var(--tap);display:flex;align-items:center;justify-content:center;border:2px solid var(--c-line);border-radius:12px;font-size:20px;font-weight:900}
+.checkcard.done .box{background:var(--c-brand);border-color:var(--c-brand);color:var(--c-bg)}
+.checkcard b{display:block;line-height:1.55;overflow-wrap:anywhere}
+.checkcard small{display:block;color:var(--c-mut);font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.checkcard .lvbadge{margin-left:auto}
+</style>
+<script>
+/* A2CHECK-V5: Track 1 (PR Gate) A2 checklist — 20 items, 4 skills x5. Progress 20=100%.
+   Card: title + 1 skill badge + subline. Details/audio in bottom sheet. Slow = 0.75x. */
+const A2CHECK=[
+ ['Listening','🎧','Înțeleg programul de lucru','වැඩ කරන වේලාවන් තේරෙනවා',41],
+ ['Listening','🎧','Înțeleg instrucțiuni simple la muncă','වැඩේදී සරල උපදෙස් තේරෙනවා',45],
+ ['Listening','🎧','Înțeleg prețul și restul la magazin','කඩේ මිලයි ඉතුරු මුදලයි තේරෙනවා',48],
+ ['Listening','🎧','Înțeleg ce spune medicul','වෛද්‍යවරයා කියන දේ තේරෙනවා',50],
+ ['Listening','🎧','Înțeleg anunțuri în gară și autobuz','දුම්රිය/බස් නිවේදන තේරෙනවා',55],
+ ['Reading','📖','Citesc contractul de muncă','රැකියා ගිවිසුම කියවන්න පුළුවන්',52],
+ ['Reading','📖','Citesc fluturașul de salariu','පඩි කොළය කියවන්න පුළුවන්',53],
+ ['Reading','📖','Citesc rețeta și prospectul','බෙහෙත් වට්ටෝරුව කියවන්න පුළුවන්',49],
+ ['Reading','📖','Citesc anunțuri și afișe','නිවේදන සහ පෝස්ටර් කියවන්න පුළුවන්',58],
+ ['Reading','📖','Citesc mesaje de la șef','ලොක්කාගේ පණිවිඩ කියවන්න පුළුවන්',60],
+ ['Speaking','🗣️','Mă prezint și spun de unde sunt','මාව හඳුන්වලා දෙන්න පුළුවන්',42],
+ ['Speaking','🗣️','Cer ajutor și explicații','උදව් සහ පැහැදිලි කිරීම් ඉල්ලන්න පුළුවන්',46],
+ ['Speaking','🗣️','Vorbesc la telefon cu angajatorul','සේවායෝජකයාට දුරකථනයෙන් කතා කරන්න පුළුවන්',57],
+ ['Speaking','🗣️','Explic o problemă de sănătate','සෞඛ්‍ය ගැටලුවක් පැහැදිලි කරන්න පුළුවන්',47],
+ ['Speaking','🗣️','Negociez programul și salariul','වේලාව සහ පඩිය ගැන කතා කරන්න පුළුවන්',65],
+ ['Writing','✍️','Completez un formular oficial','නිල පෝරමයක් පුරවන්න පුළුවන්',54],
+ ['Writing','✍️','Scriu un mesaj scurt șefului','ලොක්කාට කෙටි පණිවිඩයක් ලියන්න පුළුවන්',62],
+ ['Writing','✍️','Scriu adresa și datele personale','ලිපිනය සහ විස්තර ලියන්න පුළුවන්',51],
+ ['Writing','✍️','Scriu o cerere simplă','සරල ඉල්ලීමක් ලියන්න පුළුවන්',66],
+ ['Writing','✍️','Scriu un e-mail politicos','ආචාරශීලී e-mail එකක් ලියන්න පුළුවන්',68]];
+S.a2check=S.a2check||{};
+function a2CheckStats(){const done=A2CHECK.filter((_,i)=>S.a2check[i]).length;
+ return{done,total:20,pct:Math.round(done/20*100)}}
+function a2CheckHTML(){
+ const s=a2CheckStats();
+ let html=`<div class="tracksum" id="a2Check"><h3>✅ A2 Checklist — PR Gate (Track 1)</h3>
+ <div class="trackrow"><p>සූදානම ${s.done}/20 (${s.pct}%) — 20ම ඉවර නම් 100%</p>
+ <div class="unitbar"><i style="width:${s.pct}%"></i></div></div>
+ <p style="font-weight:700;color:var(--c-mut);line-height:1.6">Skills 4ම: Listening, Reading, Speaking, Writing — එක skill එකකට items 5ක්. මේක A2 එකට විතරයි, B1 Citizenship ප්‍රගතියෙන් වෙනම.</p>`;
+ ['Listening','Reading','Speaking','Writing'].forEach(sk=>{
+  html+=`<h4 style="margin:var(--sp-4) 0 var(--sp-1)">${A2CHECK.find(c=>c[0]===sk)[1]} ${sk}</h4><div class="checkgrid">`
+   +A2CHECK.map((c,i)=>({c,i})).filter(x=>x.c[0]===sk).map(({c,i})=>
+    `<button class="checkcard ${S.a2check[i]?'done':''}" onclick="a2CheckSheet(${i})" aria-label="${esc(c[2])}">
+      <span class="box">${S.a2check[i]?'✓':''}</span>
+      <span><b>${esc(c[2])}</b><small>${esc(c[3])} • පාඩම ${c[4]}</small></span>
+      <span class="lvbadge">${c[1]} ${c[0]}</span></button>`).join('')+'</div>'});
+ return html+'</div>'}
+function a2CheckSheet(i){const c=A2CHECK[i];
+ sheetHTML(`<h2 style="text-align:center">${c[1]} ${esc(c[2])}</h2>
+ <p class="sub" style="text-align:center">${esc(c[3])}</p>
+ <div class="sheetdetail"><p><b>A2</b> • 🏁 PR Gate (Track 1) • පාඩම ${c[4]}</p>
+ <div class="skilltags"><span>${c[1]} ${c[0]}</span></div>
+ <p>මේ දක්ෂතාව ඔයාට පුළුවන් නම් tick කරන්න. බැරි නම් පාඩම ${c[4]} කරලා ආයෙත් එන්න.</p>
+ <div class="audiorow">
+  <button id="ckPlay" aria-label="අහන්න">▶️ අහන්න</button>
+  <button id="ckRepeat" aria-label="ආයෙත් අහන්න">🔁 ආයෙත්</button>
+  <button id="ckSlow" aria-label="හෙමින් අහන්න 0.75" aria-pressed="false">🐢 හෙමින් 0.75×</button>
+ </div></div>
+ <button class="bigbtn" onclick="S.a2check[${i}]=!S.a2check[${i}];save();closeSheet();if(curView==='exam')renderExam();else renderLessons();toast(S.a2check[${i}]?'✅ Tick කළා — '+a2CheckStats().done+'/20':'Tick එක අයින් කළා')">${S.a2check[i]?'↩️ Tick එක අයින් කරන්න':'✅ මට පුළුවන් — tick කරන්න'}</button>
+ <button class="bigbtn ghost" onclick="closeSheet();openLesson(${c[4]-1})">📚 පාඩම ${c[4]} බලන්න</button>
+ <button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`);
+ const slowBtn=document.getElementById('ckSlow');let slow=false;
+ document.getElementById('ckPlay').onclick=e=>{speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=slow?0.75:1}catch(err){}};
+ document.getElementById('ckRepeat').onclick=e=>{speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=slow?0.75:1}catch(err){}};
+ slowBtn.onclick=e=>{slow=!slow;e.currentTarget.classList.toggle('on',slow);
+  e.currentTarget.setAttribute('aria-pressed',slow);
+  e.currentTarget.textContent=slow?'🐢 හෙමින් 0.75× on':'🐢 හෙමින් 0.75×';
+  speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=0.75}catch(err){}}}
+/* show checklist in PR track + exam section; A2 progress independent from B1 */
+const _renderLessonsV5=renderLessons;
+renderLessons=function(keepFocus){_renderLessonsV5(keepFocus);
+ if(curTrack==='pr'){const el=$('lessonList');
+  if(el){const o=document.getElementById('a2Check');if(o)o.remove();const d=document.createElement('div');d.innerHTML=a2CheckHTML();
+   const sum=el.querySelector('.tracksum');if(sum)sum.after(d.firstChild);else el.prepend(d.firstChild)}}};
+const _renderExamV5=renderExam;
+renderExam=function(){_renderExamV5();const v=$('examView');
+ if(v){const o=document.getElementById('a2Check');if(o)o.remove();const d=document.createElement('div');d.innerHTML=a2CheckHTML();
+  const sum=document.getElementById('examTrackSum');if(sum)sum.after(d.firstChild);else v.prepend(d.firstChild)}};
+</script>
 </body></html>
