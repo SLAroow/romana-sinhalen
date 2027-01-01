@@ -1,7 +1,14 @@
 #!/usr/bin/env sh
 # Offline gates: A2 lessons JSON + hardcoded-color scan.
-# Install: cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
-# Or: git config core.hooksPath hooks
-set -e
-cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+# Install: git config core.hooksPath hooks
+# Or: cp hooks/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+set -eu
+# Always run from the repo root, wherever git invoked the hook from.
+# Fallback (not a git checkout): the directory containing this hook's
+# parent, so `sh hooks/pre-commit` still works in a plain snapshot.
+ROOT="$(git rev-parse --show-toplevel 2>/dev/null || true)"
+if [ -z "$ROOT" ]; then
+  ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+fi
+cd "$ROOT"
 python3 check_offline_gates.py a2_lessons.json src
