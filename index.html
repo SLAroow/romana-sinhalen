@@ -1207,4 +1207,120 @@ const _speak2=speak; speak=function(t,btn,auto){lastSpeak={t,btn};_speak2(t,btn,
   bar.querySelector('#abClose').onclick=()=>{bar.style.display='none'}}
  bar.style.display='flex'};
 </script>
+<style id="TRACKS-V4">
+/* Two-tier progression: PR Gate A2 / Citizenship B1. Tokens only (DESIGN_RULES.md).
+   token-exception: line-height 1.55/1.6 for diacritics ăâîșț + Sinhala so marks never clip. */
+.trackswitch{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-3) 0}
+.trackswitch button{flex:1 1 140px;min-height:var(--tap);border:2px solid var(--c-line);background:var(--c-bg);border-radius:var(--r);font:inherit;font-weight:900;color:var(--c-ink);padding:var(--sp-2) var(--sp-3);line-height:1.55;overflow-wrap:anywhere}
+.trackswitch button.on{border-color:var(--c-brand);background:var(--c-brand);color:var(--c-bg)}
+.trackswitch button small{display:block;font-weight:700;opacity:.85}
+.tracksum{border:2px solid var(--c-line);border-radius:var(--r);padding:var(--sp-4);margin:var(--sp-3) 0;background:var(--c-bg)}
+.tracksum h3{margin:0 0 var(--sp-2);line-height:1.55;overflow-wrap:anywhere}
+.trackrow{margin:var(--sp-3) 0}
+.trackrow p{margin:0 0 var(--sp-1);font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+.trackrow .unitbar{margin:0}
+.gatebanner{border:2px solid var(--c-gold);border-radius:var(--r);padding:var(--sp-4);margin:var(--sp-4) 0 var(--sp-2);font-weight:900;line-height:1.6;overflow-wrap:anywhere;background:var(--c-bg);color:var(--c-ink)}
+.lessoncard .lvbadge{flex:0 0 auto;align-self:center;border:2px solid var(--c-line);border-radius:99px;padding:var(--sp-1) var(--sp-3);font-size:13px;font-weight:900;color:var(--c-mut);line-height:1.55;white-space:nowrap}
+.lessoncard.done .lvbadge{border-color:var(--c-brand);color:var(--c-brand-d)}
+.lessoncard b{line-height:1.55;overflow-wrap:anywhere}
+.sheetdetail{border:2px solid var(--c-line);border-radius:var(--r);padding:var(--sp-4);margin:var(--sp-3) 0}
+.sheetdetail p{margin:var(--sp-1) 0;font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+.skilltags{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-2) 0}
+.skilltags span{border:2px solid var(--c-blue);color:var(--c-blue);border-radius:99px;padding:var(--sp-1) var(--sp-3);font-weight:900;font-size:13px;line-height:1.55}
+.audiorow{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin:var(--sp-3) 0}
+.audiorow button{flex:1 1 96px;min-width:var(--tap);min-height:var(--tap);border:2px solid var(--c-line);background:var(--c-bg);border-radius:99px;font:inherit;font-weight:900;color:var(--c-ink);padding:var(--sp-2) var(--sp-3);line-height:1.55}
+.audiorow button.on{background:var(--c-blue);border-color:var(--c-blue);color:var(--c-bg)}
+.sheet{padding-bottom:calc(var(--sp-5) + var(--safe-b))}
+</style>
+<script>
+/* TRACKS-V4: two-tier progression. PR Gate = A1(1-40) -> A2(41-70); Citizenship = B1(71-100).
+   Cards: primary title + 1 badge only; details live in the lesson bottom sheet. */
+const TRACKS={
+ pr:{name:'🏁 PR Gate — A2',sub:'A1 → A2 • පාඩම් 1–70',from:0,to:70},
+ cit:{name:'🏛️ Citizenship — B1',sub:'B1 • පාඩම් 71–100',from:70,to:100}};
+let curTrack=S.track||'all';
+function trackStats(t){const seg=L.slice(t.from,t.to),done=seg.filter(l=>level(l.id)>0).length;
+ return{done,total:seg.length,pct:seg.length?Math.round(done/seg.length*100):0}}
+function trackSummaryHTML(){
+ const a2=L.slice(40,70),a2done=a2.filter(l=>level(l.id)>0).length,a2pct=Math.round(a2done/a2.length*100);
+ const pr=trackStats(TRACKS.pr),cit=trackStats(TRACKS.cit);
+ const row=(label,s)=>`<div class="trackrow"><p>${label} — ඉවරයි ${s.done}/${s.total} (${s.pct}%)</p><div class="unitbar"><i style="width:${s.pct}%"></i></div></div>`;
+ return `<div class="tracksum"><h3>🎯 මට්ටම් දෙකේ ප්‍රගතිය</h3>`
+  +row('🏁 PR Gate සූදානම (A1 → A2, පාඩම් 1–70)',pr)
+  +row('A2 කොටස විතරක් (පාඩම් 41–70)',{done:a2done,total:a2.length,pct:a2pct})
+  +row('🏛️ Citizenship ඉලක්කය (B1, පාඩම් 71–100)',cit)
+  +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">${pr.pct>=100?'🏁 PR Gate එක ඉවරයි! දැන් B1 Citizenship එකට යමු.':'A2 ඉවර වෙනකම් PR Gate එක මුලින්ම. B1 පාඩම් lock නෑ — කැමති නම් දැන්ම බලන්න පුළුවන්.'}</p></div>`}
+function setTrack(t){curTrack=t;S.track=t;save();
+ const el=$('lessonList');if(el)el.innerHTML='<div class="skel" aria-label="පූරණය වෙනවා"></div><div class="skel"></div><div class="skel"></div>';
+ setTimeout(()=>renderLessons(),240)}
+const _renderLessonsV4=renderLessons;
+renderLessons=function(keepFocus){
+ try{
+  const q=lessonQuery.trim().toLowerCase();let html='',shown=0;
+  html+=`<div class="trackswitch" role="tablist" aria-label="මට්ටම් මාර්ගය">`
+   +[['all','📚 සියල්ලම','පාඩම් 1–100'],['pr',TRACKS.pr.name,TRACKS.pr.sub],['cit',TRACKS.cit.name,TRACKS.cit.sub]]
+     .map(t=>`<button role="tab" aria-selected="${curTrack===t[0]}" class="${curTrack===t[0]?'on':''}" onclick="setTrack('${t[0]}')">${t[1]}<small>${t[2]}</small></button>`).join('')
+   +'</div>'+trackSummaryHTML()
+   +`<div class="filters">
+    <select onchange="fLevel=this.value;renderLessons(true)" aria-label="මට්ටම"><option value="">මට්ටම: ඔක්කොම</option>${['A1','A2','B1'].map(x=>`<option ${fLevel===x?'selected':''}>${x}</option>`).join('')}</select>
+    <select onchange="fSkill=this.value;renderLessons(true)" aria-label="දක්ෂතාව"><option value="">දක්ෂතාව: ඔක්කොම</option>${SKILLS.map(x=>`<option ${fSkill===x?'selected':''}>${x}</option>`).join('')}</select>
+    <select onchange="fStatus=this.value;renderLessons(true)" aria-label="තත්ත්වය"><option value="">තත්ත්වය: ඔක්කොම</option><option value="todo" ${fStatus==='todo'?'selected':''}>තවම ඉවර නැති</option><option value="done" ${fStatus==='done'?'selected':''}>ඉවර කළ</option></select>
+    <button class="tagbtn" onclick="lesson0()">🔤 පාඩම 0</button></div>`;
+  const inTrack=i=>curTrack==='all'||(i>=TRACKS[curTrack].from&&i<TRACKS[curTrack].to);
+  let lastLvl='';
+  UNITS9.forEach((u,ui)=>{const items=[];
+   for(let i=u[1]-1;i<u[2];i++){const l=L[i],lv=level(l.id);
+    if(!inTrack(i))continue;
+    if(fLevel&&lvlOf(i)!==fLevel)continue;
+    if(fSkill&&SKILLS[i%4]!==fSkill)continue;
+    if(fStatus==='todo'&&lv>0)continue; if(fStatus==='done'&&!lv)continue;
+    if(q&&!(String(i+1)===q||l.title.toLowerCase().includes(q)||(l.sub||'').toLowerCase().includes(q)||l.vocab.some(v=>v[0].toLowerCase().includes(q)||v[1].includes(lessonQuery.trim()))))continue;
+    items.push(i)}
+   if(!items.length)return; shown+=items.length;
+   const lvl=lvlOf(u[1]-1);
+   if(curTrack!=='cit'&&lvl!==lastLvl){lastLvl=lvl;
+    html+=lvl==='A2'?'<div class="gatebanner">🏁 A2 — PR Gate එකට ඕන මට්ටම. මේ කොටස ඉවර කළාම PR සූදානම සම්පූර්ණයි.</div>'
+         :lvl==='B1'?'<div class="gatebanner">🏛️ B1 — Citizenship ඉලක්කය. A2 එකට පස්සේ මේක.</div>'
+         :'<div class="gatebanner">🌱 A1 — මුලින්ම පදනම. මෙතනින් A2 PR Gate එකට යනවා.</div>'}
+   const total=u[2]-u[1]+1,udone=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
+   html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvl} • ඉවරයි ${udone}/${total} • ඔක්කොම open</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
+    +items.map(i=>{const l=L[i],lv=level(l.id);
+     return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b></span><span class="lvbadge">${lv>0?'✓ '+lvlOf(i):lvlOf(i)}</span></button>`}).join('')+'</div>'});
+  $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. Filter එක හරි මාර්ගය හරි වෙනස් කරලා බලන්න.</div>');
+  renderPlanned();
+  if(keepFocus){const inp=$('lessonSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}
+ }catch(e){const el=$('lessonList');if(el)el.innerHTML='<div class="errbox">පාඩම් පෙන්වන්න බැරි වුණා.<br><button class="tagbtn" onclick="renderLessons()">🔁 ආයෙත් උත්සාහ කරන්න</button></div>'}};
+/* progress view: A2 readiness separate from B1, on top */
+const _renderStatsV4=renderStats;
+renderStats=function(){_renderStatsV4();
+ const old=document.getElementById('trackProgress');if(old)old.remove();
+ const d=document.createElement('div');d.id='trackProgress';d.innerHTML=trackSummaryHTML();
+ const grid=$('statsGrid');if(grid)grid.after(d);else $('statsView').appendChild(d)};
+/* lesson bottom sheet: details + exam-skill tags + audio play/repeat/slow (48px, active state) */
+const EXAMSKILLS=[['🎧 Listening','ඇසීම'],['📖 Reading','කියවීම'],['🗣️ Speaking','කතා කිරීම'],['✍️ Writing','ලිවීම']];
+const _openLessonV4=openLesson;
+openLesson=function(i){_openLessonV4(i);
+ try{const l=L[i],lv=level(l.id),isTest=(i+1)%10===0&&i<99;
+  const d=document.createElement('div');d.className='sheetdetail';d.id='sheetDetail';
+  d.innerHTML=`<p><b>${lvlOf(i)}</b> • Unit ${unitOf(i)} ${UNITS9[unitOf(i)-1][0]} • ${lvlOf(i)==='B1'?'🏛️ Citizenship B1 මාර්ගය':'🏁 PR Gate A2 මාර්ගය'}</p>
+   <p>${esc(l.sub||'')} • විනාඩි 5 • +15 XP${isTest?' • Unit test එකක්':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම ඉවර නෑ'}</p>
+   <p><b>විභාග දක්ෂතා:</b></p><div class="skilltags">${EXAMSKILLS.map(s=>`<span>${s[0]} — ${s[1]}</span>`).join('')}</div>
+   <div class="audiorow">
+    <button id="ldPlay" aria-label="අහන්න">▶️ අහන්න</button>
+    <button id="ldRepeat" aria-label="ආයෙත් අහන්න">🔁 ආයෙත්</button>
+    <button id="ldSlow" aria-label="හෙමින් අහන්න" aria-pressed="${slowAudio}">${slowAudio?'🐢 හෙමින් on':'🐢 හෙමින්'}</button>
+   </div>`;
+  const sheet=$('sheet');const h3=sheet.querySelector('h3');
+  if(h3)sheet.insertBefore(d,h3);else sheet.appendChild(d);
+  const line=l.lines[0][1];
+  d.querySelector('#ldPlay').onclick=e=>speak(line,e.currentTarget);
+  d.querySelector('#ldRepeat').onclick=e=>speak(line,e.currentTarget);
+  const slowBtn=d.querySelector('#ldSlow');slowBtn.classList.toggle('on',slowAudio);
+  slowBtn.onclick=e=>{slowAudio=!slowAudio;e.currentTarget.classList.toggle('on',slowAudio);
+   e.currentTarget.setAttribute('aria-pressed',slowAudio);
+   e.currentTarget.textContent=slowAudio?'🐢 හෙමින් on':'🐢 හෙමින්';
+   try{if(curAudio)curAudio.playbackRate=slowAudio?0.65:1}catch(err){}
+   speak(line,e.currentTarget)};
+ }catch(e){}};
+</script>
 </body></html>

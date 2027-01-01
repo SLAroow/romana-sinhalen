@@ -1,4 +1,4 @@
-const CACHE='romana-sinhalen-v47';
+const CACHE='romana-sinhalen-v48';
 const ASSETS=['./','index.html','img-data.js','img-data2.js','audio-data.js','audio-data2.js','audio-data3.js','audio-data4.js','audio-data5.js','audio-data6.js','audio-data7.js','audio-data8.js','audio-data9.js','audio-data10.js','audio-data11.js','audio-data12.js','audio-data13.js','audio-data14.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
