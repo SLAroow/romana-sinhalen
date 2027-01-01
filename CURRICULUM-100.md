@@ -78,3 +78,6 @@ Locked/planned: ආපනශාලා සේවකයා, කර්මාන්�
 
 ## එදිනෙදා සංවාද (Daily Conversations) tab
 8 packs × වාක්‍ය 12 = වාක්‍ය 96ක් built. පාඩම් lock නෑ: හදපු පාඩම් ඔක්කොම open, හදලා නැති ඒවා 'තවම හදලා නෑ'.
+
+## ව්‍යාකරණ (Grammar)
+Built: substantiv masculin/feminin/neutru, plural, definite article. Next: verb conjugation, pronouns, prepositions, negation, question words, past/future.
