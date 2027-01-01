@@ -7,6 +7,10 @@ Invoke new screens with one line: "Apply the locked mobile design rules + module
 
 **Strict scope:** do not edit unrelated code or refactor unless explicitly requested. Touch only what the task needs.
 
+**Rule changes are separate from feature work** — never mix token/touch-target exceptions into a feature change; propose rule changes on their own.
+
+**Review the Verification column first** — hold any work whose claims lack code-level proof.
+
 ## Global rules
 - Theme tokens/primitives only; no hardcoded colors/spacing outside tokens (tag exceptions in report).
 - Safe areas, keyboard avoidance, 44pt/48dp minimum touch targets, thumb-zone primary actions.
