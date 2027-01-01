@@ -168,6 +168,13 @@ body.mode-medium .bigbtn{box-shadow:0 3px 0 rgba(0,0,0,.18)}
 .jobcard.locked{opacity:.55;cursor:default}.jobcard .jico{font-size:34px}
 body.mode-advanced .jobcard{border-radius:10px;box-shadow:none}
 .safetybox{background:#fff0f0;border:2px solid #ffb3b3;border-radius:16px;padding:12px 14px;margin:12px 0}
+.convsearch{width:100%;box-sizing:border-box;border:2px solid #e5e5e5;border-radius:14px;padding:13px;font-size:16px;font-family:inherit;margin:10px 0}
+.sentcard{border:2px solid #e5e5e5;border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.sentcard .ro{font-weight:900;font-size:17px}.sentcard .pron{color:#ff9600;font-weight:700}
+.sentcard .si{color:#666;font-weight:700}.sentcard .row{display:flex;gap:8px;margin-top:8px}
+.sentcard .row button{border:2px solid #e5e5e5;background:#f7f7f7;border-radius:11px;padding:8px 12px;font-weight:900;font-family:inherit;cursor:pointer}
+.sentcard .fav.on{background:#fff3cd;border-color:#ffc800}
+body.mode-advanced .sentcard{border-radius:10px}
 </style></head><body>
 
 <div class="topbar"><div class="in">
@@ -208,11 +215,13 @@ body.mode-advanced .jobcard{border-radius:10px;box-shadow:none}
   <button class="bigbtn ghost" onclick="if(confirm('ප්‍රගතිය ඔක්කොම මකන්නද?')){localStorage.removeItem(KEY);location.reload()}">ප්‍රගතිය reset කරන්න</button>
 </div>
 
+<div class="wrap hide" id="convView"></div>
 <div class="wrap hide" id="exView"></div>
 
 <div class="bottomnav" id="bottomNav"><div class="in">
   <button class="on" id="navLearn" onclick="showView('home')">🏠<span>ඉගෙන ගන්න</span></button>
   <button id="navPractice" onclick="practice()">🏋️<span>පුහුණුව</span></button>
+  <button id="navConv" onclick="showView('conv')">💬<span>සංවාද</span></button>
   <button id="navStats" onclick="showView('stats')">📊<span>ප්‍රගතිය</span></button>
   <button onclick="toast('Română සිංහලෙන් v0.5 — පාඩම් 100ක සැලැස්ම, දැනට 30ක් සූදානම්. Profile එක මේ phone එකේ විතරයි save වෙන්නේ.')">🦉<span>තවත්</span></button>
 </div></div>
@@ -312,6 +321,7 @@ const JOBS=[
 {id:"job_care",img:"caregiver",ico:"🤲",title:"වැඩිහිටි සත්කාරය",sub:"Îngrijire — උපකරණ සහ වාක්‍ය",lines:[["👩", "Bună dimineața! Cum vă simțiți astăzi?", "බූනැ දිමිනියාට්සා! කුම් ව සිම්ට්සීට්ස් අස්තෑසි?", "සුබ උදෑසනක්! අද කොහොමද දැනෙන්නේ?"], ["👵", "Mă doare spatele puțin.", "මැ දෝආරෙ ස්පාතෙලෙ පුට්සීන්", "මගේ පිට ටිකක් රිදෙනවා."], ["👩", "Vă ajut să vă ridicați încet.", "ව අජුත් සැ ව රිදිකාට්ස් ඉන්චෙත්", "හිමින් නැගිටින්න මම උදව් කරන්නම්."], ["🧑", "Este ora medicamentelor.", "යෙස්තෙ ඕරා මෙදිකමෙන්තෙලෝර්", "බෙහෙත් ගන්න වෙලාව."], ["👵", "Mulțumesc, ești foarte amabil.", "මුල්ත්සුමෙස්ක්, යෙෂ්ත් ෆෝආර්තෙ අමාබිල්", "ස්තූතියි, ඔයා හරි කරුණාවන්තයි."], ["🧑", "Cu plăcere. Vreți un ceai?", "කු ප්ලචෙරෙ. ව්‍රේට්ස් උන් චියායි?", "සතුටින්. තේ එකක් ඕනද?"]],vocab:[["scaun cu rotile", "රෝද පුටුව", "img:wheelchair", "ස්කාවුන් කු රොතීලෙ"], ["tensiometru", "රුධිර පීඩන මානය", "img:bpmonitor", "තෙන්සියොමේත්‍රු"], ["termometru", "උෂ්ණත්වමානය", "img:thermometer", "තෙර්මොමේත්‍රු"], ["medicamente", "බෙහෙත්", "img:medicine", "මෙදිකමෙන්තෙ"], ["baston", "ඇවිදින සැරයටිය", "img:cane", "බස්තෝන්"], ["dezinfectant", "විෂබීජ නාශකය", "img:sanitizer", "දෙසින්ෆෙක්තාන්ත්"], ["mănuși de unică folosință", "එක පාරක් පාවිච්චි කරන අත් වැසුම්", "🧤", "මැනූෂි දෙ උනිකැ ෆොලොසීන්ත්සා"], ["pat", "ඇඳ", "🛏️", "පාත්"], ["ochelari", "ඇස් කණ්ණාඩි", "👓", "ඔකෙලාරි"], ["ajutor", "උදව්", "🤝", "අජුතෝර්"]],safety:[["Ridicați încet, fără grabă.", "රිදිකාට්ස් ඉන්චෙත්, ෆාරැ ග්‍රාබැ", "හිමින් උස්සන්න, ඉක්මන් වෙන්න එපා."], ["Spălați-vă pe mâini des.", "ස්පැලාට්ස්-වැ පෙ මයිනි දෙස", "නිතර අත් සෝදන්න."], ["Dacă vă simțiți rău, sunați la 112.", "දාකැ ව සිම්ට්සීට්ස් රාවු, සුනාට්ස් ලා 112", "අසනීප වගේ දැනෙනවා නම් 112ට කතා කරන්න."]]}
 ];
 const LOCKED_JOBS=[["🍽️", "ආපනශාලා සේවකයා", "Ospătar"], ["🏭", "කර්මාන්තශාලාව", "Fabrică"], ["🧹", "පිරිසිදු කිරීම", "Curățenie"], ["🌾", "ගොවිතැන", "Agricultură"], ["🚚", "බෙදාහැරීම / රියදුරු", "Livrare / Șofer"], ["🏨", "හෝටලය / ගෘහ සේවය", "Hotel"], ["🥖", "බේකරිය", "Brutărie"], ["🔧", "වෑල්ඩින් / යාන්ත්‍රික", "Sudor / Mecanic"]];
+const CONV=[{"id": "cv_greet", "ico": "👋", "title": "ආයුබෝවන් සහ කුඩා කතාව", "sub": "Salutări — හමුවුණාම", "pairs": [[["Bună dimineața! Ce mai faceți?", "බූනැ දිමිනියාට්සා! චෙ මයි ෆාචේට්ස්?", "සුබ උදෑසනක්! කොහොමද? (ගෞරවයෙන්)"], ["Foarte bine, mulțumesc. Dumneavoastră?", "ෆෝආර්තෙ බිනෙ, මුල්ත්සුමෙස්ක්. දුම්නියාවෝආස්ත්‍රැ?", "හරි හොඳයි, ස්තූතියි. ඔබ?"]], [["Salut! Ce mai faci?", "සලූත්! චෙ මයි ෆාචි?", "හායි! කොහොමද? (යාළුවට)"], ["Bine. Tu ce mai faci?", "බිනෙ. තු චෙ මයි ෆාචි?", "හොඳයි. ඔයා කොහොමද?"]], [["De unde sunteți?", "දෙ උන්දෙ සුන්තේට්ස්?", "ඔබ කොහෙන්ද?"], ["Sunt din Sri Lanka.", "සුන්ට් දින් ශ්‍රී ලංකා", "මම ශ්‍රී ලංකාවෙන්."]], [["De cât timp sunteți în România?", "දෙ කත් තිම්ප් සුන්තේට්ස් ඉන් රොමනියා?", "රුමේනියාවේ කොච්චර කාලයක්ද?"], ["De doi ani.", "දෙ දෝයි ආනි", "අවුරුදු දෙකක්."]], [["Vorbiți românește?", "වොර්බීට්ස් රොමනේෂ්තෙ?", "ඔබ රුමේනියානු කතා කරනවද?"], ["Puțin. Învăț în fiecare zi.", "පුට්සීන්. ඉන්වාත්ස් ඉන් ෆියෙකා‍රෙ සී", "ටිකක්. හැමදාම ඉගෙන ගන්නවා."]], [["O zi bună!", "ඕ සී බුනැ!", "සුබ දවසක්!"], ["Mulțumesc, la fel!", "මුල්ත්සුමෙස්ක්, ලා ෆෙල්!", "ස්තූතියි, ඔබටත් එසේම!"]]]}, {"id": "cv_shop", "ico": "🛒", "title": "කඩේ සහ වෙළඳපොළ", "sub": "La magazin — බඩු ගනිමු", "pairs": [[["Cât costă asta?", "කත් කෝස්තැ අස්තා?", "මේක කීයද?"], ["Cincisprezece lei.", "චින්චිස්ප්‍රෙසෙචෙ ලෙයි", "ලෙයි පහළොවයි."]], [["Aveți pâine proaspătă?", "අවේට්ස් පයිනෙ ප්‍රෝආස්පැතැ?", "අලුත් පාන් තියෙනවද?"], ["Da, aici, pe raft.", "දා, අයිචි, පෙ රාෆ්ත්", "ඔව්, මෙතන රාක්කයේ."]], [["Vreau un kilogram de roșii.", "ව්රියාවු උන් කිලොග්‍රාම් දෙ රෝෂීයි", "මට තක්කාලි කිලෝ එකක් ඕන."], ["Altceva?", "අල්ත්චේවා?", "තව මොනවද?"]], [["Plătesc cu cardul.", "ප්ලැතෙස්ක් කු කාර්දුල්", "කාඩ් එකෙන් ගෙවනවා."], ["Poftiți bonul.", "පොෆ්තීට්ස් බෝනුල්", "මෙන්න රිසිට් එක."]], [["Este prea scump.", "යෙස්තෙ ප්‍රියා ස්කුම්ප්", "මේක ගණන් වැඩියි."], ["Avem reducere astăzi.", "අවෙම් රෙදුචෙරෙ අස්තෑසි", "අද වට්ටමක් තියෙනවා."]], [["Unde este casa de marcat?", "උන්දෙ යෙස්තෙ කාසා දෙ මාර්කාත්?", "කැෂියර් එක කොහෙද?"], ["În față, lângă ușă.", "ඉන් ෆාත්සා, ලන්ගැ උෂැ", "ඉස්සරහ, දොර ළඟ."]]]}, {"id": "cv_bus", "ico": "🚌", "title": "බස් සහ කුලී රථය", "sub": "Transport — ගමන් යමු", "pairs": [[["Unde este stația de autobuz?", "උන්දෙ යෙස්තෙ ස්තාත්සියා දෙ අවුතොබූස්?", "බස් නැවතුම්පොළ කොහෙද?"], ["La colț, în dreapta.", "ලා කොල්ත්ස්, ඉන් ද්‍රියප්තා", "කෙළවරේ, දකුණු පැත්තේ."]], [["Cât costă un bilet?", "කත් කෝස්තැ උන් බිලෙත්?", "ටිකට් එකක් කීයද?"], ["Trei lei.", "ත්‍රෙයි ලෙයි", "ලෙයි තුනයි."]], [["Autobuzul acesta merge în centru?", "අවුතොබූසුල් අචෙස්තා මෙර්ජෙ ඉන් චෙන්ත්‍රු?", "මේ බස් එක නගර මධ්‍යයට යනවද?"], ["Da, merge în centru.", "දා, මෙර්ජෙ ඉන් චෙන්ත්‍රු", "ඔව්, මධ්‍යයට යනවා."]], [["Cobor la stația următoare.", "කොබෝර් ලා ස්තාත්සියා උර්මැතෝආරෙ", "මම ඊළඟ නැවතුමේ බහිනවා."], ["Bine, apăsați butonul.", "බිනෙ, අපැසාට්ස් බුතෝනුල්", "හොඳයි, බොත්තම ඔබන්න."]], [["Vreau un taxi, vă rog.", "ව්රියාවු උන් තාක්සි, ව රෝග්", "මට කුලී රථයක් ඕන කරුණාකර."], ["Unde mergeți?", "උන්දෙ මෙර්ජේට්ස්?", "කොහෙද යන්නේ?"]], [["La gară, vă rog. Cât costă?", "ලා ගාරැ, ව රෝග්. කත් කෝස්තැ?", "දුම්රිය ස්ථානයට කරුණාකර. කීයද?"], ["Douăzeci de lei.", "දෝවාසෙචි දෙ ලෙයි", "ලෙයි විස්සයි."]]]}, {"id": "cv_food", "ico": "🍽️", "title": "ආපනශාලාවේදී", "sub": "La restaurant — කෑම ඇණවුම්", "pairs": [[["O masă pentru doi, vă rog.", "ඕ මාසැ පෙන්ත්‍රු දෝයි, ව රෝග්", "දෙන්නෙක්ට මේසයක් කරුණාකර."], ["Poftiți, aici.", "පොෆ්තීට්ස්, අයිචි", "මෙන්න, මෙතන."]], [["Meniul, vă rog.", "මෙනියුල්, ව රෝග්", "මෙනුව කරුණාකර."], ["Imediat. Ce doriți să beți?", "ඉමෙදියාත්. චෙ දොරීට්ස් සැ බේට්ස්?", "දැන්ම. බොන්න මොනවද ඕන?"]], [["O supă și un suc, vă rog.", "ඕ සූපැ ශි උන් සුක්, ව රෝග්", "සුප් එකකුයි යුෂ එකකුයි කරුණාකර."], ["Cu plăcere.", "කු ප්ලචෙරෙ", "සතුටින්."]], [["Este delicios!", "යෙස්තෙ දෙලිචියෝස්!", "හරි රසයි!"], ["Mulțumim! Poftă bună!", "මුල්ත්සුමීම්! පෝෆ්තැ බුනැ!", "ස්තූතියි! හොඳින් කන්න!"]], [["Nota de plată, vă rog.", "නෝතා දෙ ප්ලාතැ, ව රෝග්", "බිල කරුණාකර."], ["Plătiți cash sau cu cardul?", "ප්ලැතීට්ස් කෑෂ් සාවු කු කාර්දුල්?", "මුදලින්ද කාඩ් එකෙන්ද ගෙවන්නේ?"]], [["Cu cardul, mulțumesc.", "කු කාර්දුල්, මුල්ත්සුමෙස්ක්", "කාඩ් එකෙන්, ස්තූතියි."], ["O zi bună! Vă mai așteptăm.", "ඕ සී බුනැ! ව මයි අෂ්තෙප්තාම්", "සුබ දවසක්! ආයෙත් එන්න."]]]}, {"id": "cv_work", "ico": "💼", "title": "වැඩබිමේ දිනපතා කතාව", "sub": "La muncă — සගයන් එක්ක", "pairs": [[["La ce oră începem astăzi?", "ලා චෙ ඕරැ ඉන්චෙපෙම් අස්තෑසි?", "අද අපි කීයට පටන් ගන්නවද?"], ["La opt, ca de obicei.", "ලා ඔප්ත්, කා දෙ ඔබිචෙයි", "අටට, සාමාන්‍ය විදිහට."]], [["Poți să mă ajuți puțin?", "පෝට්ස් සැ මැ අජුට්ස් පුට්සීන්?", "ටිකක් උදව් කරන්න පුළුවන්ද?"], ["Sigur, vin acum.", "සිගුර්, වින් අකුම්", "අනිවාර්යයෙන්, දැන් එනවා."]], [["Am terminat treaba.", "අම් තෙර්මිනාත් ත්‍රියබා", "මම වැඩේ ඉවර කළා."], ["Foarte bine! Ia o pauză.", "ෆෝආර්තෙ බිනෙ! ඉයා ඕ පාවුසැ", "හරි හොඳයි! විවේකයක් ගන්න."]], [["Mâine ești liber?", "මයිනෙ යෙෂ්ත් ලිබෙර්?", "හෙට ඔයා නිදහස්ද?"], ["Nu, lucrez până la șase.", "නු, ලුක්‍රේස් පනා ලා ශාසෙ", "නෑ, හය වෙනකන් වැඩ."]], [["Unde pun cutiile acestea?", "උන්දෙ පුන් කුතීයිලෙ අචෙස්තියා?", "මේ පෙට්ටි කොහෙද තියන්නේ?"], ["Acolo, pe raft.", "අකෝලෝ, පෙ රාෆ්ත්", "අතන, රාක්කයේ."]], [["Ne vedem mâine!", "නෙ වෙදෙම් මයිනෙ!", "හෙට හමුවෙමු!"], ["La revedere, seară bună!", "ලා රෙවෙදෙරෙ, සියාර්ඇ බුනැ!", "ආයුබෝවන්, සුබ සන්ධ්‍යාවක්!"]]]}, {"id": "cv_home", "ico": "🏠", "title": "අසල්වැසියන් සහ ගෙදර අයිතිකරු", "sub": "Vecini și proprietar — ගෙදර කතාව", "pairs": [[["Bună ziua, sunt vecinul nou.", "බූනැ සීවා, සුන්ට් වෙචීනුල් නෝව්", "සුබ දවසක්, මම අලුත් අසල්වැසියා."], ["Bine ați venit!", "බිනෙ ආට්ස් වෙනීත්!", "සාදරයෙන් පිළිගන්නවා!"]], [["Chiria se plătește pe întâi.", "කිරීයා සෙ ප්ලැතේෂ්තෙ පෙ ඉන්තායි", "කුලිය ගෙවන්නේ පළවෙනිදා."], ["Am înțeles, mulțumesc.", "අම් ඉන්ත්සෙලෙස්, මුල්ත්සුමෙස්ක්", "තේරුණා, ස්තූතියි."]], [["Nu merge apa caldă.", "නු මෙර්ජෙ ආපා කාල්දැ", "උණු වතුර එන්නේ නෑ."], ["Trimit pe cineva mâine.", "ත්‍රිමීත් පෙ චිනෙවා මයිනෙ", "හෙට කෙනෙක් එවන්නම්."]], [["Pot să parchez aici?", "පොත් සැ පාර්කේස් අයිචි?", "මෙතන වාහනය නවත්වන්න පුළුවන්ද?"], ["Da, este loc liber.", "දා, යෙස්තෙ ලොක් ලිබෙර්", "ඔව්, ඉඩ තියෙනවා."]], [["Scuzați-mă, este prea mult zgomot?", "ස්කුසාට්ස්-මැ, යෙස්තෙ ප්‍රියා මුල්ත් ස්ගෝමොත්?", "සමාවෙන්න, සද්දය වැඩිද?"], ["Nu, este în regulă.", "නු, යෙස්තෙ ඉන් රෙගුලැ", "නෑ, කමක් නෑ."]], [["Mulțumesc pentru ajutor.", "මුල්ත්සුමෙස්ක් පෙන්ත්‍රු අජුතෝර්", "උදව්වට ස්තූතියි."], ["Cu plăcere, oricând!", "කු ප්ලචෙරෙ, ඔරිකාන්ද්!", "සතුටින්, ඕන වෙලාවක!"]]]}, {"id": "cv_health", "ico": "🏥", "title": "වෛද්‍යවරයා සහ ෆාමසිය", "sub": "Doctor și farmacie — අසනීප වුණාම", "pairs": [[["Mă doare capul și am febră.", "මැ දෝආරෙ කාපුල් ශි අම් ෆෙබ්‍රැ", "ඔළුව රිදෙනවා, උණත් තියෙනවා."], ["De când vă simțiți rău?", "දෙ කන්ද් ව සිම්ට්සීට්ස් රාවු?", "කවදා ඉඳන් අසනීප ගතිය?"]], [["De ieri seară.", "දෙ යේරි සියාර්ඇ", "ඊයේ හවස ඉඳන්."], ["Luați medicamentul acesta de două ori pe zi.", "ලුවාට්ස් මෙදිකමෙන්තුල් අචෙස්තා දෙ දෝවා ඕරි පෙ සී", "මේ බෙහෙත දවසට දෙපාරක් ගන්න."]], [["Aveți ceva pentru tuse?", "අවේට්ස් චේවා පෙන්ත්‍රු තුසෙ?", "කැස්සට මොනවහරි තියෙනවද?"], ["Da, siropul acesta este bun.", "දා, සිරෝපුල් අචෙස්තා යෙස්තෙ බුන්", "ඔව්, මේ සිරප් එක හොඳයි."]], [["Cât costă medicamentul?", "කත් කෝස්තැ මෙදිකමෙන්තුල්?", "බෙහෙත කීයද?"], ["Douăzeci și cinci de lei.", "දෝවාසෙචි ශි චින්චි දෙ ලෙයි", "ලෙයි විසිපහයි."]], [["Am nevoie de o programare.", "අම් නෙවෝයේ දෙ ඕ ප්‍රොග්‍රමාරෙ", "මට හමුවීමක් වෙන් කරන්න ඕන."], ["Mâine la zece este bine?", "මයිනෙ ලා සේචෙ යෙස්තෙ බිනෙ?", "හෙට දහයට හොඳද?"]], [["Da, mulțumesc mult.", "දා, මුල්ත්සුමෙස්ක් මුල්ත්", "ඔව්, ගොඩක් ස්තූතියි."], ["Însănătoșire grabnică!", "ඉන්සැනැතෝෂිරෙ ග්‍රාබ්නිකැ!", "ඉක්මනින් සනීප වෙන්න!"]]]}, {"id": "cv_phone", "ico": "📞", "title": "දුරකථනය සහ දිශා ඇසීම", "sub": "Telefon și direcții — අහලා දැනගමු", "pairs": [[["Alo, bună ziua! Pot vorbi cu domnul Popescu?", "අලෝ, බූනැ සීවා! පොත් වොර්බි කු දෝම්නුල් පොපෙස්කු?", "හෙලෝ, සුබ දවසක්! පොපෙස්කු මහතා එක්ක කතා කරන්න පුළුවන්ද?"], ["Un moment, vă rog.", "උන් මොමෙන්ත්, ව රෝග්", "මොහොතක් ඉන්න කරුණාකර."]], [["Nu aud bine. Puteți repeta?", "නු අවුද් බිනෙ. පුතේට්ස් රෙපෙතා?", "හරියට ඇහෙන්නේ නෑ. ආයෙත් කියන්න පුළුවන්ද?"], ["Sigur, repet acum.", "සිගුර්, රෙපෙත් අකුම්", "අනිවාර්යයෙන්, දැන් ආයෙත් කියනවා."]], [["Vă sun mai târziu.", "ව සුන් මයි තාර්සියු", "මම පස්සේ කතා කරන්නම්."], ["Bine, la revedere!", "බිනෙ, ලා රෙවෙදෙරෙ!", "හොඳයි, ආයුබෝවන්!"]], [["Scuzați-mă, unde este gara?", "ස්කුසාට්ස්-මැ, උන්දෙ යෙස්තෙ ගාරැ?", "සමාවෙන්න, දුම්රිය ස්ථානය කොහෙද?"], ["Mergeți drept, apoi la stânga.", "මෙර්ජේට්ස් ද්‍රෙප්ත්, අපෝයි ලා ස්තන්ගා", "කෙලින් යන්න, ඊට පස්සේ වමට."]], [["Este departe de aici?", "යෙස්තෙ දෙපාර්තෙ දෙ අයිචි?", "මෙතන ඉඳන් දුරද?"], ["Nu, cinci minute pe jos.", "නු, චින්චි මිනූතෙ පෙ ජෝස්", "නෑ, පයින් විනාඩි පහයි."]], [["Mulțumesc pentru ajutor!", "මුල්ත්සුමෙස්ක් පෙන්ත්‍රු අජුතෝර්!", "උදව්වට ස්තූතියි!"], ["Cu plăcere! Drum bun!", "කු ප්ලචෙරෙ! ද්‍රුම් බුන්!", "සතුටින්! සුබ ගමනක්!"]]]}];
 const IMG=window.IMG_DATA||{};
 const KEY='roGameV2', GOAL=30;
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -403,8 +413,8 @@ const PLANNED=[
 ['Unit 10: ප්‍රායෝගික ප්‍රවීණයා',91,100,['අදහස්','කතා කීම','කියමන්','වැඩබිම ගැටලු','මාධ්‍ය සම්මුඛ','ප්‍රජා සේවය','අනාගත සැලසුම්','පවුලේ අනාගතය','සංවාද පුහුණුව','අවසාන පරීක්ෂණය']]];
 const TIPS={review3:"Unit 3 වචන ඔක්කොම මතක් කරන පාඩම. වැරදුණු වචන දුර්වල වචන queue එකට යනවා.",jobsearch:"අත්දැකීම් කියන්න: Am lucrat doi ani. CV එක එවන්න: Trimiteți CV-ul pe e-mail.",coworkers:"සගයන්ට tu ආකාරය හරි: Ce mai faci? Vrei o cafea? ප්‍රධානියාට නම් dumneavoastră.",boss:"ප්‍රධානියාට හැමවිටම dumneavoastră ආකාරය. පටන් ගන්න: Pot să vorbesc cu dumneavoastră?",payslip:"fluturaș de salariu = වැටුප් පත්‍රය. net = අතට ලැබෙන එක, brut = අඩු කරන්න කලින් එක. ප්‍රශ්නයක් නම්: De ce sunt rețineri?",sickleave:"අසනීප වුණාම මුලින්ම ප්‍රධානියාට කියන්න: Sunt bolnav astăzi. සහතිකය = certificat medical, ලෙඩ නිවාඩුව = concediu medical.",safety:"Atenție! = පරිස්සම් වෙන්න! හදිසි පිටවීම = ieșire de urgență. ආරක්ෂාව මුලින්ම. තුවාල වුණොත්: M-am accidentat! (මට තුවාල වුණා!)",shift:"tură = මුරය, pauză = විවේකය. වෙලාව අහන්න: La ce oră începe? උදේ හයට = la șase dimineața. නිදහස්: liber (පිරිමි), liberă (ගැහැණු). පැමිණීම සටහන් තැන: pontaj.",ingredients:"brânză = චීස්, carne = මස්, ouă = බිත්තර (බහු වචනය). \"ඉවරයි\" කියන්න: S-a terminat.",tools:"cuțit = පිහිය, tigaie = තාච්චිය. කුණු දාන්නේ කොහෙද: Unde arunc gunoiul? රත් වුණු දේට: Este fierbinte! (රත් වෙලා!) කියලා කියන්න.",review2:"මේ පාඩමේ අලුත් වචන නෑ. පරණ වචන මතක් කරන එක තමයි වැඩේ. වැරදුණු වචන දුර්වල වචන queue එකට යනවා.",post:"පාර්සලය = colet (එකක්), colete (ගොඩක්). බර අහන්න: Cât cântărește? ලිපිනය හරියටම ලියන්න. පාර්සලය ගන්න: Vreau să ridic un colet.",phone:"SIM එකට pașaport එක ඕන වෙනවා. credit දාන්න: Cum pot încărca credit?",bank:"බැංකුවේදී formal හැමවිටම: Aveți…? Semnați, vă rog. comision = ගාස්තුව, කලින් අහන්න.",supermarket:"බහු වචනය: fructe = පලතුරු, legume = එළවළු. \"කොහෙද?\" = Unde sunt…?",clothes:"size එක = mărime. අඳලා බලන්න: Pot să probez? ලොකු size එකක්: o mărime mai mare.",weather:"වැස්ස = plouă (ක්‍රියාව), හිම වැටෙනවා = ninge. සීතලයි කියන්න: Este frig.",days:"දින නම් කුඩා අකුරෙන්: luni, marți. \"අද\" = astăzi, \"හෙට\" = mâine, \"ඊයේ\" = ieri.",greet:'ගෞරවයෙන් කතා කරද්දී vă / dumneavoastră ආකාරය පාවිච්චි කරන්න. යාළුවන්ට te / tu හරි.',work:'සගයන්ට te rog (informal), ප්‍රධානියාට vă rog (formal) කියන්න.',shop:'මිල අහන්න: Cât costă + දේ. උදා: Cât costă pâinea?',doctor:'වේදනාව: Mă doare + ශරීර කොටස. උදා: Mă doare capul.',travel:'ස්ථානය අහන්න: Unde este + තැන?',family:'dor කියන්නේ මතක් වීමේ හැඟීම: Îmi este dor de tine = ඔයාව මතක් වෙනවා.',numbers:'lei = රුමේනියානු මුදල්. 20 = douăzeci, 100 = o sută, 1000 = o mie.',housing:'chirie = කුලිය. cameră = කාමරය, apartament = මහල් නිවාසය.',documents:'නිල තැන්වල හැමවිටම formal: Aveți…? Semnați, vă rog.',restaurant:'ඇණවුම් කරද්දී: O supă, vă rog. බිල: Nota de plată, vă rog.',emergency:'හදිසි අංකය 112. Ajutor! = උදව් කරන්න!',jobfeel:'සම්මුඛයේදී formal: Aveți experiență? පිළිතුර: Da, lucrez de doi ani.'};
 function renderPlanned(){const w=$('plannedWrap');if(!w)return;
-w.innerHTML='<h3 style="text-align:center;margin:22px 0 4px">🗺️ පාඩම් 100 සැලැස්ම</h3><p style="text-align:center;color:#888;font-weight:700;margin:0 0 8px">උඩ පාඩම් 30 දැන් කරන්න පුළුවන්. පහළ ඒවා හදන ගමන්, lock වෙලා තියෙනවා.</p>'+
-PLANNED.map(u=>`<div class="unitbox"><h3>🔒 ${esc(u[0])}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${u[3].map(esc).join(' • ')}</p></div>`).join('');}
+w.innerHTML='<h3 style="text-align:center;margin:22px 0 4px">🗺️ පාඩම් 100 සැලැස්ම</h3><p style="text-align:center;color:#888;font-weight:700;margin:0 0 8px">උඩ පාඩම් 30 දැන් කරන්න පුළුවන්. පහළ ඒවා හදන ගමන්, තවම හදලා නෑ.</p>'+
+PLANNED.map(u=>`<div class="unitbox"><h3>🏗️ ${esc(u[0])} — තවම හදලා නෑ</h3><p>පාඩම් ${u[1]}–${u[2]} • ${u[3].map(esc).join(' • ')}</p></div>`).join('');}
 /* local profile (device-only until backend exists) */
 if(!S.profile)S.profile={name:'',ava:'🦉'};
 function renderProfile(){const w=$('profileBar');if(!w)return;
@@ -443,7 +453,7 @@ return Math.random()<.5?{type:'choice',title:'දුර්වල වචනය: �
 EX={li:0,exs,idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true,weak:true};
 showEx();}
 function level(id){return Math.min(5,S.done[id]||0)}
-function unlocked(i){return i===0||i<=S.unlockTo||(S.done[L[i-1].id]||0)>0}
+function unlocked(i){return true}/* all built lessons open, no locking */
 function currentIdx(){const i=L.findIndex(l=>!(S.done[l.id]>0));return i<0?L.length-1:i}
 function renderTop(){$('stStreak').textContent=S.streak;$('stGems').textContent=S.gems;$('stXp').textContent=S.xp;$('stHearts').textContent=S.hearts;
 const p=Math.min(1,S.todayXp/GOAL);$('goalRing').style.strokeDashoffset=170*(1-p);$('goalTxt').textContent=Math.min(S.todayXp,GOAL)+'/'+GOAL;
@@ -476,14 +486,14 @@ function placementAns(btn,o){const q=PL.qs[PL.idx];if(o===q.a)PL.score++;PL.idx+
 if(PL.idx<PL.qs.length){placementShow();return}
 const s=PL.score,rec=s>=9?['advanced',17,'උසස්']:s>=6?['medium',11,'මධ්‍යම']:['beginner',0,'පටන් ගන්න'];
 $('sheet').innerHTML=`<h2 style="text-align:center">🎯 ප්‍රතිඵලය: ${s} / ${PL.qs.length}</h2>
-<p class="sub" style="text-align:center">නිර්දේශය: <b>${rec[2]}</b> මට්ටම${rec[1]?`, පාඩම ${rec[1]+1} වෙනකන් unlock වෙනවා`:''}. ඔබට ඕන නම් වෙන මට්ටමක් තෝරන්නත් පුළුවන්.</p>
+<p class="sub" style="text-align:center">නිර්දේශය: <b>${rec[2]}</b> මට්ටම${rec[1]?`, පාඩම ${rec[1]+1} ඉඳන් පටන් ගන්න නිර්දේශ කරනවා (පාඩම් ඔක්කොම open)`:''}. ඔබට ඕන නම් වෙන මට්ටමක් තෝරන්නත් පුළුවන්.</p>
 <button class="bigbtn" onclick="S.unlockTo=Math.max(S.unlockTo,${rec[1]});setMode('${rec[0]}');closeSheet()">නිර්දේශය පිළිගන්න</button>
 ${MODES.map(m=>`<button class="bigbtn ghost" onclick="setMode('${m[0]}');closeSheet()">${m[1]} මට්ටමෙන් යන්න</button>`).join('')}`;}
 
 function renderJobs(){const w=$('jobsWrap');if(!w)return;
 w.innerHTML='<h3 style="text-align:center;margin:22px 0 2px">💼 රැකියා — ඔබේ රැකියාව තෝරන්න</h3><p style="text-align:center;color:#888;font-weight:700;margin:0 0 6px">වැඩ කරන තැන උපකරණ නම් සහ කතා කරන වාක්‍ය, රැකියාව අනුව.</p><div class="jobgrid">'
 +JOBS.map((j,i)=>{const lv=level(j.id);return `<button class="jobcard" onclick="openJob(${i})"><img src="${IMG[j.img]}" alt="${esc(j.title)}"><b>${j.ico} ${esc(j.title)}</b><span>${esc(j.sub)}${lv>0?' • 👑 '+lv+'/5':''}</span></button>`}).join('')
-+LOCKED_JOBS.map(j=>`<div class="jobcard locked"><div class="jico">${j[0]}</div><b>🔒 ${esc(j[1])}</b><span>${esc(j[2])} • හදන ගමන්</span></div>`).join('')
++LOCKED_JOBS.map(j=>`<div class="jobcard locked"><div class="jico">${j[0]}</div><b>🏗️ ${esc(j[1])}</b><span>${esc(j[2])} • තවම හදලා නෑ</span></div>`).join('')
 +'</div>';}
 function openJob(i){const j=JOBS[i],lv=level(j.id);
 $('sheet').innerHTML=`<img class="sceneimg" src="${IMG[j.img]}" alt="${esc(j.title)}">
@@ -501,6 +511,46 @@ if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හ�
 EX={li:-1,Lobj:JOBS[i],exs:buildExercises(JOBS[i]),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 
+
+if(!S.fav)S.fav={};let convShowSi=true,convQuery='';
+function convSentences(p){return p.pairs.flat()}
+function renderConv(){const w=$('convView');const q=convQuery.trim().toLowerCase();
+const packs=CONV.map((p,i)=>({p,i})).filter(({p})=>!q||p.title.toLowerCase().includes(q)||convSentences(p).some(s=>s[0].toLowerCase().includes(q)||s[2].includes(convQuery.trim())));
+w.innerHTML=`<h2 style="margin:20px 0 4px">💬 එදිනෙදා සංවාද</h2>
+<p style="color:#777;font-weight:700;margin:0">හුරුපුරුදු වචන සහ වාක්‍ය, තත්ත්වය අනුව. අහන්න, හඬින් කියන්න, මතක තියාගන්න.</p>
+<input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න (සිංහල / Romanian)" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+<div class="jobgrid">${packs.map(({p,i})=>`<button class="jobcard" onclick="openConv(${i})"><div class="jico">${p.ico}</div><b>${esc(p.title)}</b><span>${esc(p.sub)} • වාක්‍ය ${convSentences(p).length}ක්</span></button>`).join('')||'<p style="font-weight:800;color:#888">ගැලපෙන වාක්‍ය නෑ.</p>'}</div>
+<button class="bigbtn ghost" onclick="convFavs()">⭐ මගේ ප්‍රියතම වාක්‍ය (${Object.keys(S.fav).length})</button>`;}
+function sentHTML(s,packId,idx){const key=packId+':'+idx;const fav=!!S.fav[key];
+return `<div class="sentcard"><div class="ro">${esc(s[0])}</div><div class="pron">${esc(s[1])}</div>
+${convShowSi?`<div class="si">${esc(s[2])}</div>`:''}
+<div class="row"><button data-t="${esc(s[0])}" onclick="speak(this.dataset.t,this)">🔊 අහන්න</button>
+<button onclick="toast('🎤 දැන් හඬින් තුන් පාරක් කියන්න')">🎤 කියන්න</button>
+<button class="fav ${fav?'on':''}" onclick="toggleFav('${key}','${packId}',${idx})">${fav?'⭐':'☆'} ප්‍රියතම</button></div></div>`;}
+function toggleFav(key,packId,idx){if(S.fav[key])delete S.fav[key];else S.fav[key]=1;save();
+if(packId)openConv(CONV.findIndex(p=>p.id===packId),true);else renderConv();}
+function openConv(i,keep){const p=CONV[i];let n=0;
+$('sheet').innerHTML=`<h2 style="text-align:center">${p.ico} ${esc(p.title)}</h2>
+<p class="sub" style="text-align:center">${esc(p.sub)} • ප්‍රශ්නය + පිළිතුර ජෝඩු විදිහට</p>
+<button class="bigbtn ghost" onclick="convShowSi=!convShowSi;openConv(${i},true)">${convShowSi?'🙈 සිංහල තේරුම හංගන්න':'👀 සිංහල තේරුම පෙන්වන්න'}</button>
+${p.pairs.map(pair=>pair.map(s=>sentHTML(s,p.id,n++)).join('')).join('')}
+<button class="bigbtn" onclick="startConvQuiz(${i})">▶ flashcard quiz එක (+15 XP)</button>
+<button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`;
+$('overlay').classList.add('open');if(!keep)$('sheet').scrollTop=0;}
+function convFavs(){const items=[];
+CONV.forEach(p=>convSentences(p).forEach((s,idx)=>{if(S.fav[p.id+':'+idx])items.push([s,p.id,idx])}));
+$('sheet').innerHTML=`<h2 style="text-align:center">⭐ ප්‍රියතම වාක්‍ය</h2>`+
+(items.length?items.map(([s,pid,idx])=>sentHTML(s,pid,idx)).join(''):'<p class="sub" style="text-align:center">තවම ප්‍රියතම වාක්‍ය නෑ. වාක්‍යයක් ගාව ☆ ඔබන්න.</p>')+
+`<button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`;
+$('overlay').classList.add('open');}
+function startConvQuiz(i){closeSheet();const p=CONV[i];const sents=convSentences(p);
+const pseudo={id:p.id,title:p.title,sub:p.sub,img:p.img||'greet',ico:p.ico,
+ lines:p.pairs.map(pair=>[pair[0][0].length?'🧑':'',pair[0][0],pair[0][1],pair[0][2]]),
+ vocab:sents.map(s=>[s[0],s[2],'💬',s[1]])};
+if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+EX={li:-1,Lobj:pseudo,exs:buildExercises(pseudo),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
+showEx();}
+
 function renderHome(){renderMode();renderTop();renderProfile();renderWeak();renderJobs();renderPlanned();
 const ci=currentIdx(),allDone=L.every(l=>S.done[l.id]>0);
 $('mascotRow').innerHTML=mascotSVG(92)+`<div class="bubble">${allDone?'ඔක්කොම පාඩම් ඉවරයි! 🏆 ආයෙත් කරලා crown level වැඩි කරමු!':S.streak>0?`🔥 දින ${S.streak}ක streak එකක්! අදත් පාඩමක් කරමුද?`:'ආයුබෝවන්! මම Romi 🐾 අද පළමු පාඩම පටන් ගමු!'}</div>`;
@@ -512,9 +562,9 @@ ${cur?'<div class="starttag">START</div>':''}
 <div class="nodelabel">${esc(l.title)}</div><div class="nodesub">${esc(l.sub)}</div>
 ${lv>0?`<div class="crowns">${'👑'.repeat(lv)}${'⚪'.repeat(5-lv)}</div>`:''}
 </div>`}).join('');}
-function showView(v){$('homeView').classList.toggle('hide',v!=='home');$('statsView').classList.toggle('hide',v!=='stats');$('exView').classList.add('hide');
-$('bottomNav').classList.remove('hide');$('navLearn').classList.toggle('on',v==='home');$('navStats').classList.toggle('on',v==='stats');
-if(v==='stats')renderStats();if(v==='home')renderHome();scrollTo(0,0)}
+function showView(v){$('homeView').classList.toggle('hide',v!=='home');$('statsView').classList.toggle('hide',v!=='stats');$('convView').classList.toggle('hide',v!=='conv');$('exView').classList.add('hide');
+$('bottomNav').classList.remove('hide');$('navLearn').classList.toggle('on',v==='home');$('navStats').classList.toggle('on',v==='stats');$('navConv').classList.toggle('on',v==='conv');
+if(v==='stats')renderStats();if(v==='home')renderHome();if(v==='conv')renderConv();scrollTo(0,0)}
 function renderStats(){const names=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
 $('weekRow').innerHTML=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));const iso=d.toISOString().slice(0,10);
 return `<div class="day ${S.days.includes(iso)?'on':''}">${names[d.getDay()]}<i>${S.days.includes(iso)?'🔥':'·'}</i></div>`}).join('');
@@ -527,7 +577,7 @@ $('statsGrid').innerHTML=`
 <div class="statcard"><b>📚 ${doneCount}/${L.length}</b><span>ඉවර කළ පාඩම්</span></div>
 <div class="statcard"><b>👑 ${L.reduce((a,l)=>a+level(l.id),0)}</b><span>Crown levels</span></div>`;}
 /* lesson sheet */
-function openLesson(i){if(!unlocked(i)){toast('🔒 කලින් පාඩම ඉවර කළාම මේක open වෙනවා!');beep(false);return}
+function openLesson(i){
 const l=L[i],lv=level(l.id);
 $('sheet').innerHTML=`<img class="sceneimg" src="${IMG[l.img]}" alt="${esc(l.title)}">
 <h2 style="text-align:center">${esc(l.title)}</h2><p class="sub" style="text-align:center">${esc(l.sub)}${lv>0?` • Crown level ${lv}/5`:''}</p>
@@ -582,7 +632,7 @@ function refill(){if(S.gems>=20)S.gems-=20;S.hearts=5;save();closeSheet();render
 function exHeader(){const p=EX.idx/EX.exs.length*100;
 return `<div class="exhead"><button class="xbtn" onclick="quitEx()">✕</button><div class="pbar"><i style="width:${p}%"></i></div>${S.mode==='beginner'?`<div class="exheart">❤️ ${S.hearts}</div>`:''}</div>`}
 function showEx(){$('homeView').classList.add('hide');$('statsView').classList.add('hide');$('bottomNav').classList.add('hide');
-const v=$('exView');v.classList.remove('hide');$('feed').style.display='none';scrollTo(0,0);
+$('convView').classList.add('hide');const v=$('exView');v.classList.remove('hide');$('feed').style.display='none';scrollTo(0,0);
 const e=EX.exs[EX.idx];EX.sel=null;EX.picked=[];EX.matchSel=null;EX.matchDone=0;EX.matchWrong=false;
 let body='';
 if(e.type==='choice'){body=`<div class="extitle">${e.title}</div>
