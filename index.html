@@ -1338,88 +1338,107 @@ openLesson=function(i){_openLessonV4(i);
    speak(line,e.currentTarget)};
  }catch(e){}};
 </script>
-<style id="A2CHECK-V5">
-/* A2 checklist: tokens only. token-exception: line-height 1.55/1.6 diacritics ăâîșț + Sinhala. */
+<style id="A2CHECK-V9">
+/* A2CHECK-V9 tokens only. token-exception: line-height 1.55/1.6 diacritics ăâîșț + Sinhala expansion. */
 .checkgrid{display:grid;gap:var(--sp-2);margin:var(--sp-3) 0}
-.checkcard{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:64px;text-align:left;border:2px solid var(--c-line);background:var(--c-bg);border-radius:var(--r);padding:var(--sp-3);font:inherit;color:var(--c-ink);box-sizing:border-box}
-.checkcard .box{flex:0 0 auto;width:var(--tap);height:var(--tap);display:flex;align-items:center;justify-content:center;border:2px solid var(--c-line);border-radius:12px;font-size:20px;font-weight:900}
-.checkcard.done .box{background:var(--c-brand);border-color:var(--c-brand);color:var(--c-bg)}
-.checkcard b{display:block;line-height:1.55;overflow-wrap:anywhere}
-.checkcard small{display:block;color:var(--c-mut);font-weight:700;line-height:1.6;overflow-wrap:anywhere}
-.checkcard .lvbadge{margin-left:auto}
+.checkcard{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);text-align:left;border:calc(var(--sp-1)/2) solid var(--c-line);background:var(--c-bg);border-radius:var(--r);padding:var(--sp-3);font:inherit;color:var(--c-ink);box-sizing:border-box}
+.checkcard b{flex:1 1 auto;min-width:0;line-height:1.55;overflow-wrap:anywhere}
+.checkcard .lvbadge{flex:0 1 auto;margin-left:auto}
+.checkcard.done{border-color:var(--c-brand)}
+.checkcard.done .lvbadge{border-color:var(--c-brand);color:var(--c-brand-d)}
+.checkhead{margin:var(--sp-4) 0 var(--sp-1);line-height:1.55;overflow-wrap:anywhere}
+.checknote{font-weight:700;color:var(--c-mut);line-height:1.6;overflow-wrap:anywhere}
+.checkskel{min-height:var(--tap)}
 </style>
 <script>
-/* A2CHECK-V5: Track 1 (PR Gate) A2 checklist — 20 items, 4 skills x5. Progress 20=100%.
-   Card: title + 1 skill badge + subline. Details/audio in bottom sheet. Slow = 0.75x. */
+/* A2CHECK-V9 Track A2_PR_GATE: exact ids l1-l5 r1-r5 s1-s5 w1-w5.
+   Card = title + 1 skill badge only. Sublines/notes/audio in bottom sheet.
+   hasAudio true Listening/Speaking only. Completed persisted in user state S.a2check by id, never reset. */
+const A2_TRACK='A2_PR_GATE';
 const A2CHECK=[
- ['Listening','🎧','Înțeleg programul de lucru','වැඩ කරන වේලාවන් තේරෙනවා',41],
- ['Listening','🎧','Înțeleg instrucțiuni simple la muncă','වැඩේදී සරල උපදෙස් තේරෙනවා',45],
- ['Listening','🎧','Înțeleg prețul și restul la magazin','කඩේ මිලයි ඉතුරු මුදලයි තේරෙනවා',48],
- ['Listening','🎧','Înțeleg ce spune medicul','වෛද්‍යවරයා කියන දේ තේරෙනවා',50],
- ['Listening','🎧','Înțeleg anunțuri în gară și autobuz','දුම්රිය/බස් නිවේදන තේරෙනවා',55],
- ['Reading','📖','Citesc contractul de muncă','රැකියා ගිවිසුම කියවන්න පුළුවන්',52],
- ['Reading','📖','Citesc fluturașul de salariu','පඩි කොළය කියවන්න පුළුවන්',53],
- ['Reading','📖','Citesc rețeta și prospectul','බෙහෙත් වට්ටෝරුව කියවන්න පුළුවන්',49],
- ['Reading','📖','Citesc anunțuri și afișe','නිවේදන සහ පෝස්ටර් කියවන්න පුළුවන්',58],
- ['Reading','📖','Citesc mesaje de la șef','ලොක්කාගේ පණිවිඩ කියවන්න පුළුවන්',60],
- ['Speaking','🗣️','Mă prezint și spun de unde sunt','මාව හඳුන්වලා දෙන්න පුළුවන්',42],
- ['Speaking','🗣️','Cer ajutor și explicații','උදව් සහ පැහැදිලි කිරීම් ඉල්ලන්න පුළුවන්',46],
- ['Speaking','🗣️','Vorbesc la telefon cu angajatorul','සේවායෝජකයාට දුරකථනයෙන් කතා කරන්න පුළුවන්',57],
- ['Speaking','🗣️','Explic o problemă de sănătate','සෞඛ්‍ය ගැටලුවක් පැහැදිලි කරන්න පුළුවන්',47],
- ['Speaking','🗣️','Negociez programul și salariul','වේලාව සහ පඩිය ගැන කතා කරන්න පුළුවන්',65],
- ['Writing','✍️','Completez un formular oficial','නිල පෝරමයක් පුරවන්න පුළුවන්',54],
- ['Writing','✍️','Scriu un mesaj scurt șefului','ලොක්කාට කෙටි පණිවිඩයක් ලියන්න පුළුවන්',62],
- ['Writing','✍️','Scriu adresa și datele personale','ලිපිනය සහ විස්තර ලියන්න පුළුවන්',51],
- ['Writing','✍️','Scriu o cerere simplă','සරල ඉල්ලීමක් ලියන්න පුළුවන්',66],
- ['Writing','✍️','Scriu un e-mail politicos','ආචාරශීලී e-mail එකක් ලියන්න පුළුවන්',68]];
+{id:'l1',skill:'Listening',icon:'🎧',title:'Personal introductions & family',sub:'Înțeleg prezentări personale și familia',note:'නම, රට, පවුල ගැන කියන දේ තේරෙනවාද බලන්න.',lesson:42,audio:'Mă numesc Ana. Sunt din România și am doi frați.'},
+{id:'l2',skill:'Listening',icon:'🎧',title:'Numbers, prices, dates & time',sub:'Înțeleg numere, prețuri, date și ora',note:'මිල, දිනය, වේලාව අහලා හරියට ලියන්න පුළුවන්ද බලන්න.',lesson:48,audio:'Costă douăzeci și cinci de lei. Ne vedem mâine la ora nouă.'},
+{id:'l3',skill:'Listening',icon:'🎧',title:'Announcements & directions',sub:'Înțeleg anunțuri și indicații de drum',note:'නිවේදන සහ පාර කියන දේ තේරෙනවාද බලන්න.',lesson:55,audio:'Atenție! Autobuzul pleacă de la peronul doi, spre dreapta.'},
+{id:'l4',skill:'Listening',icon:'🎧',title:'Workplace & housing',sub:'Înțeleg instrucțiuni la muncă și acasă',note:'වැඩේ සහ ගෙදර උපදෙස් තේරෙනවාද බලන්න.',lesson:45,audio:'Mâine începeți la șase. Cheia este la recepție.'},
+{id:'l5',skill:'Listening',icon:'🎧',title:'Doctor, pharmacy & emergency',sub:'Înțeleg medicul, farmacia și urgențele',note:'වෛද්‍යවරයා සහ හදිසි අවස්ථා තේරෙනවාද බලන්න.',lesson:50,audio:'Luați o pastilă dimineața și una seara, după masă.'},
+{id:'r1',skill:'Reading',icon:'📖',title:'Signs, notices & opening hours',sub:'Citesc indicatoare, anunțuri și programul',note:'පුවරු, නිවේදන, විවෘත වේලාවන් කියවන්න පුළුවන්ද බලන්න.',lesson:58},
+{id:'r2',skill:'Reading',icon:'📖',title:'SMS & emails',sub:'Citesc mesaje și e-mailuri simple',note:'කෙටි පණිවිඩ සහ e-mail තේරෙනවාද බලන්න.',lesson:60},
+{id:'r3',skill:'Reading',icon:'📖',title:'Menus, receipts & ads',sub:'Citesc meniuri, bonuri și reclame',note:'මෙනු, රිසිට්පත්, දැන්වීම් කියවන්න පුළුවන්ද බලන්න.',lesson:53},
+{id:'r4',skill:'Reading',icon:'📖',title:'Basic forms & CNP',sub:'Citesc formulare simple și CNP-ul',note:'පෝරම සහ CNP අංකය තේරෙනවාද බලන්න.',lesson:54},
+{id:'r5',skill:'Reading',icon:'📖',title:'Short stories & daily routine',sub:'Citesc povești scurte și rutina zilnică',note:'කෙටි කතා සහ දින චර්යාව තේරෙනවාද බලන්න.',lesson:63},
+{id:'s1',skill:'Speaking',icon:'🗣️',title:'Introduce yourself & your job',sub:'Mă prezint și vorbesc despre muncă',note:'ඔබව සහ රැකියාව හඳුන්වලා දෙන්න පුළුවන්ද බලන්න.',lesson:42,audio:'Bună ziua! Mă numesc Sachith și lucrez la o pizzerie.'},
+{id:'s2',skill:'Speaking',icon:'🗣️',title:'Order, shop & ask prices',sub:'Comand, cumpăr și întreb prețul',note:'ඇණවුම් කරන්න, මිල අහන්න පුළුවන්ද බලන්න.',lesson:48,audio:'Aș dori o pizza mare. Cât costă, vă rog?'},
+{id:'s3',skill:'Speaking',icon:'🗣️',title:'Directions & transport',sub:'Cer indicații și folosesc transportul',note:'පාර අහන්න, ප්‍රවාහනය පාවිච්චි කරන්න පුළුවන්ද බලන්න.',lesson:55,audio:'Scuzați-mă, unde este gara? Cum ajung acolo?'},
+{id:'s4',skill:'Speaking',icon:'🗣️',title:'Appointments & problems',sub:'Fac programări și explic probleme',note:'හමුවීම් දාගන්න, ගැටලු කියන්න පුළුවන්ද බලන්න.',lesson:57,audio:'Aș dori o programare mâine. Am o problemă cu contractul.'},
+{id:'s5',skill:'Speaking',icon:'🗣️',title:'Past weekend & future plans',sub:'Vorbesc despre weekend și planuri',note:'ගිය සති අන්තය සහ අනාගත සැලසුම් කියන්න පුළුවන්ද බලන්න.',lesson:65,audio:'Weekendul trecut am lucrat. Mâine o să merg la magazin.'},
+{id:'w1',skill:'Writing',icon:'✍️',title:'Personal information forms',sub:'Completez formulare cu date personale',note:'පෞද්ගලික විස්තර පෝරම පුරවන්න පුළුවන්ද බලන්න.',lesson:54},
+{id:'w2',skill:'Writing',icon:'✍️',title:'SMS messages',sub:'Scriu mesaje scurte',note:'කෙටි පණිවිඩ ලියන්න පුළුවන්ද බලන්න.',lesson:62},
+{id:'w3',skill:'Writing',icon:'✍️',title:'Simple email / request',sub:'Scriu un e-mail sau o cerere simplă',note:'සරල e-mail / ඉල්ලීමක් ලියන්න පුළුවන්ද බලන්න.',lesson:68},
+{id:'w4',skill:'Writing',icon:'✍️',title:'Home, family & routine (5–8 sentences)',sub:'Scriu despre casă, familie și rutină',note:'වාක්‍ය 5–8කින් ගෙදර, පවුල, චර්යාව ලියන්න පුළුවන්ද බලන්න.',lesson:66},
+{id:'w5',skill:'Writing',icon:'✍️',title:'A2 mock writing check',sub:'Verificare de scriere A2',note:'A2 mock එකක් වගේ ලියලා බලන්න.',lesson:84}];
+A2CHECK.forEach(c=>{c.track=A2_TRACK;c.hasAudio=(c.skill==='Listening'||c.skill==='Speaking');
+ if(Array.isArray(c.sub))c.sub=c.sub.join(' ');});
+/* migrate old index-keyed ticks to id-keyed, preserving completed state */
 S.a2check=S.a2check||{};
-function a2CheckStats(){const done=A2CHECK.filter((_,i)=>S.a2check[i]).length;
- return{done,total:20,pct:Math.round(done/20*100)}}
+A2CHECK.forEach((c,i)=>{if(S.a2check[c.id]===undefined&&S.a2check[i])S.a2check[c.id]=true});
+function a2CheckStats(){const done=A2CHECK.filter(c=>S.a2check[c.id]).length;
+ return{done,total:A2CHECK.length,pct:A2CHECK.length?Math.round(done/A2CHECK.length*100):0}}
 function a2CheckHTML(){
- const s=a2CheckStats();
- let html=`<div class="tracksum" id="a2Check"><h3>✅ A2 Checklist — PR Gate (Track 1)</h3>
- <div class="trackrow"><p>සූදානම ${s.done}/20 (${s.pct}%) — 20ම ඉවර නම් 100%</p>
- <div class="unitbar"><i style="width:${s.pct}%"></i></div></div>
- <p style="font-weight:700;color:var(--c-mut);line-height:1.6">Skills 4ම: Listening, Reading, Speaking, Writing — එක skill එකකට items 5ක්. මේක A2 එකට විතරයි, B1 Citizenship ප්‍රගතියෙන් වෙනම.</p>`;
- ['Listening','Reading','Speaking','Writing'].forEach(sk=>{
-  html+=`<h4 style="margin:var(--sp-4) 0 var(--sp-1)">${A2CHECK.find(c=>c[0]===sk)[1]} ${sk}</h4><div class="checkgrid">`
-   +A2CHECK.map((c,i)=>({c,i})).filter(x=>x.c[0]===sk).map(({c,i})=>
-    `<button class="checkcard ${S.a2check[i]?'done':''}" onclick="a2CheckSheet(${i})" aria-label="${esc(c[2])}">
-      <span class="box">${S.a2check[i]?'✓':''}</span>
-      <span><b>${esc(c[2])}</b><small>${esc(c[3])} • පාඩම ${c[4]}</small></span>
-      <span class="lvbadge">${c[1]} ${c[0]}</span></button>`).join('')+'</div>'});
- return html+'</div>'}
-function a2CheckSheet(i){const c=A2CHECK[i];
- sheetHTML(`<h2 style="text-align:center">${c[1]} ${esc(c[2])}</h2>
- <p class="sub" style="text-align:center">${esc(c[3])}</p>
- <div class="sheetdetail"><p><b>A2</b> • 🏁 PR Gate (Track 1) • පාඩම ${c[4]}</p>
- <div class="skilltags"><span>${c[1]} ${c[0]}</span></div>
- <p>මේ දක්ෂතාව ඔයාට පුළුවන් නම් tick කරන්න. බැරි නම් පාඩම ${c[4]} කරලා ආයෙත් එන්න.</p>
- <div class="audiorow">
+ try{
+  if(!A2CHECK.length)return '<div class="tracksum" id="a2Check"><div class="empty">A2 checklist එක හිස්.</div></div>';
+  const s=a2CheckStats();
+  let html=`<div class="tracksum" id="a2Check"><h3>✅ A2 Checklist — PR Gate (Track 1)</h3>
+  <div class="trackrow"><p>සූදානම ${s.done}/20 (${s.pct}%) — 20ම ඉවර නම් 100%</p>
+  <div class="unitbar"><i style="width:${s.pct}%"></i></div></div>
+  <p class="checknote">Skills 4ම: Listening, Reading, Speaking, Writing — එක skill එකකට items 5ක්. මේක A2 එකට විතරයි, B1 Citizenship ප්‍රගතියෙන් වෙනම.</p>`;
+  ['Listening','Reading','Speaking','Writing'].forEach(sk=>{
+   const items=A2CHECK.filter(c=>c.skill===sk);
+   html+=`<h4 class="checkhead">${items[0].icon} ${sk}</h4><div class="checkgrid">`
+    +(items.length?items.map(c=>
+     `<button class="checkcard ${S.a2check[c.id]?'done':''}" onclick="a2CheckSheet('${c.id}')" aria-label="${esc(c.title)}">
+       <b>${esc(c.title)}</b>
+       <span class="lvbadge">${S.a2check[c.id]?'✓ ':''}${c.icon} ${c.skill}</span></button>`).join('')
+     :'<div class="empty">මේ skill එකට items නෑ.</div>')+'</div>'});
+  return html+'</div>';
+ }catch(e){return '<div class="tracksum" id="a2Check"><div class="errbox" role="alert">A2 checklist එක පෙන්වන්න බැරි වුණා.<br><button class="tagbtn" onclick="renderLessons()">🔁 ආයෙත් උත්සාහ කරන්න</button></div></div>'}}
+function a2CheckSheet(id){const c=A2CHECK.find(x=>x.id===id);if(!c)return;
+ const audio=c.hasAudio?`<div class="audiorow">
   <button id="ckPlay" aria-label="අහන්න">▶️ අහන්න</button>
   <button id="ckRepeat" aria-label="ආයෙත් අහන්න">🔁 ආයෙත්</button>
   <button id="ckSlow" aria-label="හෙමින් අහන්න 0.75" aria-pressed="false">🐢 හෙමින් 0.75×</button>
- </div></div>
- <button class="bigbtn" onclick="S.a2check[${i}]=!S.a2check[${i}];save();closeSheet();if(curView==='exam')renderExam();else renderLessons();toast(S.a2check[${i}]?'✅ Tick කළා — '+a2CheckStats().done+'/20':'Tick එක අයින් කළා')">${S.a2check[i]?'↩️ Tick එක අයින් කරන්න':'✅ මට පුළුවන් — tick කරන්න'}</button>
- <button class="bigbtn ghost" onclick="closeSheet();openLesson(${c[4]-1})">📚 පාඩම ${c[4]} බලන්න</button>
+ </div>`:'';
+ sheetHTML(`<h2 style="text-align:center">${c.icon} ${esc(c.title)}</h2>
+ <p class="sub" style="text-align:center">${esc(c.sub)}</p>
+ <div class="sheetdetail"><p><b>A2</b> • 🏁 PR Gate (Track 1) • ${c.id.toUpperCase()} • පාඩම ${c.lesson}</p>
+ <div class="skilltags"><span>${c.icon} ${c.skill}</span></div>
+ <p>${esc(c.note)}</p>${audio}</div>
+ <button class="bigbtn" onclick="S.a2check['${c.id}']=!S.a2check['${c.id}'];save();closeSheet();if(curView==='exam')renderExam();else renderLessons();toast(S.a2check['${c.id}']?'✅ Tick කළා — '+a2CheckStats().done+'/20':'Tick එක අයින් කළා')">${S.a2check[c.id]?'↩️ Tick එක අයින් කරන්න':'✅ මට පුළුවන් — tick කරන්න'}</button>
+ <button class="bigbtn ghost" onclick="closeSheet();openLesson(${c.lesson-1})">📚 පාඩම ${c.lesson} බලන්න</button>
  <button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`);
+ if(!c.hasAudio)return;
  const slowBtn=document.getElementById('ckSlow');let slow=false;
- document.getElementById('ckPlay').onclick=e=>{speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=slow?0.75:1}catch(err){}};
- document.getElementById('ckRepeat').onclick=e=>{speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=slow?0.75:1}catch(err){}};
+ const play=btn=>{speak(c.audio,btn);try{if(curAudio)curAudio.playbackRate=slow?0.75:1}catch(err){}};
+ document.getElementById('ckPlay').onclick=e=>play(e.currentTarget);
+ document.getElementById('ckRepeat').onclick=e=>play(e.currentTarget);
  slowBtn.onclick=e=>{slow=!slow;e.currentTarget.classList.toggle('on',slow);
   e.currentTarget.setAttribute('aria-pressed',slow);
   e.currentTarget.textContent=slow?'🐢 හෙමින් 0.75× on':'🐢 හෙමින් 0.75×';
-  speak(c[2],e.currentTarget);try{if(curAudio)curAudio.playbackRate=0.75}catch(err){}}}
-/* show checklist in PR track + exam section; A2 progress independent from B1 */
-const _renderLessonsV5=renderLessons;
-renderLessons=function(keepFocus){_renderLessonsV5(keepFocus);
+  play(e.currentTarget)}}
+/* mount with skeleton, then content; A2 progress independent from B1 */
+function a2CheckMount(anchor){
+ const o=document.getElementById('a2Check');if(o)o.remove();
+ const d=document.createElement('div');
+ d.innerHTML='<div class="tracksum" id="a2Check" aria-busy="true"><div class="skel checkskel"></div><div class="skel checkskel"></div></div>';
+ anchor.after(d.firstChild);
+ requestAnimationFrame(()=>{const el=document.getElementById('a2Check');
+  if(el){const n=document.createElement('div');n.innerHTML=a2CheckHTML();el.replaceWith(n.firstChild)}})}
+const _renderLessonsV9=renderLessons;
+renderLessons=function(keepFocus){_renderLessonsV9(keepFocus);
  if(curTrack==='pr'){const el=$('lessonList');
-  if(el){const o=document.getElementById('a2Check');if(o)o.remove();const d=document.createElement('div');d.innerHTML=a2CheckHTML();
-   const sum=el.querySelector('.tracksum');if(sum)sum.after(d.firstChild);else el.prepend(d.firstChild)}}};
-const _renderExamV5=renderExam;
-renderExam=function(){_renderExamV5();const v=$('examView');
- if(v){const o=document.getElementById('a2Check');if(o)o.remove();const d=document.createElement('div');d.innerHTML=a2CheckHTML();
-  const sum=document.getElementById('examTrackSum');if(sum)sum.after(d.firstChild);else v.prepend(d.firstChild)}};
+  if(el){const sum=el.querySelector('.tracksum');if(sum)a2CheckMount(sum)}}};
+const _renderExamV9=renderExam;
+renderExam=function(){_renderExamV9();const v=$('examView');
+ if(v){const sum=document.getElementById('examTrackSum');if(sum)a2CheckMount(sum)}};
 </script>
 
 <style id="QA-V6">
