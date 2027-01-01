@@ -1249,6 +1249,7 @@ function trackSummaryHTML(){
   +row('🏁 PR Gate සූදානම (A1 → A2, පාඩම් 1–70)',pr)
   +row('A2 කොටස විතරක් (පාඩම් 41–70)',{done:a2done,total:a2.length,pct:a2pct})
   +row('🏛️ Citizenship ඉලක්කය (B1, පාඩම් 71–100)',cit)
+  +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">මට්ටම් ආසන්න (≈): Units 1–3 ≈ A1, 4–6 ≈ A2, 7–9 ≈ B1.</p>`
   +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">${pr.pct>=100?'🏁 PR Gate එක ඉවරයි! දැන් B1 Citizenship එකට යමු.':'A2 ඉවර වෙනකම් PR Gate එක මුලින්ම. B1 පාඩම් lock නෑ — කැමති නම් දැන්ම බලන්න පුළුවන්.'}</p></div>`}
 function setTrack(t){curTrack=t;S.track=t;save();
  const el=$('lessonList');if(el)el.innerHTML='<div class="skel" aria-label="පූරණය වෙනවා"></div><div class="skel"></div><div class="skel"></div>';
@@ -1296,6 +1297,11 @@ renderStats=function(){_renderStatsV4();
  const old=document.getElementById('trackProgress');if(old)old.remove();
  const d=document.createElement('div');d.id='trackProgress';d.innerHTML=trackSummaryHTML();
  const grid=$('statsGrid');if(grid)grid.after(d);else $('statsView').appendChild(d)};
+/* exam section: A2 readiness + B1 progress separately */
+const _renderExamV4=renderExam;
+renderExam=function(){_renderExamV4();const v=$('examView');if(v&&!document.getElementById('examTrackSum')){
+ const d=document.createElement('div');d.id='examTrackSum';d.innerHTML=trackSummaryHTML();
+ const head=v.querySelector('.pagehead');if(head)head.after(d);else v.prepend(d)}};
 /* lesson bottom sheet: details + exam-skill tags + audio play/repeat/slow (48px, active state) */
 const EXAMSKILLS=[['🎧 Listening','ඇසීම'],['📖 Reading','කියවීම'],['🗣️ Speaking','කතා කිරීම'],['✍️ Writing','ලිවීම']];
 const _openLessonV4=openLesson;
@@ -1304,6 +1310,7 @@ openLesson=function(i){_openLessonV4(i);
   const d=document.createElement('div');d.className='sheetdetail';d.id='sheetDetail';
   d.innerHTML=`<p><b>${lvlOf(i)}</b> • Unit ${unitOf(i)} ${UNITS9[unitOf(i)-1][0]} • ${lvlOf(i)==='B1'?'🏛️ Citizenship B1 මාර්ගය':'🏁 PR Gate A2 මාර්ගය'}</p>
    <p>${esc(l.sub||'')} • විනාඩි 5 • +15 XP${isTest?' • Unit test එකක්':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම ඉවර නෑ'}</p>
+   <p><b>මාතෘකාව / තත්ත්වය:</b></p><div class="skilltags"><span>${UNITS9[unitOf(i)-1][0]}</span><span>${SKILLS[i%4]}</span></div>
    <p><b>විභාග දක්ෂතා:</b></p><div class="skilltags">${EXAMSKILLS.map(s=>`<span>${s[0]} — ${s[1]}</span>`).join('')}</div>
    <div class="audiorow">
     <button id="ldPlay" aria-label="අහන්න">▶️ අහන්න</button>
