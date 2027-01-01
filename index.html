@@ -175,19 +175,76 @@ body.mode-advanced .jobcard{border-radius:10px;box-shadow:none}
 .sentcard .row button{border:2px solid #e5e5e5;background:#f7f7f7;border-radius:11px;padding:8px 12px;font-weight:900;font-family:inherit;cursor:pointer}
 .sentcard .fav.on{background:#fff3cd;border-color:#ffc800}
 body.mode-advanced .sentcard{border-radius:10px}
+
+/* header menu A-Z */
+.topbar{position:sticky;top:0;z-index:25;background:#fff;border-bottom:2px solid #e5e5e5}
+.topbar .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:#243447;white-space:nowrap;cursor:pointer;background:none;border:0;font-family:inherit}
+.brand small{display:block;font-size:11px;color:#888;font-weight:800}
+.mainnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.mainnav button{background:none;border:0;border-radius:12px;padding:10px 12px;font-weight:900;font-size:15px;color:#666;cursor:pointer;font-family:inherit;min-height:44px}
+.mainnav button:hover{background:#f0f7ff;color:#1899d6}
+.mainnav button.on{background:#ddf4ff;color:#1899d6}
+.topstats{display:flex;gap:12px;font-weight:900}
+.burger{display:none;margin-left:auto;background:#ddf4ff;border:0;border-radius:12px;width:48px;height:48px;font-size:24px;cursor:pointer}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:45;display:none}
+.drawer.open{display:block}
+.drawer .panel{background:#fff;width:min(86vw,340px);height:100%;padding:20px;overflow:auto;box-sizing:border-box}
+.drawer h2{margin:0 0 4px}.drawer p{color:#888;font-weight:800;margin:0 0 14px}
+.drawer button{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:#f7f7f7;border:2px solid #e5e5e5;border-radius:16px;padding:15px;margin:9px 0;font-weight:900;font-size:17px;font-family:inherit;cursor:pointer;min-height:56px}
+.drawer button small{margin-left:auto;color:#999}
+.drawer button.on{border-color:#84d8ff;background:#ddf4ff;color:#1899d6}
+.wrap{max-width:1100px}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.catcard{border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:20px;padding:20px;background:#fff;text-align:left;font-family:inherit;cursor:pointer;min-height:132px}
+.catcard:hover{border-color:#84d8ff;background:#f4fbff}
+.catcard .ico{font-size:40px}.catcard b{display:block;font-size:20px;margin:8px 0 4px;color:#243447}
+.catcard span{color:#777;font-weight:800;line-height:1.55}
+.tagrow{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 14px;scrollbar-width:none}
+.tagrow::-webkit-scrollbar{display:none}
+.tagbtn{flex:0 0 auto;border:2px solid #e5e5e5;border-bottom-width:4px;background:#fff;border-radius:99px;padding:10px 16px;font-weight:900;font-family:inherit;cursor:pointer;min-height:44px}
+.tagbtn.on{background:#58cc02;border-color:#46a302;color:#fff}
+.lessongrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.lessoncard{display:flex;gap:14px;align-items:center;border:2px solid #e5e5e5;border-bottom-width:5px;border-radius:18px;padding:15px;background:#fff;text-align:left;font-family:inherit;cursor:pointer;min-height:84px}
+.lessoncard:hover{border-color:#84d8ff}
+.lessoncard .num{width:52px;height:52px;flex:0 0 auto;border-radius:50%;background:#58cc02;color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 0 #46a302}
+.lessoncard.done .num{background:#ffc800;box-shadow:0 4px 0 #e0a800}
+.lessoncard b{display:block;font-size:17px;color:#243447}.lessoncard span{color:#888;font-weight:800;font-size:14px}
+.lessoncard .tag{margin-left:auto;flex:0 0 auto;background:#eef6ff;color:#1899d6;border-radius:99px;padding:5px 9px;font-size:12px;font-weight:900}
+.unithead{margin:26px 0 10px;padding:16px 18px;border-radius:18px;background:#58cc02;color:#fff}
+.unithead h3{margin:0;font-size:20px}.unithead p{margin:3px 0 0;font-weight:800;opacity:.92}
+.examgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.searchbox{width:100%;box-sizing:border-box;border:2px solid #e5e5e5;border-radius:16px;padding:15px;font-size:16px;font-family:inherit;margin:8px 0 4px}
+.pagehead{margin:22px 0 6px}.pagehead h2{margin:0;font-size:30px;color:#243447}.pagehead p{color:#777;font-weight:800;margin:5px 0 0;line-height:1.6}
+@media(max-width:900px){.mainnav{display:none}.burger{display:block}.topstats .gems,.topstats .hearts{display:none}.catgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.lessongrid,.examgrid{grid-template-columns:1fr}.catgrid{grid-template-columns:1fr 1fr;gap:10px}.catcard{padding:15px;min-height:118px}.catcard b{font-size:17px}.brand{font-size:18px}.topstats{gap:8px;font-size:14px}.wrap{padding-left:14px;padding-right:14px}}
+@media(max-width:400px){.brand small{display:none}}
+@media(min-width:901px) and (max-width:1350px){.topstats .gems,.topstats .hearts{display:none}}
+@media(min-width:901px){.bottomnav{display:none}.mainnav{flex-wrap:nowrap}.mainnav button{padding:10px 8px;font-size:14px;white-space:nowrap}.topstats{font-size:14px;gap:8px}}
+@media(max-width:620px){.topbar .in{padding:8px 10px;gap:8px}.brand{font-size:16px;gap:6px}.topstats .xpstat{display:none}.burger{width:44px;height:44px;flex:0 0 auto}}
 </style></head><body>
 
-<div class="topbar"><div class="in">
-  <div class="flag" title="Română">🇷🇴</div>
-  <div class="stat streak" title="Streak">🔥 <span id="stStreak">0</span></div>
-  <div class="stat gems" title="Gems">💎 <span id="stGems">0</span></div>
-  <div class="stat xpstat" title="XP">⭐ <span id="stXp">0</span></div>
-  <div class="stat hearts" title="Hearts">❤️ <span id="stHearts">5</span></div>
+<header class="topbar"><div class="in">
+  <button class="brand" onclick="showView('home')" aria-label="මුල් පිටුව">🇷🇴<span>Română සිංහලෙන්<small>රුමේනියානු භාෂාව සිංහලෙන්</small></span></button>
+  <nav class="mainnav" id="mainNav" aria-label="ප්‍රධාන මෙනුව"></nav>
+  <div class="topstats">
+    <div class="stat streak" title="Streak">🔥 <span id="stStreak">0</span></div>
+    <div class="stat gems" title="Gems">💎 <span id="stGems">0</span></div>
+    <div class="stat xpstat" title="XP">⭐ <span id="stXp">0</span></div>
+    <div class="stat hearts" title="Hearts">❤️ <span id="stHearts">5</span></div>
+  </div>
+  <button class="burger" onclick="toggleDrawer(true)" aria-label="මෙනුව">☰</button>
+</div></header>
+<div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)"><div class="panel">
+  <h2>🇷🇴 Română සිංහලෙන්</h2><p>ඕන කොටස තෝරන්න. පාඩම් lock නෑ.</p>
+  <div id="drawerNav"></div>
+  <button onclick="toggleDrawer(false)">✖️ වහන්න</button>
 </div></div>
 
 <div class="wrap" id="homeView">
-  <div class="unit"><div><h2>Unit 1: රුමේනියාවේ ජීවිතය</h2><p>පාඩම් 100ක සැලැස්ම • දැනට 100ක්ම සූදානම් 🎉</p></div>
-  <button class="guide" onclick="toast('පාඩමක් ඔබලා පටන් ගන්න. හරි උත්තරයකට XP ලැබෙනවා, වැරදුණොත් හදවතක් අඩු වෙනවා!')">📖 Guide</button></div>
+  <div class="pagehead"><h2>ආයුබෝවන්! 👋</h2><p>පාඩම් 100යි • ව්‍යාකරණ 34යි • සංවාද 56යි • රැකියා 12යි. උඩ මෙනුවෙන් හරි පහළ කොටස් වලින් හරි ඕන තැනට යන්න.</p></div>
+  <div id="continueWrap"></div>
+  <div class="catgrid" id="catGrid"></div>
 
   <div class="goal">
     <svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="none" stroke="#e5e5e5" stroke-width="8"/>
@@ -202,10 +259,19 @@ body.mode-advanced .sentcard{border-radius:10px}
   <div class="mascot" id="mascotRow"></div>
   <div id="weakWrap"></div>
   <button class="voicebtn" onclick="speak('Bună ziua! Mulțumesc.',this)">🔊 ශබ්දය පරීක්ෂා කරන්න — Bună ziua!</button>
-  <div id="grammarWrap"></div><div id="jobsWrap"></div>
-  <div class="path" id="path"></div>
+</div>
+
+<div class="wrap hide" id="lessonsView">
+  <div class="pagehead"><h2>📚 පාඩම් 1–100</h2><p>Unit 1 සිට Unit 10 දක්වා පිළිවෙලට. Tag එකකින් Unit එක තෝරන්න, නැත්නම් පාඩම හොයන්න. පාඩම් ඔක්කොම open — lock නෑ.</p></div>
+  <input class="searchbox" id="lessonSearch" placeholder="🔎 පාඩමක් හොයන්න (සිංහල / Romanian / අංකය)" oninput="lessonQuery=this.value;renderLessons(true)">
+  <div class="tagrow" id="unitTags"></div>
+  <div id="lessonList"></div>
   <div id="plannedWrap"></div>
 </div>
+
+<div class="wrap hide" id="examView"></div>
+<div class="wrap hide" id="grammarView"><div id="grammarWrap"></div></div>
+<div class="wrap hide" id="jobsView"><div id="jobsWrap"></div></div>
 
 <div class="wrap hide" id="statsView">
   <h2 style="margin:20px 0 4px">📊 මගේ ප්‍රගතිය</h2>
@@ -219,11 +285,11 @@ body.mode-advanced .sentcard{border-radius:10px}
 <div class="wrap hide" id="exView"></div>
 
 <div class="bottomnav" id="bottomNav"><div class="in">
-  <button class="on" id="navLearn" onclick="showView('home')">🏠<span>ඉගෙන ගන්න</span></button>
-  <button id="navPractice" onclick="practice()">🏋️<span>පුහුණුව</span></button>
+  <button class="on" id="navHome" onclick="showView('home')">🏠<span>මුල් පිටුව</span></button>
+  <button id="navLessons" onclick="showView('lessons')">📚<span>පාඩම්</span></button>
+  <button id="navExam" onclick="showView('exam')">📝<span>විභාග</span></button>
   <button id="navConv" onclick="showView('conv')">💬<span>සංවාද</span></button>
-  <button id="navStats" onclick="showView('stats')">📊<span>ප්‍රගතිය</span></button>
-  <button onclick="toast('Română සිංහලෙන් v0.5 — පාඩම් 100ක සැලැස්ම, දැනට 100ක්ම සූදානම් 🎉. Profile එක මේ phone එකේ විතරයි save වෙන්නේ.')">🦉<span>තවත්</span></button>
+  <button onclick="toggleDrawer(true)">☰<span>මෙනුව</span></button>
 </div></div>
 
 <div class="overlay" id="overlay"><div class="sheet" id="sheet"></div></div>
@@ -660,20 +726,69 @@ if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හ�
 EX={li:-1,Lobj:pseudo,exs:buildExercises(pseudo),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 
-function renderHome(){renderMode();renderTop();renderProfile();renderWeak();renderGrammar();renderJobs();renderPlanned();
+
+const NAV=[['home','🏠','මුල් පිටුව',''],['lessons','📚','පාඩම්','100'],['exam','📝','විභාග',''],['grammar','📐','ව්‍යාකරණ','34'],['conv','💬','සංවාද','56'],['jobs','💼','රැකියා','12'],['stats','📊','ප්‍රගතිය','']];
+let curView='home',lessonUnit=0,lessonQuery='';
+const UNITS=['රුමේනියාවේ ජීවිතය','දිනපතා වැඩ','රැකියාව ගැඹුරින්','නගරයේ ජීවිතය','සෞඛ්‍යය','ලියකියවිලි සහ නීතිය','සමාජ ජීවිතය','ගමන් සහ නිවාඩු','ඉදිරියට යමු','ප්‍රායෝගික ප්‍රවීණයා'];
+function toggleDrawer(open){$('drawer').classList.toggle('open',!!open)}
+function renderNav(){
+ $('mainNav').innerHTML=NAV.map(n=>`<button class="${curView===n[0]?'on':''}" onclick="showView('${n[0]}')">${n[1]} ${n[2]}</button>`).join('');
+ $('drawerNav').innerHTML=NAV.map(n=>`<button class="${curView===n[0]?'on':''}" onclick="toggleDrawer(false);showView('${n[0]}')">${n[1]} ${n[2]}${n[3]?`<small>${n[3]}</small>`:''}</button>`).join('')
+  +`<button onclick="toggleDrawer(false);practice()">🏋️ පුහුණුව</button>`;
+ ['home','lessons','exam','conv'].forEach(v=>{const b=$('nav'+v[0].toUpperCase()+v.slice(1));if(b)b.classList.toggle('on',curView===v)});
+}
+function lessonTag(i){if(i===99)return'අවසාන විභාගය';if((i+1)%10===0)return'Review';if(i===83)return'භාෂා විභාගය';return'Unit '+(Math.floor(i/10)+1)}
+function renderCats(){
+ const ci=currentIdx(),l=L[ci];
+ $('continueWrap').innerHTML=`<button class="bigbtn" onclick="openLesson(${ci})">▶ දිගටම යන්න — පාඩම ${ci+1}: ${esc(l.title)}</button>`;
+ const cats=[['lessons','📚','පාඩම්','Unit 1–10 පිළිවෙලට පාඩම් 100ම'],['exam','📝','විභාග','Placement, review සහ අවසාන විභාගය වෙනම'],['grammar','📐','ව්‍යාකරණ','පියවරෙන් පියවර ව්‍යාකරණ 34ක්'],['conv','💬','එදිනෙදා සංවාද','තත්ත්වය අනුව වාක්‍ය පැකේජ 56ක්'],['jobs','💼','රැකියා','රැකියාව අනුව උපකරණ සහ වාක්‍ය 12ක්'],['stats','📊','මගේ ප්‍රගතිය','XP, streak සහ ඉවර කළ පාඩම්']];
+ $('catGrid').innerHTML=cats.map(c=>`<button class="catcard" onclick="showView('${c[0]}')"><span class="ico">${c[1]}</span><b>${c[2]}</b><span>${c[3]}</span></button>`).join('');
+}
+function renderLessons(keepFocus){
+ const tags=[[0,'සියල්ලම'],...UNITS.map((u,i)=>[i+1,'Unit '+(i+1)])];
+ $('unitTags').innerHTML=tags.map(t=>`<button class="tagbtn ${lessonUnit===t[0]?'on':''}" onclick="lessonUnit=${t[0]};renderLessons()">${t[1]}</button>`).join('');
+ const q=lessonQuery.trim().toLowerCase();
+ let html='',shown=0;
+ for(let u=0;u<10;u++){
+  if(lessonUnit&&lessonUnit!==u+1)continue;
+  const items=[];
+  for(let i=u*10;i<u*10+10;i++){const l=L[i];
+   if(q&&!(String(i+1)===q||l.title.toLowerCase().includes(q)||(l.sub||'').toLowerCase().includes(q)))continue;
+   items.push(i)}
+  if(!items.length)continue;
+  shown+=items.length;
+  html+=`<div class="unithead"><h3>Unit ${u+1}: ${esc(UNITS[u])}</h3><p>පාඩම් ${u*10+1}–${u*10+10} • ඔක්කොම open</p></div><div class="lessongrid">`
+   +items.map(i=>{const l=L[i],lv=level(l.id);return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b><span>${esc(l.sub||'')}${lv>0?' • 👑 '+lv+'/5':''}</span></span><span class="tag">${lessonTag(i)}</span></button>`}).join('')
+   +'</div>';
+ }
+ $('lessonList').innerHTML=html||'<p style="font-weight:800;color:#888">ගැලපෙන පාඩමක් නෑ. වෙන වචනයක් හොයන්න.</p>';
+ renderPlanned();
+ if(keepFocus){const inp=$('lessonSearch');inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}
+}
+function renderExam(){
+ const reviews=[19,29,39,49,59,69,79,89];
+ $('examView').innerHTML=`<div class="pagehead"><h2>📝 විභාග කොටස</h2><p>මට්ටම බලන එක, Unit review, භාෂා විභාග පුහුණුව සහ අවසාන විභාගය — ඔක්කොම මෙතන වෙනම.</p></div>
+ <div class="examgrid">
+  <button class="catcard" onclick="placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>Placement test එක — ප්‍රශ්න 12ක්</span></button>
+  <button class="catcard" onclick="practice()"><span class="ico">🏋️</span><b>මිශ්‍ර පුහුණුව</b><span>ඕන පාඩමකින් අහඹු පුහුණුවක්</span></button>
+  <button class="catcard" onclick="openLesson(83)"><span class="ico">🗣️</span><b>භාෂා විභාගය</b><span>පාඩම 84 — විභාගයට සූදානම් වීම</span></button>
+  <button class="catcard" onclick="openLesson(99)"><span class="ico">🏆</span><b>අවසාන විභාගය</b><span>පාඩම 100 — සම්පූර්ණ පරීක්ෂණය</span></button>
+ </div>
+ <div class="unithead"><h3>🔁 Unit Review විභාග</h3><p>එක Unit එකක් ඉවර වුණාම ඒකේ review එක කරන්න</p></div>
+ <div class="lessongrid">${reviews.map(i=>{const l=L[i],lv=level(l.id);return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b><span>${esc(l.sub||'')}</span></span><span class="tag">Review</span></button>`}).join('')}</div>
+ <div id="examWeak"></div>`;
+ const w=$('weakWrap');if(w&&w.innerHTML)$('examWeak').innerHTML=w.innerHTML;
+}
+function renderHome(){renderMode();renderTop();renderProfile();renderWeak();renderCats();renderNav();
 const ci=currentIdx(),allDone=L.every(l=>S.done[l.id]>0);
 $('mascotRow').innerHTML=mascotSVG(92)+`<div class="bubble">${allDone?'ඔක්කොම පාඩම් ඉවරයි! 🏆 ආයෙත් කරලා crown level වැඩි කරමු!':S.streak>0?`🔥 දින ${S.streak}ක streak එකක්! අදත් පාඩමක් කරමුද?`:'ආයුබෝවන්! මම Romi 🐾 අද පළමු පාඩම පටන් ගමු!'}</div>`;
-const offs=S.mode==='beginner'?[0,58,104,58,0,-58,-104,-58]:[0];
-$('path').innerHTML=L.map((l,i)=>{const un=unlocked(i),lv=level(l.id),cur=i===ci&&!allDone;
-return `<div class="nodewrap" style="transform:translateX(${offs[i%offs.length]}px)">
-${cur?'<div class="starttag">START</div>':''}
-<button class="node ${!un?'locked':lv>0?'done':''} ${cur?'current':''}" onclick="openLesson(${i})" aria-label="${esc(l.title)}">${!un?'🔒':lv>=5?'👑':l.ico}</button>
-<div class="nodelabel">${esc(l.title)}</div><div class="nodesub">${esc(l.sub)}</div>
-${lv>0?`<div class="crowns">${'👑'.repeat(lv)}${'⚪'.repeat(5-lv)}</div>`:''}
-</div>`}).join('');}
-function showView(v){$('homeView').classList.toggle('hide',v!=='home');$('statsView').classList.toggle('hide',v!=='stats');$('convView').classList.toggle('hide',v!=='conv');$('exView').classList.add('hide');
-$('bottomNav').classList.remove('hide');$('navLearn').classList.toggle('on',v==='home');$('navStats').classList.toggle('on',v==='stats');$('navConv').classList.toggle('on',v==='conv');
-if(v==='stats')renderStats();if(v==='home')renderHome();if(v==='conv')renderConv();scrollTo(0,0)}
+}
+function showView(v){curView=v;try{history.replaceState(null,'','#'+v)}catch(e){}
+ ['home','lessons','exam','grammar','jobs','stats','conv'].forEach(x=>{const el=$(x+'View');if(el)el.classList.toggle('hide',x!==v)});
+ $('exView').classList.add('hide');$('bottomNav').classList.remove('hide');renderNav();
+ if(v==='home')renderHome();if(v==='lessons')renderLessons();if(v==='exam')renderExam();
+ if(v==='grammar')renderGrammar();if(v==='jobs')renderJobs();
+ if(v==='stats')renderStats();if(v==='conv')renderConv();scrollTo(0,0)}
 function renderStats(){const names=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
 $('weekRow').innerHTML=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.getDate()-(6-k));const iso=d.toISOString().slice(0,10);
 return `<div class="day ${S.days.includes(iso)?'on':''}">${names[d.getDay()]}<i>${S.days.includes(iso)?'🔥':'·'}</i></div>`}).join('');
@@ -830,6 +945,6 @@ ${S.todayXp>=GOAL?'<p style="font-weight:900;color:#58a700">🎯 අද දව�
 <button class="bigbtn" onclick="showView('home')">ඉදිරියට යන්න</button></div>`;
 EX=null;renderTop();}
 renderHome();
-
+const _hv=location.hash.replace('#','');if(NAV.some(n=>n[0]===_hv))showView(_hv);
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script></body></html>
