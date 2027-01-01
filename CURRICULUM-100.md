@@ -11,9 +11,9 @@ Built/playable lessons are marked ✅. Others are planned/locked (visible in app
 
 ## Unit 2: දිනපතා වැඩ (11–20)
 11. ✅ හදිසි අවස්ථාවක (emergency) 12. ✅ රැකියා සම්මුඛය (job interview/feelings)
-13. දින සහ මාස (days/months) 14. කාලගුණය (weather/seasons) 15. ඇඳුම් පැළඳුම් (clothes)
-16. සුපිරි වෙළඳසැල (supermarket) 17. බැංකුව සහ සල්ලි යැවීම (bank/remittance)
-18. දුරකථනය සහ අන්තර්ජාලය (phone/internet) 19. තැපෑල සහ පාර්සල් (post/parcels)
+✅ 13. දින සහ මාස (days/months) ✅ 14. කාලගුණය (weather/seasons) ✅ 15. ඇඳුම් පැළඳුම් (clothes)
+✅ 16. සුපිරි වෙළඳසැල (supermarket) ✅ 17. බැංකුව සහ සල්ලි යැවීම (bank/remittance)
+✅ 18. දුරකථනය සහ අන්තර්ජාලය (phone/internet) 19. තැපෑල සහ පාර්සල් (post/parcels)
 20. Unit 2 review (mixed practice)
 
 ## Unit 3: රැකියාව ගැඹුරින් (21–30)
