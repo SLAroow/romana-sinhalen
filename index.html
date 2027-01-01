@@ -485,7 +485,15 @@ const GENDER={"bărbat": "m", "copil": "m", "câine": "m", "frate": "m", "ochi":
 const IMG=window.IMG_DATA||{};
 const KEY='roGameV2', GOAL=30;
 let S; try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||typeof S!=='object')S={xp:0,gems:20,hearts:5,streak:0,lastDay:'',todayXp:0,today:'',done:{},days:[]};
+if(!S||typeof S!=='object'||Array.isArray(S))S={};
+S=Object.assign({xp:0,gems:20,hearts:5,streak:0,lastDay:'',todayXp:0,today:'',done:{},days:[]},S);
+/* EXAMFIX-V8: normalize old/corrupt saved state so exam (level()) never crashes */
+if(!S.done||typeof S.done!=='object'||Array.isArray(S.done))S.done={};
+if(!Array.isArray(S.days))S.days=[];
+['xp','gems','hearts','streak','todayXp'].forEach(k=>{if(typeof S[k]!=='number'||!isFinite(S[k]))S[k]=k==='gems'?20:k==='hearts'?5:0});
+if(!S.weak||typeof S.weak!=='object'||Array.isArray(S.weak))S.weak={};
+if(!S.examBest||typeof S.examBest!=='object'||Array.isArray(S.examBest))S.examBest={};
+if(!S.a2check||typeof S.a2check!=='object'||Array.isArray(S.a2check))S.a2check={};
 const todayStr=()=>new Date().toISOString().slice(0,10);
 if(!S.mode)S.mode='beginner';if(typeof S.unlockTo!=='number')S.unlockTo=0;
 if(S.today!==todayStr()){S.today=todayStr();S.todayXp=0;S.hearts=5}
@@ -1434,7 +1442,7 @@ renderExam=function(){_renderExamV5();const v=$('examView');
 </style>
 <script>
 /* QA-V6 */
-const APP_VERSION='2027-01-01 · v52';
+const APP_VERSION='2027-01-01 · v53';
 /* review offset: lesson 20 = Unit 1 review ... lesson 90 = Unit 8 review (Units 1-9) */
 [19,29,39,49,59,69,79,89].forEach((i,k)=>{L[i].title='Unit '+(k+1)+' ආයෙත් මතක් කිරීම'});
 /* header: Learn(පාඩම්) + Practice(පුහුණුව) in sticky nav */
@@ -1659,5 +1667,9 @@ renderNav();
   const h=$('sheet').querySelector('h2');
   if(h&&!/^පාඩම \d+:/.test(h.textContent))h.textContent='පාඩම '+m[1]+': '+h.textContent;
   document.title='පාඩම '+m[1]+' — Română සිංහලෙන්'}})();
+
+/* EXAMFIX-V8: exam render guard — error state + retry instead of blank section */
+(function(){const _re=renderExam;
+renderExam=function(){try{_re()}catch(e){const v=$('examView');if(v)v.innerHTML='<div class="pagehead"><h2>📝 විභාග කොටස</h2></div><div class="errbox" role="alert"><p>විභාග කොටස load වුණේ නෑ. ආයෙත් උත්සාහ කරන්න.</p><button class="bigbtn" style="min-height:48px" onclick="renderExam()">🔄 ආයෙත් උත්සාහ කරන්න</button></div>'}}})();
 </script>
 </body></html>
