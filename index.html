@@ -236,7 +236,7 @@ body.mode-advanced .sentcard{border-radius:10px}
   <button class="burger" onclick="toggleDrawer(true)" aria-label="මෙනුව">☰</button>
 </div></header>
 <div class="drawer" id="drawer" onclick="if(event.target===this)toggleDrawer(false)"><div class="panel">
-  <h2>🇷🇴 Română සිංහලෙන්</h2><p>ඕන කොටස තෝරන්න. පාඩම් lock නෑ.</p>
+  <h2>🇷🇴 Română සිංහලෙන්</h2><p>ඕන කොටස තෝරන්න. පාඩම් අගුලු නෑ.</p>
   <div id="drawerNav"></div>
   <button onclick="toggleDrawer(false)">✖️ වහන්න</button>
 </div></div>
@@ -255,15 +255,15 @@ body.mode-advanced .sentcard{border-radius:10px}
 
   <div class="profilebar" id="profileBar"></div>
   <div class="modebar" id="modeBar"></div>
-  <button class="placebtn" onclick="placementStart()">🎯 මගේ මට්ටම බලන්න — placement test එක</button>
+  <button class="placebtn" onclick="placementStart()">🎯 මගේ මට්ටම බලන්න</button>
   <div class="mascot" id="mascotRow"></div>
   <div id="weakWrap"></div>
   <button class="voicebtn" onclick="speak('Bună ziua! Mulțumesc.',this)">🔊 ශබ්දය පරීක්ෂා කරන්න — Bună ziua!</button>
 </div>
 
 <div class="wrap hide" id="lessonsView">
-  <div class="pagehead"><h2>📚 පාඩම් 1–100</h2><p>Unit 1 සිට Unit 10 දක්වා පිළිවෙලට. Tag එකකින් Unit එක තෝරන්න, නැත්නම් පාඩම හොයන්න. පාඩම් ඔක්කොම open — lock නෑ.</p></div>
-  <input class="searchbox" id="lessonSearch" placeholder="🔎 පාඩමක් හොයන්න (සිංහල / Romanian / අංකය)" oninput="lessonQuery=this.value;renderLessons(true)">
+  <div class="pagehead"><h2>📚 පාඩම් 1–100</h2><p>Unit 1 සිට Unit 9 දක්වා පිළිවෙලට. පාඩම හොයන්න, නැත්නම් මට්ටම අනුව තෝරන්න. පාඩම් ඔක්කොම විවෘතයි — අගුලු නෑ.</p></div>
+  <input class="searchbox" id="lessonSearch" placeholder="🔎 පාඩමක් හොයන්න" aria-label="පාඩමක් හොයන්න — සිංහල, Romanian හෝ අංකය" oninput="lessonQuery=this.value;renderLessons(true)">
   <div class="tagrow" id="unitTags"></div>
   <div id="lessonList"></div>
   <div id="plannedWrap"></div>
@@ -574,7 +574,7 @@ function renderProfile(){const w=$('profileBar');if(!w)return;
 w.innerHTML=`<div class="pava">${esc(S.profile.ava||'🦉')}</div><div><b>${esc(S.profile.name||'ඔබේ profile එක')}</b><small>${S.profile.name?'ප්‍රගතිය මේ phone එකේ save වෙනවා':'නමක් දාලා profile එක හදන්න'}</small></div><button onclick="profileSheet()">${S.profile.name?'වෙනස් කරන්න':'හදන්න'}</button>`;}
 let tmpAva=null;
 function profileSheet(){tmpAva=S.profile.ava||'🦉';
-$('sheet').innerHTML=`<h2 style="text-align:center">👤 මගේ profile එක</h2>
+$('sheet').innerHTML=`<h2 style="text-align:center">👤 මගේ විස්තර</h2>
 <p class="sub" style="text-align:center">මේක මේ phone එකේ විතරයි save වෙන්නේ (device-local). Server account එකක් තවම නෑ, ඒ නිසා වෙන phone එකකට ප්‍රගතිය යන්නේ නෑ.</p>
 <label style="font-weight:900">නම</label>
 <input class="nameinput" id="profName" maxlength="30" placeholder="ඔබේ නම" value="${esc(S.profile.name||'')}">
@@ -639,7 +639,7 @@ function placementAns(btn,o){const q=PL.qs[PL.idx];if(o===q.a)PL.score++;PL.idx+
 if(PL.idx<PL.qs.length){placementShow();return}
 const s=PL.score,rec=s>=9?['advanced',17,'උසස්']:s>=6?['medium',11,'මධ්‍යම']:['beginner',0,'පටන් ගන්න'];
 $('sheet').innerHTML=`<h2 style="text-align:center">🎯 ප්‍රතිඵලය: ${s} / ${PL.qs.length}</h2>
-<p class="sub" style="text-align:center">නිර්දේශය: <b>${rec[2]}</b> මට්ටම${rec[1]?`, පාඩම ${rec[1]+1} ඉඳන් පටන් ගන්න නිර්දේශ කරනවා (පාඩම් ඔක්කොම open)`:''}. ඔබට ඕන නම් වෙන මට්ටමක් තෝරන්නත් පුළුවන්.</p>
+<p class="sub" style="text-align:center">නිර්දේශය: <b>${rec[2]}</b> මට්ටම${rec[1]?`, පාඩම ${rec[1]+1} ඉඳන් පටන් ගන්න නිර්දේශ කරනවා (පාඩම් ඔක්කොම විවෘතයි)`:''}. ඔබට ඕන නම් වෙන මට්ටමක් තෝරන්නත් පුළුවන්.</p>
 <button class="bigbtn" onclick="S.unlockTo=Math.max(S.unlockTo,${rec[1]});setMode('${rec[0]}');closeSheet()">නිර්දේශය පිළිගන්න</button>
 ${MODES.map(m=>`<button class="bigbtn ghost" onclick="setMode('${m[0]}');closeSheet()">${m[1]} මට්ටමෙන් යන්න</button>`).join('')}`;}
 
@@ -650,7 +650,7 @@ w.innerHTML='<h3 style="text-align:center;margin:22px 0 2px">💼 රැකි�
 +'</div>';}
 function openJob(i){const j=JOBS[i],lv=level(j.id);
 $('sheet').innerHTML=`<img class="sceneimg" src="${IMG[j.img]}" alt="${esc(j.title)}">
-<h2 style="text-align:center">${j.ico} ${esc(j.title)}</h2><p class="sub" style="text-align:center">${esc(j.sub)}${lv>0?` • Crown level ${lv}/5`:''}</p>
+<h2 style="text-align:center">${j.ico} ${esc(j.title)}</h2><p class="sub" style="text-align:center">${esc(j.sub)}${lv>0?` • කිරුළු මට්ටම ${lv}/5`:''}</p>
 <h3>💬 වැඩබිමේ කතා කරන වාක්‍ය</h3>
 ${j.lines.map(x=>`<div class="line"><div class="ava">${x[0]}</div><div class="chat"><div class="ro">${esc(x[1])} <button class="spk" data-t="${esc(x[1])}" onclick="speak(this.dataset.t,this)">🔊</button></div><div class="pron">${esc(x[2])}</div><div class="si">${esc(x[3])}</div></div></div>`).join('')}
 <h3>🧰 උපකරණ නම් — රූප එක්ක</h3><div class="vocabgrid">${j.vocab.map(v=>`<button class="vcard" data-t="${esc(v[0])}" onclick="speak(this.dataset.t,this)">${visHTML(v)}<div class="vro">${esc(v[0])}${genderTag(v[0])} 🔊</div>${v[3]?`<div class="vpron">${esc(v[3])}</div>`:''}<div class="vsi">${esc(v[1])}</div></button>`).join('')}</div>
@@ -660,7 +660,7 @@ ${grammarBox(j)}
 <button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`;
 $('overlay').classList.add('open');}
 function startJob(i){closeSheet();
-if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ හදවත් ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
 EX={li:-1,Lobj:JOBS[i],exs:buildExercises(JOBS[i]),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 
@@ -671,7 +671,7 @@ function renderConv(){const w=$('convView');const q=convQuery.trim().toLowerCase
 const packs=CONV.map((p,i)=>({p,i})).filter(({p})=>!q||p.title.toLowerCase().includes(q)||convSentences(p).some(s=>s[0].toLowerCase().includes(q)||s[2].includes(convQuery.trim())));
 w.innerHTML=`<h2 style="margin:20px 0 4px">💬 එදිනෙදා සංවාද</h2>
 <p style="color:#777;font-weight:700;margin:0">හුරුපුරුදු වචන සහ වාක්‍ය, තත්ත්වය අනුව. අහන්න, හඬින් කියන්න, මතක තියාගන්න.</p>
-<input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න (සිංහල / Romanian)" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
+<input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න" aria-label="වාක්‍යයක් හොයන්න — සිංහල හෝ Romanian" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">
 <div class="jobgrid">${packs.map(({p,i})=>`<button class="jobcard" onclick="openConv(${i})"><div class="jico">${p.ico}</div><b>${esc(p.title)}</b><span>${esc(p.sub)} • වාක්‍ය ${convSentences(p).length}ක්</span></button>`).join('')||'<p style="font-weight:800;color:#888">ගැලපෙන වාක්‍ය නෑ.</p>'}</div>
 <button class="bigbtn ghost" onclick="convFavs()">⭐ මගේ ප්‍රියතම වාක්‍ය (${Object.keys(S.fav).length})</button>`;}
 function sentHTML(s,packId,idx){const key=packId+':'+idx;const fav=!!S.fav[key];
@@ -700,7 +700,7 @@ function startConvQuiz(i){closeSheet();const p=CONV[i];const sents=convSentences
 const pseudo={id:p.id,title:p.title,sub:p.sub,img:p.img||'greet',ico:p.ico,
  lines:p.pairs.map(pair=>[pair[0][0].length?'🧑':'',pair[0][0],pair[0][1],pair[0][2]]),
  vocab:sents.map(s=>[s[0],s[2],'💬',s[1]])};
-if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ හදවත් ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
 EX={li:-1,Lobj:pseudo,exs:buildExercises(pseudo),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 
@@ -708,7 +708,7 @@ showEx();}
 function genderTag(w){if(S.mode==='beginner')return'';const g=GENDER[w.toLowerCase()];return g?` <span style="background:#eef6ff;color:#1cb0f6;border-radius:7px;padding:1px 6px;font-size:12px">${g}</span>`:''}
 function renderGrammar(){const w=$('grammarWrap');if(!w)return;
 w.innerHTML=`<h2 style="text-align:center;margin:24px 0 4px">📐 ව්‍යාකරණ — Grammar</h2>
-<p style="text-align:center;color:#777;font-weight:700;margin:0 0 10px">ක්ලාස් එකක් වගේ පියවරෙන් පියවර. ${S.mode==='beginner'?'කැමති නම් දැන්ම බලන්න පුළුවන්, lock නෑ.':'මධ්‍යම/උසස් අයට අත්‍යවශ්‍යයි.'}</p>
+<p style="text-align:center;color:#777;font-weight:700;margin:0 0 10px">ක්ලාස් එකක් වගේ පියවරෙන් පියවර. ${S.mode==='beginner'?'කැමති නම් දැන්ම බලන්න පුළුවන්, අගුලු නෑ.':'මධ්‍යම/උසස් අයට අත්‍යවශ්‍යයි.'}</p>
 <div class="jobgrid">${GRAM.map((g,i)=>`<button class="jobcard" onclick="openGram(${i})"><div class="jico">${g.ico}</div><b>${esc(g.title.split('—')[1]||g.title)}</b><span>${esc(g.sub)} • වචන ${g.vocab.length}ක්</span></button>`).join('')}
 <div class="jobcard locked"><div class="jico">🔤</div><b>ව්‍යාකරණ සම්පූර්ණයි 🎉</b><span>පාඩම් 34ම සූදානම්</span></div></div>`;}
 function openGram(i){const g=GRAM[i];
@@ -722,7 +722,7 @@ $('overlay').classList.add('open');$('sheet').scrollTop=0;}
 function startGramQuiz(i){closeSheet();const g=GRAM[i];
 const pseudo={id:g.id,title:g.title,sub:g.sub,img:'greet',ico:g.ico,
  lines:g.vocab.slice(0,4).map(v=>['🧑',v[0],v[3],v[1]]),vocab:g.vocab};
-if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ හදවත් ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
 EX={li:-1,Lobj:pseudo,exs:buildExercises(pseudo),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 
@@ -741,7 +741,7 @@ function lessonTag(i){if(i===99)return'අවසාන විභාගය';if((i
 function renderCats(){
  const ci=currentIdx(),l=L[ci];
  $('continueWrap').innerHTML=`<button class="bigbtn" onclick="openLesson(${ci})">▶ දිගටම යන්න — පාඩම ${ci+1}: ${esc(l.title)}</button>`;
- const cats=[['lessons','📚','පාඩම්','Unit 1–10 පිළිවෙලට පාඩම් 100ම'],['exam','📝','විභාග','Placement, review සහ අවසාන විභාගය වෙනම'],['grammar','📐','ව්‍යාකරණ','පියවරෙන් පියවර ව්‍යාකරණ 34ක්'],['conv','💬','එදිනෙදා සංවාද','තත්ත්වය අනුව වාක්‍ය පැකේජ 56ක්'],['jobs','💼','රැකියා','රැකියාව අනුව උපකරණ සහ වාක්‍ය 12ක්'],['stats','📊','මගේ ප්‍රගතිය','XP, streak සහ ඉවර කළ පාඩම්']];
+ const cats=[['lessons','📚','පාඩම්','Unit 1–9 පිළිවෙලට පාඩම් 100ම'],['exam','📝','විභාග','මට්ටම බලන එක, ආයෙත් මතක් කිරීම සහ අවසාන විභාගය වෙනම'],['grammar','📐','ව්‍යාකරණ','පියවරෙන් පියවර ව්‍යාකරණ 34ක්'],['conv','💬','එදිනෙදා සංවාද','තත්ත්වය අනුව වාක්‍ය පැකේජ 56ක්'],['jobs','💼','රැකියා','රැකියාව අනුව උපකරණ සහ වාක්‍ය 12ක්'],['stats','📊','මගේ ප්‍රගතිය','XP, streak සහ ඉවර කළ පාඩම්']];
  $('catGrid').innerHTML=cats.map(c=>`<button class="catcard" onclick="showView('${c[0]}')"><span class="ico">${c[1]}</span><b>${c[2]}</b><span>${c[3]}</span></button>`).join('');
 }
 function renderLessons(keepFocus){
@@ -757,7 +757,7 @@ function renderLessons(keepFocus){
    items.push(i)}
   if(!items.length)continue;
   shown+=items.length;
-  html+=`<div class="unithead"><h3>Unit ${u+1}: ${esc(UNITS[u])}</h3><p>පාඩම් ${u*10+1}–${u*10+10} • ඔක්කොම open</p></div><div class="lessongrid">`
+  html+=`<div class="unithead"><h3>Unit ${u+1}: ${esc(UNITS[u])}</h3><p>පාඩම් ${u*10+1}–${u*10+10} • ඔක්කොම විවෘතයි</p></div><div class="lessongrid">`
    +items.map(i=>{const l=L[i],lv=level(l.id);return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b><span>${esc(l.sub||'')}${lv>0?' • 👑 '+lv+'/5':''}</span></span><span class="tag">${lessonTag(i)}</span></button>`}).join('')
    +'</div>';
  }
@@ -769,7 +769,7 @@ function renderExam(){
  const reviews=[19,29,39,49,59,69,79,89];
  $('examView').innerHTML=`<div class="pagehead"><h2>📝 විභාග කොටස</h2><p>මට්ටම බලන එක, Unit review, භාෂා විභාග පුහුණුව සහ අවසාන විභාගය — ඔක්කොම මෙතන වෙනම.</p></div>
  <div class="examgrid">
-  <button class="catcard" onclick="placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>Placement test එක — ප්‍රශ්න 12ක්</span></button>
+  <button class="catcard" onclick="placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>මට්ටම බලන එක — ප්‍රශ්න 12ක්</span></button>
   <button class="catcard" onclick="practice()"><span class="ico">🏋️</span><b>මිශ්‍ර පුහුණුව</b><span>ඕන පාඩමකින් අහඹු පුහුණුවක්</span></button>
   <button class="catcard" onclick="openLesson(83)"><span class="ico">🗣️</span><b>භාෂා විභාගය</b><span>පාඩම 84 — විභාගයට සූදානම් වීම</span></button>
   <button class="catcard" onclick="openLesson(99)"><span class="ico">🏆</span><b>අවසාන විභාගය</b><span>පාඩම 100 — සම්පූර්ණ පරීක්ෂණය</span></button>
@@ -781,9 +781,9 @@ function renderExam(){
 }
 function renderHome(){renderMode();renderTop();renderProfile();renderWeak();renderCats();renderNav();
 const ci=currentIdx(),allDone=L.every(l=>S.done[l.id]>0);
-$('mascotRow').innerHTML=mascotSVG(92)+`<div class="bubble">${allDone?'ඔක්කොම පාඩම් ඉවරයි! 🏆 ආයෙත් කරලා crown level වැඩි කරමු!':S.streak>0?`🔥 දින ${S.streak}ක streak එකක්! අදත් පාඩමක් කරමුද?`:'ආයුබෝවන්! මම Romi 🐾 අද පළමු පාඩම පටන් ගමු!'}</div>`;
+$('mascotRow').innerHTML=mascotSVG(92)+`<div class="bubble">${allDone?'ඔක්කොම පාඩම් ඉවරයි! 🏆 ආයෙත් කරලා කිරුළු මට්ටම වැඩි කරමු!':S.streak>0?`🔥 දින ${S.streak}ක දින ගණනක්! අදත් පාඩමක් කරමුද?`:'ආයුබෝවන්! මම Romi 🐾 අද පළමු පාඩම පටන් ගමු!'}</div>`;
 }
-function showView(v){curView=v;try{history.replaceState(null,'','#'+v)}catch(e){}
+function showView(v){curView=v;try{if(!/^#\/(lessons|grammar|jobs|conv|exam)\/.+/.test(location.hash))history.replaceState(null,'','#'+v)}catch(e){}
  ['home','lessons','exam','grammar','jobs','stats','conv'].forEach(x=>{const el=$(x+'View');if(el)el.classList.toggle('hide',x!==v)});
  $('exView').classList.add('hide');$('bottomNav').classList.remove('hide');renderNav();
  if(v==='home')renderHome();if(v==='lessons')renderLessons();if(v==='exam')renderExam();
@@ -794,17 +794,17 @@ $('weekRow').innerHTML=[...Array(7)].map((_,k)=>{const d=new Date();d.setDate(d.
 return `<div class="day ${S.days.includes(iso)?'on':''}">${names[d.getDay()]}<i>${S.days.includes(iso)?'🔥':'·'}</i></div>`}).join('');
 const doneCount=L.filter(l=>S.done[l.id]>0).length;
 $('statsGrid').innerHTML=`
-<div class="statcard"><b>🔥 ${S.streak}</b><span>දින streak එක</span></div>
+<div class="statcard"><b>🔥 ${S.streak}</b><span>දින ගණන</span></div>
 <div class="statcard"><b>⭐ ${S.xp}</b><span>මුළු XP</span></div>
-<div class="statcard"><b>💎 ${S.gems}</b><span>Gems</span></div>
-<div class="statcard"><b>❤️ ${S.hearts}</b><span>Hearts</span></div>
+<div class="statcard"><b>💎 ${S.gems}</b><span>කාසි</span></div>
+<div class="statcard"><b>❤️ ${S.hearts}</b><span>හදවත්</span></div>
 <div class="statcard"><b>📚 ${doneCount}/${L.length}</b><span>ඉවර කළ පාඩම්</span></div>
-<div class="statcard"><b>👑 ${L.reduce((a,l)=>a+level(l.id),0)}</b><span>Crown levels</span></div>`;}
+<div class="statcard"><b>👑 ${L.reduce((a,l)=>a+level(l.id),0)}</b><span>කිරුළු මට්ටම්</span></div>`;}
 /* lesson sheet */
 function openLesson(i){
 const l=L[i],lv=level(l.id);
 $('sheet').innerHTML=`<img class="sceneimg" src="${IMG[l.img]}" alt="${esc(l.title)}">
-<h2 style="text-align:center">${esc(l.title)}</h2><p class="sub" style="text-align:center">${esc(l.sub)}${lv>0?` • Crown level ${lv}/5`:''}</p>
+<h2 style="text-align:center">${esc(l.title)}</h2><p class="sub" style="text-align:center">${esc(l.sub)}${lv>0?` • කිරුළු මට්ටම ${lv}/5`:''}</p>
 <h3>💬 දෙබස</h3>
 ${l.lines.map(x=>`<div class="line"><div class="ava">${x[0]}</div><div class="chat"><div class="ro">${esc(x[1])} <button class="spk" data-t="${esc(x[1])}" onclick="speak(this.dataset.t,this)">🔊</button></div><div class="pron">${esc(x[2])}</div><div class="si">${esc(x[3])}</div></div></div>`).join('')}
 <h3>📚 වචන — රූප එක්ක</h3><div class="vocabgrid">${l.vocab.map(v=>`<button class="vcard" data-t="${esc(v[0])}" onclick="speak(this.dataset.t,this)">${visHTML(v)}<div class="vro">${esc(v[0])}${genderTag(v[0])} 🔊</div>${v[3]?`<div class="vpron">${esc(v[3])}</div>`:''}<div class="vsi">${esc(v[1])}</div></button>`).join('')}</div>
@@ -841,18 +841,18 @@ const b=ex.find(e=>e.type==='build');if(b)b.bank=shuffle(b.words);
 if(S.mode==='advanced'){ex[7]={type:'type',title:'වාක්‍යය type කරන්න',prompt:l.lines[0][3],answer:l.lines[0][1].replace(/[.!?]/g,'')};}}
 return ex;}
 function startLesson(i){closeSheet();
-if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ Hearts ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
+if(S.mode==='beginner'&&S.hearts<=0){toast('❤️ හදවත් ඉවරයි! හෙට ආයෙත් පිරෙනවා, නැත්නම් 💎 20කින් පුරවන්න.');refillSheet();return}
 EX={li:i,Lobj:L[i],exs:buildExercises(L[i]),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:false};
 showEx();}
 function practice(){const open=L.map((l,i)=>i).filter(i=>unlocked(i));const i=open[Math.floor(Math.random()*open.length)];
 if(S.hearts<=0){refillSheet();return}
 EX={li:i,exs:shuffle(buildExercises(L[i])).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};
 showEx();}
-function refillSheet(){$('sheet').innerHTML=`<div style="text-align:center;font-size:64px">💔</div><h2 style="text-align:center">Hearts ඉවරයි!</h2>
-<p class="sub" style="text-align:center">💎 ${S.gems}ක් තියෙනවා. Hearts පුරවන්න 💎 20ක් යනවා. නැත්නම් හෙට උදේට නිකන්ම පිරෙනවා.</p>
-<button class="bigbtn blue" onclick="refill()">💎 20 — Hearts පුරවන්න</button>
+function refillSheet(){$('sheet').innerHTML=`<div style="text-align:center;font-size:64px">💔</div><h2 style="text-align:center">හදවත් ඉවරයි!</h2>
+<p class="sub" style="text-align:center">💎 ${S.gems}ක් තියෙනවා. හදවත් පුරවන්න 💎 20ක් යනවා. නැත්නම් හෙට උදේට නිකන්ම පිරෙනවා.</p>
+<button class="bigbtn blue" onclick="refill()">💎 20 — හදවත් පුරවන්න</button>
 <button class="bigbtn ghost" onclick="closeSheet()">පස්සේ එන්නම්</button>`;$('overlay').classList.add('open');}
-function refill(){if(S.gems>=20)S.gems-=20;S.hearts=5;save();closeSheet();renderTop();toast('❤️ Hearts පිරුණා! දැන් පාඩම පටන් ගන්න.')}
+function refill(){if(S.gems>=20)S.gems-=20;S.hearts=5;save();closeSheet();renderTop();toast('❤️ හදවත් පිරුණා! දැන් පාඩම පටන් ගන්න.')}
 function exHeader(){const p=EX.idx/EX.exs.length*100;
 return `<div class="exhead"><button class="xbtn" onclick="quitEx()">✕</button><div class="pbar"><i style="width:${p}%"></i></div>${S.mode==='beginner'?`<div class="exheart">❤️ ${S.hearts}</div>`:''}</div>`}
 function showEx(){$('homeView').classList.add('hide');$('statsView').classList.add('hide');$('bottomNav').classList.add('hide');
@@ -917,9 +917,9 @@ function nextEx(){$('feed').style.display='none';
 if(S.mode==='beginner'&&S.hearts<=0){failEx();return}
 EX.idx++;if(EX.idx>=EX.exs.length)completeEx();else showEx();}
 function quitEx(){if(confirm('පාඩමෙන් අයින් වෙන්නද? ප්‍රගතිය නැති වෙනවා.')){$('feed').style.display='none';EX=null;showView('home')}}
-function failEx(){$('exView').innerHTML=`<div class="complete"><div class="trophy">💔</div><h2 style="color:#ff4b4b">Hearts ඉවරයි!</h2>
-<p style="font-weight:800;color:#777">කමක් නෑ බොක්ක, වැරදීම් වලින් තමයි ඉගෙන ගන්නේ.<br>Hearts පුරවලා ආයෙත් උත්සාහ කරමු.</p>
-<button class="bigbtn blue" onclick="refill();showView('home')">💎 Hearts පුරවන්න</button>
+function failEx(){$('exView').innerHTML=`<div class="complete"><div class="trophy">💔</div><h2 style="color:#ff4b4b">හදවත් ඉවරයි!</h2>
+<p style="font-weight:800;color:#777">කමක් නෑ බොක්ක, වැරදීම් වලින් තමයි ඉගෙන ගන්නේ.<br>හදවත් පුරවලා ආයෙත් උත්සාහ කරමු.</p>
+<button class="bigbtn blue" onclick="refill();showView('home')">💎 හදවත් පුරවන්න</button>
 <button class="bigbtn ghost" onclick="showView('home')">මුල් පිටුවට</button></div>`;EX=null;}
 function confetti(){const cols=['#58cc02','#ffc800','#1cb0f6','#ff4b4b','#ce82ff'];
 for(let i=0;i<60;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';
@@ -938,8 +938,8 @@ ${mascotSVG(110)}
 <p style="font-weight:900;color:#777">${esc(l.title)} • හරි උත්තර ${EX.correct}/${total} (${acc}%)</p>
 <div class="rewardrow">
 <div class="reward"><b style="color:#ffc800">+${xpGain} ⭐</b><span>XP</span></div>
-<div class="reward"><b style="color:#1cb0f6">+${gemGain} 💎</b><span>GEMS</span></div>
-<div class="reward"><b style="color:#ff9600">🔥 ${S.streak}</b><span>STREAK</span></div>
+<div class="reward"><b style="color:#1cb0f6">+${gemGain} 💎</b><span>කාසි</span></div>
+<div class="reward"><b style="color:#ff9600">🔥 ${S.streak}</b><span>දින ගණන</span></div>
 </div>
 ${S.todayXp>=GOAL?'<p style="font-weight:900;color:#58a700">🎯 අද දවසේ ඉලක්කය සම්පූර්ණයි!</p>':`<p style="font-weight:800;color:#999">අද ඉලක්කයට තව XP ${GOAL-S.todayXp}ක් ඕන.</p>`}
 <button class="bigbtn" onclick="showView('home')">ඉදිරියට යන්න</button></div>`;
@@ -1023,28 +1023,28 @@ addEventListener('popstate',applyRoute); addEventListener('hashchange',()=>{if(!
 })();
 function sheetHTML(html){$('sheet').innerHTML=html;$('overlay').classList.add('open');$('sheet').scrollTop=0}
 function moreSheet(){sheetHTML(`<h2 style="text-align:center">☰ තවත්</h2><div class="moregrid">
- <button onclick="profileSheet()">👤 මගේ profile එක</button>
+ <button onclick="profileSheet()">👤 මගේ විස්තර</button>
  <button onclick="guideSheet()">🧭 මාර්ගෝපදේශය — කොහොමද පාවිච්චි කරන්නේ</button>
  <button onclick="lesson0()">🔤 පාඩම 0 — අක්ෂර සහ උච්චාරණය</button>
- <button onclick="S.sound=!S.sound;save();moreSheet()">${S.sound?'🔊':'🔇'} ශබ්දය: ${S.sound?'on':'off'}</button>
- <button onclick="shopSheet()">💎 Gems shop — 💎 ${S.gems} (Hearts පුරවන්න 20)</button>
- <button onclick="aboutSheet()">ℹ️ අපි ගැන / privacy</button>
- <button onclick="if(confirm('ප්‍රගතිය ඔක්කොම reset කරන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය reset කරන්න</button>
+ <button onclick="S.sound=!S.sound;save();moreSheet()">${S.sound?'🔊':'🔇'} ශබ්දය: ${S.sound?'ඇත':'නැත'}</button>
+ <button onclick="shopSheet()">💎 කාසි සාප්පුව — 💎 ${S.gems} (හදවත් පුරවන්න 20)</button>
+ <button onclick="aboutSheet()">ℹ️ අපි ගැන / පෞද්ගලිකත්වය</button>
+ <button onclick="if(confirm('ප්‍රගතිය ඔක්කොම මකන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය මකන්න</button>
  <button onclick="closeSheet()">✖️ වහන්න</button></div>`)}
-function shopSheet(){sheetHTML(`<h2 style="text-align:center">💎 Gems shop</h2><p class="sub" style="text-align:center">ඔබට 💎 ${S.gems}ක් තියෙනවා. Hearts ❤️ ${S.hearts}/5</p><div class="moregrid">
- <button onclick="if(S.gems>=20){S.gems-=20;S.hearts=5;save();renderTop();shopSheet()}else toast('💎 මදි — පාඩමක් ඉවර කරලා gems ගන්න')">❤️ Hearts පුරවන්න — 💎 20</button>
+function shopSheet(){sheetHTML(`<h2 style="text-align:center">💎 කාසි සාප්පුව</h2><p class="sub" style="text-align:center">ඔබට 💎 ${S.gems}ක් තියෙනවා. හදවත් ❤️ ${S.hearts}/5</p><div class="moregrid">
+ <button onclick="if(S.gems>=20){S.gems-=20;S.hearts=5;save();renderTop();shopSheet()}else toast('💎 මදි — පාඩමක් ඉවර කරලා gems ගන්න')">❤️ හදවත් පුරවන්න — 💎 20</button>
  <button onclick="moreSheet()">← ආපහු</button></div>`)}
 function guideSheet(){sheetHTML(`<h2 style="text-align:center">🧭 මාර්ගෝපදේශය</h2>
  <p><b>1.</b> උඩ මෙනුවෙන් කොටස තෝරන්න: පාඩම්, විභාග, ව්‍යාකරණ, සංවාද, රැකියා, ප්‍රගතිය.</p>
- <p><b>2.</b> පාඩම් පිළිවෙලට යන්න, නැත්නම් search එකෙන් හොයන්න. පාඩම් lock නෑ.</p>
- <p><b>3.</b> හැම Unit එකක් අගම විභාග කොටසේ Unit test එකක් තියෙනවා. Pass වෙන්න 70%ක් ඕන.</p>
+ <p><b>2.</b> පාඩම් පිළිවෙලට යන්න, නැත්නම් හොයන තැනින් හොයන්න. පාඩම් අගුලු නෑ.</p>
+ <p><b>3.</b> හැම Unit එකක් අගම විභාග කොටසේ Unit විභාගයක් තියෙනවා. Pass වෙන්න 70%ක් ඕන.</p>
  <p><b>4.</b> 🔊 ඔබලා Romanian ශබ්දය අහන්න, හඬින් කියලා පුහුණු වෙන්න.</p>
- <p><b>5.</b> ප්‍රගතිය මේ phone එකේම save වෙනවා.</p>
+ <p><b>5.</b> ප්‍රගතිය මේ දුරකථනයේම තැන්පත් වෙනවා.</p>
  <button class="bigbtn" onclick="moreSheet()">හරි</button>`)}
 function aboutSheet(){sheetHTML(`<h2 style="text-align:center">ℹ️ Română සිංහලෙන්</h2>
  <p>රුමේනියාවේ ඉන්න ශ්‍රී ලාංකිකයන්ට Romanian භාෂාව සිංහලෙන් ඉගෙන ගන්න හදපු නොමිලේ පාඨමාලාවක්. පාඩම් 100යි, ව්‍යාකරණ 34යි, සංවාද 56යි, රැකියා 12යි.</p>
- <p><b>Privacy:</b> account එකක් නෑ. ප්‍රගතිය සහ profile එක මේ උපාංගයේ browser එකේ විතරයි save වෙන්නේ, server එකකට යන්නේ නෑ.</p>
- <p><b>Feedback:</b> වැරැද්දක් දැක්කොත් Sachith ට කියන්න.</p>
+ <p><b>පෞද්ගලිකත්වය:</b> ගිණුමක් නෑ. ප්‍රගතිය සහ ඔබේ විස්තර මේ උපාංගයේම විතරයි තැන්පත් වෙන්නේ, වෙන තැනකට යන්නේ නෑ.</p>
+ <p><b>අදහස්:</b> වැරැද්දක් දැක්කොත් Sachith ට කියන්න.</p>
  <button class="bigbtn" onclick="moreSheet()">හරි</button>`)}
 function lesson0(){const A=[['a','ආ','casă'],['ă','ඇ (කෙටි)','masă'],['â','අ් (ගැඹුරු)','România'],['î','අ් (මුල/අග)','în'],['b','බ්','bine'],['c','ක් / ච් (e,i ඉදිරියේ)','casă / ce'],['d','ද්','da'],['e','එ','este'],['f','ෆ්','foarte'],['g','ග් / ජ් (e,i)','gata / gel'],['h','හ්','hotel'],['i','ඉ','bine'],['j','ෂ් (මෘදු)','jos'],['l','ල්','la'],['m','ම්','mare'],['n','න්','nu'],['o','ඔ','om'],['p','ප්','pe'],['r','ර් (දඟර)','România'],['s','ස්','sunt'],['ș','ෂ්','școală'],['t','ත්','tu'],['ț','ට්ස්','țară'],['u','උ','unde'],['v','ව්','vorbesc'],['z','ස් (හඬ සහිත)','zi']];
  sheetHTML(`<h2 style="text-align:center">🔤 පාඩම 0 — අක්ෂර සහ උච්චාරණය</h2>
@@ -1070,24 +1070,24 @@ renderLessons=function(keepFocus){
    items.push(i)}
   if(!items.length)return; shown+=items.length;
   const done=items.filter(i=>level(L[i].id)>0).length,total=u[2]-u[1]+1,udone=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
-  html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvlOf(u[1]-1)} • ඉවරයි ${udone}/${total} • ඔක්කොම open</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
+  html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvlOf(u[1]-1)} • ඉවරයි ${udone}/${total} • ඔක්කොම විවෘතයි</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
    +items.map(i=>{const l=L[i],lv=level(l.id);const isTest=(i+1)%10===0&&i<99;
     return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b><span class="meta">${lvlOf(i)} • ${SKILLS[i%4]} • විනාඩි 5 • +15 XP${isTest?' • Unit '+unitOf(i-1)+' test':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම නෑ'}</span></span><span class="tag">${isTest?'විභාගය':'Unit '+unitOf(i)}</span></button>`}).join('')+'</div>'});
- $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. Filter එක වෙනස් කරලා බලන්න.</div>');
+ $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. තේරීම වෙනස් කරලා බලන්න.</div>');
  renderPlanned();
  if(keepFocus){const inp=$('lessonSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}};
 /* exams with scores/pass/best */
 function bestLine(k){const b=S.examBest[k];return b?`හොඳම: ${b.pct}% (${b.date}) • ${b.pct>=70?'<span class="pass">Pass ✅</span>':'<span class="fail">තවම pass නෑ</span>'}`:'තවම කරලා නෑ • Pass වෙන්න 70%ක් ඕන'}
 renderExam=function(){const reviews=[19,29,39,49,59,69,79,89];
- $('examView').innerHTML=`<div class="pagehead"><h2>📝 විභාග කොටස</h2><p>පාඩම් වලින් වෙනම. හැම විභාගයකම pass ලකුණ 70%යි, හොඳම ලකුණ save වෙනවා.</p></div>
+ $('examView').innerHTML=`<div class="pagehead"><h2>📝 විභාග කොටස</h2><p>පාඩම් වලින් වෙනම. හැම විභාගයකම pass ලකුණ 70%යි, හොඳම ලකුණ තැන්පත් වෙනවා.</p></div>
  <div class="examgrid">
-  <button class="catcard" onclick="route('exam/placement');placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>Placement — වචන විතරයි, ප්‍රශ්න 12ක්<br>${bestLine('placement')}</span></button>
-  <button class="catcard" onclick="route('exam/language');openLesson(83)"><span class="ico">🗣️</span><b>භාෂා විභාගය</b><span>පාඩම 84 — විභාග format එක, වචන, mock පුහුණුව<br>${bestLine(L[83].id)}</span></button>
+  <button class="catcard" onclick="route('exam/placement');placementStart()"><span class="ico">🎯</span><b>මට්ටම බලන්න</b><span>මට්ටම බලන එක — වචන විතරයි, ප්‍රශ්න 12ක්<br>${bestLine('placement')}</span></button>
+  <button class="catcard" onclick="route('exam/language');openLesson(83)"><span class="ico">🗣️</span><b>භාෂා විභාගය</b><span>පාඩම 84 — විභාග ආකෘතිය, වචන, අත්හදා බැලීම<br>${bestLine(L[83].id)}</span></button>
   <button class="catcard" onclick="route('exam/final');openLesson(99)"><span class="ico">🏆</span><b>අවසාන විභාගය</b><span>පාඩම 100 — මිශ්‍ර, විනාඩි 20ක් ඇතුළත කරන්න<br>${bestLine(L[99].id)}</span></button>
   <button class="catcard" onclick="practiceLanding()"><span class="ico">🏋️</span><b>පුහුණුව</b><span>විභාගයට කලින් පුහුණු වෙන්න</span></button>
  </div>
- <div class="unithead"><h3>🔁 Unit Tests</h3><p>Unit එකක් ඉවර වුණාම ඒකේ test එක කරන්න</p></div>
- <div class="lessongrid">${reviews.map((i,k)=>{const l=L[i];return `<button class="lessoncard" onclick="route('exam/unit${k+1}');openLesson(${i})"><span class="num">${l.ico}</span><span><b>Unit ${k+1} test — පාඩම ${i+1}</b><span class="meta">${esc(l.title)} • ${bestLine(l.id)}</span></span><span class="tag">විභාගය</span></button>`}).join('')}</div>
+ <div class="unithead"><h3>🔁 Unit ආයෙත් මතක් කිරීමේ විභාග</h3><p>Unit එකක් ඉවර වුණාම ඒකේ test එක කරන්න</p></div>
+ <div class="lessongrid">${reviews.map((i,k)=>{const l=L[i];return `<button class="lessoncard" onclick="route('exam/unit${k+1}');openLesson(${i})"><span class="num">${l.ico}</span><span><b>Unit ${k+1} විභාගය — පාඩම ${i+1}</b><span class="meta">${esc(l.title)} • ${bestLine(l.id)}</span></span><span class="tag">විභාගය</span></button>`}).join('')}</div>
  <div id="examWeak"></div>`;
  const w=$('weakWrap');if(w&&w.innerHTML)$('examWeak').innerHTML=w.innerHTML};
 const _completeEx=completeEx; completeEx=function(){const l=EX&&(EX.Lobj||L[EX.li]),acc=EX?Math.round(EX.correct/EX.exs.length*100):0;
@@ -1104,7 +1104,7 @@ function practiceLanding(){route('practice');
  <button onclick="practiceStart('mixed')">🔀 මිශ්‍ර පුහුණුව</button>
  <button onclick="closeSheet();weakReview()">🎯 දුර්වල වචන</button>
  <button onclick="practiceStart('listen')">🎧 ඇසීම</button>
- <button onclick="practiceStart('type')">⌨️ ලිවීම (typing)</button>
+ <button onclick="practiceStart('type')">⌨️ ලිවීම</button>
  <button onclick="practiceStart('job')">💼 රැකියා වචන${S.job!==undefined&&JOBS[S.job]?' — '+esc(JOBS[S.job].title):''}</button>
  <button onclick="practiceStart('conv')">💬 සංවාද වාක්‍ය</button>
  <button onclick="closeSheet()">✖️ වහන්න</button></div>`)}
@@ -1133,7 +1133,7 @@ renderGrammar=function(){const w=$('grammarWrap');if(!w)return;
   +GRAM.slice(g[1],g[2]).map((x,k)=>{const i=g[1]+k;return `<button class="jobcard" onclick="openGram(${i})"><div class="jico">${x.ico}</div><b>${esc(x.title.split('—')[1]||x.title)}</b><span class="meta">${i<11?'A1':i<22?'A2':'B1'} • වචන ${x.vocab.length}ක්</span></button>`}).join('')+'</div>').join('')};
 /* jobs chooser, sector, saved */
 renderJobs=function(){const w=$('jobsWrap');if(!w)return;
- w.innerHTML='<h3 style="text-align:center;margin:22px 0 2px">💼 රැකියා — ඔබේ රැකියාව තෝරන්න</h3><p style="text-align:center;color:var(--c-mut);font-weight:700">තෝරපු රැකියාව save වෙනවා, පුහුණුවේදී ඒ වචන මුලින් එනවා.</p><div class="jobgrid">'
+ w.innerHTML='<h3 style="text-align:center;margin:22px 0 2px">💼 රැකියා — ඔබේ රැකියාව තෝරන්න</h3><p style="text-align:center;color:var(--c-mut);font-weight:700">තෝරපු රැකියාව තැන්පත් වෙනවා, පුහුණුවේදී ඒ වචන මුලින් එනවා.</p><div class="jobgrid">'
  +JOBS.map((j,i)=>{const lv=level(j.id);return `<button class="jobcard" onclick="S.job=${i};save();openJob(${i})"><img src="${IMG[j.img]}" alt="${esc(j.title)}"><b>${j.ico} ${esc(j.title)}${S.job===i?' ⭐':''}</b><span class="meta">${esc(j.sub)}${lv>0?' • 👑 '+lv+'/5':''}</span></button>`}).join('')
  +LOCKED_JOBS.map(j=>`<div class="jobcard locked"><div class="jico">${j[0]}</div><b>🏗️ ${esc(j[1])}</b><span>${esc(j[2])} • තවම හදලා නෑ</span></div>`).join('')+'</div>'};
 /* conversation dedupe/categories/level/search */
@@ -1145,7 +1145,7 @@ renderConv=function(){const w=$('convView');const q=convQuery.trim().toLowerCase
  const cat=p=>/වැඩ|රැකියා|කාර්යාල/.test(p.title)?'රැකියාව':/වෛද්‍ය|සෞඛ්‍ය|ෆාමසි|හදිසි/.test(p.title)?'සෞඛ්‍යය':/බැංකු|ලියකියවිලි|පොලිසි|නිල|ගිවිසුම|බදු/.test(p.title)?'නිල කටයුතු':/ගමන්|බස්|දුම්රිය|හෝටල|වාහන/.test(p.title)?'ගමන්':/යාළුවෝ|සාද|ආරාධනා|සමාජ|ආදරය|සිනමා/.test(p.title)?'සමාජය':'දිනපතා';
  const cats=['දිනපතා','රැකියාව','සෞඛ්‍යය','නිල කටයුතු','සමාජය','ගමන්'];
  w.innerHTML=`<h2 style="margin:20px 0 4px">💬 එදිනෙදා සංවාද</h2><p style="color:var(--c-mut);font-weight:700;margin:0">තත්ත්වය අනුව වාක්‍ය පැකේජ ${packs.length}ක්.</p>
- <input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න (සිංහල / Romanian)" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">`
+ <input class="convsearch" id="convSearch" placeholder="🔎 වාක්‍යයක් හොයන්න" aria-label="වාක්‍යයක් හොයන්න — සිංහල හෝ Romanian" value="${esc(convQuery)}" oninput="convQuery=this.value;renderConv();const i=document.getElementById('convSearch');i.focus();i.setSelectionRange(i.value.length,i.value.length)">`
  +(packs.length?cats.map(c=>{const items=packs.filter(x=>cat(x.p)===c);if(!items.length)return'';
    return `<div class="unithead"><h3>${c}</h3><p>පැකේජ ${items.length}ක්</p></div><div class="jobgrid">`
    +items.map(({p,i})=>`<button class="jobcard" onclick="openConv(${i})"><div class="jico">${p.ico}</div><b>${esc(p.title)}</b><span class="meta">${i<19?'A1':i<38?'A2':'B1'} • වාක්‍ය ${convSentences(p).length}ක්</span></button>`).join('')+'</div>'}).join('')
@@ -1156,7 +1156,7 @@ const _renderStats=renderStats; renderStats=function(){_renderStats();
  el.innerHTML='<h3>📚 Unit අනුව ප්‍රගතිය</h3>'+UNITS9.map((u,ui)=>{const total=u[2]-u[1]+1,done=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
   return `<p style="font-weight:800;margin:8px 0 2px">Unit ${ui+1} ${u[0]} — ${done}/${total}</p><div class="unitbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`}).join('')
   +`<h3>🔤 ඉගෙන ගත් වචන</h3><p class="meta" style="white-space:normal">${L.filter(l=>level(l.id)>0).flatMap(l=>l.vocab.map(v=>v[0])).slice(0,60).join(' • ')||'තවම නෑ — පාඩමක් ඉවර කරන්න'}</p>
-  <button class="bigbtn ghost" onclick="if(confirm('ප්‍රගතිය ඔක්කොම reset කරන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය reset කරන්න</button>`;
+  <button class="bigbtn ghost" onclick="if(confirm('ප්‍රගතිය ඔක්කොම මකන්නද?')){localStorage.removeItem(KEY);location.reload()}">🗑️ ප්‍රගතිය මකන්න</button>`;
  const old=document.getElementById('unitProgress');if(old)old.remove();$('statsView').appendChild(el)};
 /* home hero + unit list */
 const _renderCats=renderCats; renderCats=function(){_renderCats();
@@ -1171,7 +1171,7 @@ const _renderCats=renderCats; renderCats=function(){_renderCats();
   g.after(d)}};
 /* hearts one source + sound toggle */
 const _grade=grade; grade=function(ok,t){_grade(ok,t);renderTop()};
-const _speak=speak; speak=function(t,el){if(S.sound===false){toast('🔇 ශබ්දය off කරලා තියෙනවා');return}_speak(t,el)};
+const _speak=speak; speak=function(t,el){if(S.sound===false){toast('🔇 ශබ්දය නවත්වලා තියෙනවා');return}_speak(t,el)};
 /* PWA manifest (inline) + deep link on load */
 (function(){const m={name:'Română සිංහලෙන්',short_name:'Română',start_url:'.',display:'standalone',background_color:'#ffffff',theme_color:'#58cc02',icons:[]};
  const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));document.head.appendChild(l);
@@ -1250,7 +1250,7 @@ function trackSummaryHTML(){
   +row('A2 කොටස විතරක් (පාඩම් 41–70)',{done:a2done,total:a2.length,pct:a2pct})
   +row('🏛️ Citizenship ඉලක්කය (B1, පාඩම් 71–100)',cit)
   +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">මට්ටම් ආසන්න (≈): Units 1–3 ≈ A1, 4–6 ≈ A2, 7–9 ≈ B1.</p>`
-  +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">${pr.pct>=100?'🏁 PR Gate එක ඉවරයි! දැන් B1 Citizenship එකට යමු.':'A2 ඉවර වෙනකම් PR Gate එක මුලින්ම. B1 පාඩම් lock නෑ — කැමති නම් දැන්ම බලන්න පුළුවන්.'}</p></div>`}
+  +`<p style="font-weight:700;color:var(--c-mut);line-height:1.6">${pr.pct>=100?'🏁 PR Gate එක ඉවරයි! දැන් B1 Citizenship එකට යමු.':'A2 ඉවර වෙනකම් PR Gate එක මුලින්ම. B1 පාඩම් අගුලු නෑ — කැමති නම් දැන්ම බලන්න පුළුවන්.'}</p></div>`}
 function setTrack(t){curTrack=t;S.track=t;save();
  const el=$('lessonList');if(el)el.innerHTML='<div class="skel" aria-label="පූරණය වෙනවා"></div><div class="skel"></div><div class="skel"></div>';
  setTimeout(()=>renderLessons(),240)}
@@ -1284,10 +1284,10 @@ renderLessons=function(keepFocus){
          :lvl==='B1'?'<div class="gatebanner">🏛️ B1 — Citizenship ඉලක්කය. A2 එකට පස්සේ මේක.</div>'
          :'<div class="gatebanner">🌱 A1 — මුලින්ම පදනම. මෙතනින් A2 PR Gate එකට යනවා.</div>'}
    const total=u[2]-u[1]+1,udone=L.slice(u[1]-1,u[2]).filter(l=>level(l.id)>0).length;
-   html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvl} • ඉවරයි ${udone}/${total} • ඔක්කොම open</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
+   html+=`<div class="unithead"><h3>Unit ${ui+1}: ${u[0]}</h3><p>පාඩම් ${u[1]}–${u[2]} • ${lvl} • ඉවරයි ${udone}/${total} • ඔක්කොම විවෘතයි</p><div class="unitbar"><i style="width:${Math.round(udone/total*100)}%"></i></div></div><div class="lessongrid">`
     +items.map(i=>{const l=L[i],lv=level(l.id);
      return `<button class="lessoncard ${lv>0?'done':''}" onclick="openLesson(${i})"><span class="num">${lv>=5?'👑':l.ico}</span><span><b>${i+1}. ${esc(l.title)}</b></span><span class="lvbadge">${lv>0?'✓ '+lvlOf(i):lvlOf(i)}</span></button>`}).join('')+'</div>'});
-  $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. Filter එක හරි මාර්ගය හරි වෙනස් කරලා බලන්න.</div>');
+  $('lessonList').innerHTML=html+(shown?'':'<div class="empty">ගැලපෙන පාඩමක් නෑ. තේරීම හරි මාර්ගය හරි වෙනස් කරලා බලන්න.</div>');
   renderPlanned();
   if(keepFocus){const inp=$('lessonSearch');if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}
  }catch(e){const el=$('lessonList');if(el)el.innerHTML='<div class="errbox">පාඩම් පෙන්වන්න බැරි වුණා.<br><button class="tagbtn" onclick="renderLessons()">🔁 ආයෙත් උත්සාහ කරන්න</button></div>'}};
@@ -1309,7 +1309,7 @@ openLesson=function(i){_openLessonV4(i);
  try{const l=L[i],lv=level(l.id),isTest=(i+1)%10===0&&i<99;
   const d=document.createElement('div');d.className='sheetdetail';d.id='sheetDetail';
   d.innerHTML=`<p><b>${lvlOf(i)}</b> • Unit ${unitOf(i)} ${UNITS9[unitOf(i)-1][0]} • ${lvlOf(i)==='B1'?'🏛️ Citizenship B1 මාර්ගය':'🏁 PR Gate A2 මාර්ගය'}</p>
-   <p>${esc(l.sub||'')} • විනාඩි 5 • +15 XP${isTest?' • Unit test එකක්':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම ඉවර නෑ'}</p>
+   <p>${esc(l.sub||'')} • විනාඩි 5 • +15 XP${isTest?' • Unit විභාගයක්':''}${lv>0?' • 👑 '+lv+'/5 ඉවරයි':' • තවම ඉවර නෑ'}</p>
    <p><b>මාතෘකාව / තත්ත්වය:</b></p><div class="skilltags"><span>${UNITS9[unitOf(i)-1][0]}</span><span>${SKILLS[i%4]}</span></div>
    <p><b>විභාග දක්ෂතා:</b></p><div class="skilltags">${EXAMSKILLS.map(s=>`<span>${s[0]} — ${s[1]}</span>`).join('')}</div>
    <div class="audiorow">
@@ -1412,5 +1412,159 @@ const _renderExamV5=renderExam;
 renderExam=function(){_renderExamV5();const v=$('examView');
  if(v){const o=document.getElementById('a2Check');if(o)o.remove();const d=document.createElement('div');d.innerHTML=a2CheckHTML();
   const sum=document.getElementById('examTrackSum');if(sum)sum.after(d.firstChild);else v.prepend(d.firstChild)}};
+</script>
+
+<style id="QA-V6">
+/* QA-V6 tokens only. token-exception: line-height 1.55/1.6 diacritics ăâîșț + Sinhala. */
+.topbar{position:sticky;top:0;z-index:80}
+.topbar .in{flex-wrap:wrap}
+.hdrsearch{min-width:0}
+.hdrsearch input{height:var(--tap);min-height:var(--tap);line-height:1.55;overflow-wrap:anywhere}
+.hdrsearch input::placeholder{line-height:1.55}
+@media(max-width:760px){
+ .hdrsearch{display:block;order:5;flex:1 1 100%;max-width:none;margin:0 0 var(--sp-2)}
+ .topbar .in{padding-bottom:var(--sp-1)}
+}
+#updBar{position:fixed;left:var(--sp-3);right:var(--sp-3);bottom:calc(84px + var(--safe-b));z-index:90;display:none;align-items:center;gap:var(--sp-3);background:var(--c-ink);color:var(--c-bg);border-radius:var(--r);padding:var(--sp-3) var(--sp-4);font-weight:800;line-height:1.6;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+#updBar button{flex:0 0 auto;min-width:var(--tap);min-height:var(--tap);border:0;border-radius:99px;background:var(--c-brand);color:var(--c-bg);font:inherit;font-weight:900;padding:0 var(--sp-4)}
+#updBar .updX{background:transparent;color:var(--c-bg);padding:0 var(--sp-2)}
+.alpha button small{line-height:1.6;overflow-wrap:anywhere}
+.alpha .foreign{color:var(--c-blue);font-weight:900}
+.verline{text-align:center;color:var(--c-mut);font-weight:700;font-size:13px;margin:var(--sp-4) 0;line-height:1.6}
+</style>
+<script>
+/* QA-V6 */
+const APP_VERSION='2027-01-01 · v51';
+/* review offset: lesson 20 = Unit 1 review ... lesson 90 = Unit 8 review (Units 1-9) */
+[19,29,39,49,59,69,79,89].forEach((i,k)=>{L[i].title='Unit '+(k+1)+' ආයෙත් මතක් කිරීම'});
+/* header: Learn(පාඩම්) + Practice(පුහුණුව) in sticky nav */
+if(!NAV.some(n=>n[0]==='practice'))NAV.splice(NAV.findIndex(n=>n[0]==='stats'),0,['practice','🏋️','පුහුණුව','']);
+/* search: 48px, short placeholder never clips at 360px */
+(function(){const inp=document.getElementById('hdrSearch');if(inp){inp.placeholder='🔎 හොයන්න';
+ inp.setAttribute('aria-label','හොයන්න — පාඩම, වචනය, ව්‍යාකරණ');}})();
+/* Practice: own view, not a sheet below Exams */
+(function(){const d=document.createElement('div');d.className='wrap hide';d.id='practiceView';
+ const ex=$('examView');ex.parentNode.insertBefore(d,ex.nextSibling)})();
+function renderPractice(){
+ const v=$('practiceView');
+ v.innerHTML='<div class="pagehead"><h2>🏋️ පුහුණුව</h2><p>මට්ටමට ගැලපෙන පුහුණුවක් තෝරන්න.</p></div>'
+  +'<div class="skel" aria-label="පූරණය වෙනවා"></div><div class="skel"></div>';
+ setTimeout(()=>{
+  try{
+   const beginner=S.mode==='beginner';
+   v.innerHTML=`<div class="pagehead"><h2>🏋️ පුහුණුව</h2>
+   <p>${beginner?'පටන් ගන්න අයට: මුල් පාඩම් 30 වචන විතරයි, අහලා/තෝරලා/ගලපලා පුහුණු වෙන්නේ. ලිවීමේ අමාරු ප්‍රශ්න නෑ.':'මට්ටමයි මාතෘකාවයි තෝරලා පුහුණු වෙන්න.'}</p></div>
+   <div class="filters"><select id="prLevel" aria-label="මට්ටම"><option value="">මට්ටම: මගේ මට්ටම</option><option>A1</option><option>A2</option><option>B1</option></select>
+   <select id="prTopic" aria-label="මාතෘකාව"><option value="">මාතෘකාව: ඔක්කොම</option>${UNITS9.map((u,i)=>`<option value="${i+1}">Unit ${i+1} ${u[0]}</option>`).join('')}</select></div>
+   <div class="moregrid">
+   <button onclick="practiceStart('mixed')">🔀 මිශ්‍ර පුහුණුව</button>
+   <button onclick="weakReview()">🎯 දුර්වල වචන</button>
+   <button onclick="practiceStart('listen')">🎧 ඇසීම</button>
+   <button onclick="practiceStart('type')">⌨️ ලිවීම</button>
+   <button onclick="practiceStart('job')">💼 රැකියා වචන${S.job!==undefined&&JOBS[S.job]?' — '+esc(JOBS[S.job].title):''}</button>
+   <button onclick="practiceStart('conv')">💬 සංවාද වාක්‍ය</button></div>
+   <p class="verline">අනුවාදය ${APP_VERSION}</p>`;
+  }catch(e){v.innerHTML='<div class="errbox">පුහුණුව පෙන්වන්න බැරි වුණා.<br><button class="tagbtn" onclick="renderPractice()">🔁 ආයෙත් උත්සාහ කරන්න</button></div>'}
+ },180);
+}
+/* showView: nav closes modal/drawer; practice is a real view */
+const _showViewV6=showView;
+showView=function(v){
+ closeSheet();toggleDrawer(false);
+ const pv=$('practiceView');
+ if(v==='practice'){curView='practice';
+  ['home','lessons','exam','grammar','jobs','stats','conv'].forEach(x=>{const el=$(x+'View');if(el)el.classList.add('hide')});
+  $('exView').classList.add('hide');$('bottomNav').classList.remove('hide');
+  pv.classList.remove('hide');renderNav();renderPractice();route('practice');scrollTo(0,0);return}
+ if(pv)pv.classList.add('hide');
+ _showViewV6(v)};
+practiceLanding=function(){showView('practice')};
+practice=practiceLanding;
+/* beginner vocab gate: lessons 1-30 only, choice/listen/match only */
+practiceStart=function(kind){
+ closeSheet();
+ if(S.hearts<=0&&S.mode==='beginner'){refillSheet();return}
+ const beginner=S.mode==='beginner';
+ const lv=document.getElementById('prLevel'),tp=document.getElementById('prTopic');
+ let pool=L.map((l,i)=>i);
+ if(beginner)pool=pool.filter(i=>i<30);
+ else if(lv&&lv.value)pool=pool.filter(i=>lvlOf(i)===lv.value);
+ if(tp&&tp.value)pool=pool.filter(i=>unitOf(i)===+tp.value);
+ if(!pool.length){toast(beginner?'පටන් ගන්න අයට මුල් Unit 1–3 විතරයි — මාතෘකාව වෙනස් කරන්න':'ගැලපෙන පාඩමක් නෑ — තේරීම වෙනස් කරන්න');return}
+ const gate=exs=>beginner?exs.filter(e=>['choice','listen','match'].includes(e.type)):exs;
+ if(kind==='job'&&!beginner&&S.job!==undefined&&JOBS[S.job]){const j=JOBS[S.job];
+  const pseudo={id:j.id,title:j.title,sub:j.sub,img:j.img,ico:j.ico,lines:j.lines,vocab:j.vocab};
+  EX={li:-1,Lobj:pseudo,exs:shuffle(buildExercises(pseudo)).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx();return}
+ if(kind==='conv'&&!beginner){const c=CONV[Math.floor(Math.random()*CONV.length)];
+  const pseudo={id:c.id,title:c.title,sub:c.sub,img:c.img||'greet',ico:c.ico,lines:c.pairs.map(p=>[p[0][0]?'🧑':'',p[0][0],p[0][1],p[0][2]]),vocab:convSentences(c).map(x=>[x[0],x[2],'',x[1]])};
+  EX={li:-1,Lobj:pseudo,exs:shuffle(buildExercises(pseudo)).slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx();return}
+ const i=pool[Math.floor(Math.random()*pool.length)];
+ let exs=gate(shuffle(buildExercises(L[i])));
+ if(kind==='listen')exs=exs.filter(e=>e.type==='listen').concat(exs);
+ if(kind==='type'&&!beginner)exs=exs.filter(e=>e.type==='type').concat(exs);
+ if(!exs.length){toast('මේ පාඩමෙන් පුහුණුවක් හදන්න බැරි වුණා — ආයෙත් ඔබන්න');return}
+ EX={li:i,exs:exs.slice(0,6),idx:0,correct:0,sel:null,picked:[],matchSel:null,matchDone:0,matchWrong:false,practice:true};showEx()};
+/* deep link: lesson number preserved in sheet + title */
+const _openLessonV6=openLesson;
+openLesson=function(i){_openLessonV6(i);
+ const h=$('sheet').querySelector('h2');
+ if(h&&!/^පාඩම \d+:/.test(h.textContent))h.textContent='පාඩම '+(i+1)+': '+h.textContent;
+ document.title='පාඩම '+(i+1)+' — Română සිංහලෙන්'};
+const _closeSheetV6=closeSheet;
+closeSheet=function(){_closeSheetV6();document.title='Română සිංහලෙන් — Romanian Course'};
+/* Back: leaving a detail route closes the modal */
+addEventListener('popstate',()=>{const p=location.hash.replace(/^#\/?/,'').split('/');
+ const detail=(['lessons','grammar','jobs','conv'].includes(p[0])&&p[1])||(p[0]==='exam'&&p[1]);
+ if(!detail){closeSheet();toggleDrawer(false)}});
+/* Lesson 0: full 31 letters, k q w x y marked foreign/loanwords */
+lesson0=function(){
+ const A=[['a','ආ','casă'],['ă','ඇ (කෙටි)','masă'],['â','අ් (ගැඹුරු)','România'],['î','අ් (මුල/අග)','în'],
+ ['b','බ්','bine'],['c','ක් / ච් (e,i ඉදිරියේ)','casă / ce'],['d','ද්','da'],['e','එ','este'],['f','ෆ්','foarte'],
+ ['g','ග් / ජ් (e,i)','gata / gel'],['h','හ්','hotel'],['i','ඉ','bine'],['j','ෂ් (මෘදු)','jos'],
+ ['k','ක්','kilogram',1],['l','ල්','la'],['m','ම්','mare'],['n','න්','nu'],['o','ඔ','om'],['p','ප්','pe'],
+ ['q','ක්','quasar',1],['r','ර් (දඟර)','România'],['s','ස්','sunt'],['ș','ෂ්','școală'],['t','ත්','tu'],
+ ['ț','ට්ස්','țară'],['u','උ','unde'],['v','ව්','vorbesc'],['w','ව්','watt',1],['x','ක්ස්','taxi',1],
+ ['y','ඉ / ය්','yoga',1],['z','ස් (හඬ සහිත)','zi']];
+ sheetHTML(`<h2 style="text-align:center">🔤 පාඩම 0 — අක්ෂර සහ උච්චාරණය</h2>
+ <p class="sub" style="text-align:center">Romanian අක්ෂර 31යි. විශේෂ: ă â î ș ț. <span class="foreign">k, q, w, x, y</span> විදේශීය/ආගන්තුක වචනවල විතරයි. අක්ෂරය ඔබලා උදාහරණ වචනය අහන්න.</p>
+ <div class="alpha">${A.map(a=>`<button onclick="speak('${a[2]}',this)">${a[0]}<br><small>${a[1]}</small><br><small>${a[2]} 🔊</small>${a[3]?'<br><small class="foreign">විදේශීය වචනවල</small>':''}</button>`).join('')}</div>
+ <p><b>උච්චාරණ නීති:</b> ce/ci = චෙ/චි, ge/gi = ජෙ/ජි, che/chi = කෙ/කි, ghe/ghi = ගෙ/ගි. වචන අග -i බොහෝ විට නිහඬයි.</p>
+ <button class="bigbtn" onclick="closeSheet();openLesson(0)">පාඩම 1ට යමු ▶</button>
+ <button class="bigbtn ghost" onclick="closeSheet()">වහන්න</button>`);route('lessons/0')};
+/* version line in More sheet */
+const _moreSheetV6=moreSheet;
+moreSheet=function(){_moreSheetV6();
+ const g=$('sheet').querySelector('.moregrid');
+ if(g&&!document.getElementById('verLine')){const d=document.createElement('p');
+  d.className='verline';d.id='verLine';d.textContent='අනුවාදය '+APP_VERSION;g.after(d)}};
+/* SW update prompt + version (network-first nav in sw.js, no old SPA) */
+(function(){
+ if(!('serviceWorker' in navigator)||!location.protocol.startsWith('http'))return;
+ const bar=document.createElement('div');bar.id='updBar';bar.setAttribute('role','alert');
+ bar.innerHTML='<span>✨ අලුත් අනුවාදයක් තියෙනවා. දැන්ම අලුත් කරන්නද?</span>'
+  +'<button id="updNow">අලුත් කරන්න</button><button class="updX" id="updLater" aria-label="පස්සේ">✖️</button>';
+ document.body.appendChild(bar);
+ let waiting=null,reloading=false;
+ bar.querySelector('#updLater').onclick=()=>{bar.style.display='none'};
+ bar.querySelector('#updNow').onclick=()=>{
+  if(waiting)waiting.postMessage({type:'SKIP_WAITING'});
+  else location.reload()};
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(reloading)return;reloading=true;location.reload()});
+ navigator.serviceWorker.register('sw.js').then(reg=>{
+  const offer=w=>{if(w&&navigator.serviceWorker.controller){waiting=w;bar.style.display='flex'}};
+  offer(reg.waiting);
+  reg.addEventListener('updatefound',()=>{const nw=reg.installing;if(!nw)return;
+   nw.addEventListener('statechange',()=>{if(nw.state==='installed')offer(nw)})});
+  reg.update().catch(()=>{});
+ }).catch(()=>{});
+})();
+renderNav();
+/* initial deep link opened before V6 wrapper: restore lesson number */
+(function(){const m=location.hash.match(/^#\/lessons\/(\d+)$/);
+ if(m&&+m[1]>=1&&$('overlay').classList.contains('open')){
+  const h=$('sheet').querySelector('h2');
+  if(h&&!/^පාඩම \d+:/.test(h.textContent))h.textContent='පාඩම '+m[1]+': '+h.textContent;
+  document.title='පාඩම '+m[1]+' — Română සිංහලෙන්'}})();
 </script>
 </body></html>
